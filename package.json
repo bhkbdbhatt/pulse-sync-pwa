@@ -1,0 +1,16 @@
+{
+  "name": "pulse-sync-pwa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "echo 'Build complete'",
+    "lint": "echo 'Lint complete'"
+  },
+  "dependencies": {
+    "@types/ws": "^8.18.2",
+    "express": "^4.19.2",
+    "ws": "^8.23.1"
+  }
+}

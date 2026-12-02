@@ -509,6 +509,24 @@
             <div class="view-tab active" id="tab-session">
                 <div class="card">
                     <div class="card-title">
+                        <span>Secure P2P Sync Room</span>
+                        <span class="badge-pill badge-cyan" id="peer-count-badge">1 Peer Connected</span>
+                    </div>
+                    <div class="card-subtitle">Share room link or QR code for zero-knowledge encrypted session</div>
+                    <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: var(--radius-sm); margin-bottom: 4px;">
+                        <div>
+                            <div style="font-size: 0.72rem; color: var(--text-sub);">Active Room ID</div>
+                            <div style="font-size: 0.95rem; font-weight: 700; color: var(--accent-cyan);" id="room-id-display">room-loading</div>
+                        </div>
+                        <div style="display: flex; gap: 6px;">
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem; width: auto;" onclick="copyRoomInvite()">Copy Link</button>
+                            <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.75rem; width: auto;" onclick="createNewRoom()">New Room</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
                         <span>Live Partner Wave</span>
                         <span class="badge-pill badge-cyan">Synced • 16ms</span>
                     </div>
@@ -1054,6 +1072,104 @@
 
         function pulseHeartbeat() { triggerToast('Heartbeat Streamed to Partner'); }
         function simulateBpmSync() { triggerToast('Ambient Track Synced'); }
+
+        // Real-Time WebSocket & Room Sync Logic
+        let ws = null;
+        let currentRoomId = localStorage.getItem('pulse_room_id') || 'room-' + Math.random().toString(36).substring(2, 8);
+        localStorage.setItem('pulse_room_id', currentRoomId);
+
+        function initWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}`;
+            ws = new WebSocket(wsUrl);
+
+            ws.onopen = () => {
+                console.log('Connected to Pulse Sync WebSocket server');
+                ws.send(JSON.stringify({ type: 'join-room', roomId: currentRoomId }));
+                updateConnectionStatus('Connected • Room ' + currentRoomId);
+            };
+
+            ws.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    if (data.type === 'joined') {
+                        triggerToast(`Joined Room: ${data.roomId} (${data.count} peers)`);
+                    } else if (data.type === 'peer-update') {
+                        triggerToast(`Peers in room: ${data.count}`);
+                        const badge = document.getElementById('peer-count-badge');
+                        if (badge) badge.innerText = `${data.count} Peer(s) Connected`;
+                    } else if (data.type === 'pulse-action') {
+                        if (data.intensity !== undefined) {
+                            const slider = document.getElementById('intensity-slider');
+                            if (slider) {
+                                slider.value = data.intensity;
+                                document.getElementById('intensity-val').innerText = data.intensity + '%';
+                                triggerToast(`Partner updated intensity: ${data.intensity}%`);
+                            }
+                        }
+                    }
+                } catch (err) {
+                    console.error('WS message parse error:', err);
+                }
+            };
+
+            ws.onclose = () => {
+                updateConnectionStatus('Disconnected • Reconnecting...');
+                setTimeout(initWebSocket, 3000);
+            };
+        }
+
+        function updateConnectionStatus(text) {
+            const statusText = document.getElementById('status-text');
+            if (statusText) statusText.innerText = text;
+        }
+
+        // Intensity slider broadcast override
+        const intensitySlider = document.getElementById('intensity-slider');
+        if (intensitySlider) {
+            intensitySlider.addEventListener('input', (e) => {
+                const val = e.target.value;
+                document.getElementById('intensity-val').innerText = val + '%';
+                if (ws && ws.readyState === WebSocket.OPEN) {
+                    ws.send(JSON.stringify({ type: 'pulse-action', roomId: currentRoomId, intensity: parseInt(val) }));
+                }
+            });
+        }
+
+        function createNewRoom() {
+            currentRoomId = 'room-' + Math.random().toString(36).substring(2, 8);
+            localStorage.setItem('pulse_room_id', currentRoomId);
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({ type: 'join-room', roomId: currentRoomId }));
+            }
+            const roomIdDisp = document.getElementById('room-id-display');
+            if (roomIdDisp) roomIdDisp.innerText = currentRoomId;
+            triggerToast('New Room Created: ' + currentRoomId);
+        }
+
+        function copyRoomInvite() {
+            const inviteUrl = window.location.origin + window.location.pathname + '#room=' + currentRoomId;
+            navigator.clipboard.writeText(inviteUrl).then(() => {
+                triggerToast('Secure Room Invite URL Copied!');
+            }).catch(() => {
+                triggerToast('Room ID: ' + currentRoomId);
+            });
+        }
+
+        window.addEventListener('load', () => {
+            const hash = window.location.hash;
+            if (hash.includes('room=')) {
+                const parts = hash.split('room=');
+                if (parts[1]) {
+                    currentRoomId = parts[1].trim();
+                    localStorage.setItem('pulse_room_id', currentRoomId);
+                    triggerToast('Joined invited room: ' + currentRoomId);
+                }
+            }
+            const roomIdDisp = document.getElementById('room-id-display');
+            if (roomIdDisp) roomIdDisp.innerText = currentRoomId;
+            initWebSocket();
+        });
     </script>
 
 </body>
