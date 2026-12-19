@@ -1,18 +1,12 @@
 {
     "short_name": "Pulse Sync",
     "name": "Pulse Sync — Intimate Connection Studio",
-    "description": "Cross-brand teledildonic companion app with zero-knowledge P2P encryption.",
+    "description": "Share intensity and patterns over WebRTC with optional Intiface output.",
     "icons": [
         {
-            "src": "icons/icon-192.png",
-            "type": "image/png",
-            "sizes": "192x192"
-        },
-        {
-            "src": "icons/icon-512.png",
-            "type": "image/png",
-            "sizes": "512x512",
-            "purpose": "any maskable"
+            "src": "pulse.svg",
+            "type": "image/svg+xml",
+            "sizes": "any"
         }
     ],
     "start_url": "./index.html",

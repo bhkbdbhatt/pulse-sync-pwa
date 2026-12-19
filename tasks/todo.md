@@ -1,0 +1,11 @@
+# Agent handoff
+
+- [x] 1. `mock-device.js` + config: check registration and binary replies with `node --test`.
+- [x] 2. `js/hardware.js`: check feature indexes, coalescing and stop on loopback.
+- [x] Checkpoint: `npm test` passes without Intiface or physical devices.
+- [x] 3. `server.js` + `js/sync.js`: verify stale, malformed and reordered samples are dropped.
+- [x] 4. After 2–3, connect `index.html` via `js/app.js`; verify two Chrome contexts, opt-in, stats and pause.
+- [x] Checkpoint: `npm run smoke` with Intiface Engine 1.4.8 on Windows. Observed nonzero output and `Vibrate:0;` on sender pause, local pause and peer loss.
+
+Follow-up checks outside the local fixture: Central GUI config on the target version,
+physical controller rumble, and packet-delay testing on a real network.

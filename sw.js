@@ -1,14 +1,13 @@
-const CACHE_NAME = 'pulse-sync-v1';
+const CACHE_NAME = 'pulse-sync-v2';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
     './manifest.json',
+    './pulse.svg',
     './css/styles.css',
     './js/app.js',
     './js/hardware.js',
-    './js/sync.js',
-    './icons/icon-192.png',
-    './icons/icon-512.png'
+    './js/sync.js'
 ];
 
 // Install Event - Pre-cache core shell

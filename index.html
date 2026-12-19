@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Pulse Sync">
-    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" href="pulse.svg">
 
     <!-- Service Worker Registration -->
     <script>
@@ -498,7 +498,7 @@
             </div>
             <div class="status-pill" id="global-status">
                 <div class="status-dot"></div>
-                <span id="status-text">Connected • P2P Safe</span>
+                <span id="status-text" role="status">Pulse Sync</span>
             </div>
         </div>
 
@@ -509,13 +509,13 @@
             <div class="view-tab active" id="tab-session">
                 <div class="card">
                     <div class="card-title">
-                        <span>Secure P2P Sync Room</span>
-                        <span class="badge-pill badge-cyan" id="peer-count-badge">1 Peer Connected</span>
+                        <span>P2P Sync Room</span>
+                        <span class="badge-pill badge-cyan" id="peer-count-badge">Connecting…</span>
                     </div>
-                    <div class="card-subtitle">Share room link or QR code for zero-knowledge encrypted session</div>
+                    <div class="card-subtitle">Share the link with one partner. Choose Partner Leads to accept their input.</div>
                     <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: var(--radius-sm); margin-bottom: 4px;">
                         <div>
-                            <div style="font-size: 0.72rem; color: var(--text-sub);">Active Room ID</div>
+                            <div style="font-size: 0.72rem; color: var(--text-sub);">Room prefix</div>
                             <div style="font-size: 0.95rem; font-weight: 700; color: var(--accent-cyan);" id="room-id-display">room-loading</div>
                         </div>
                         <div style="display: flex; gap: 6px;">
@@ -528,56 +528,39 @@
                 <div class="card">
                     <div class="card-title">
                         <span>Live Partner Wave</span>
-                        <span class="badge-pill badge-cyan">Synced • 16ms</span>
+                        <span class="badge-pill badge-cyan" id="rtt">RTT —</span>
                     </div>
                     <div class="visualizer-box">
                         <canvas id="live-wave-canvas"></canvas>
                     </div>
                     <div class="control-group">
                         <div class="slider-header">
-                            <span>Shared Intensity</span>
-                            <span class="slider-val" id="intensity-val">65%</span>
+                            <label for="intensity-slider">Shared Intensity</label>
+                            <span class="slider-val" id="intensity-val">0%</span>
                         </div>
-                        <input type="range" id="intensity-slider" min="0" max="100" value="65">
+                        <input type="range" id="intensity-slider" min="0" max="100" value="0">
                     </div>
                 </div>
 
                 <div class="card">
                     <div class="card-title">
                         <span>Hardware Control Hub</span>
-                        <button class="btn-secondary" style="padding: 4px 10px; font-size: 0.72rem; width: auto;"
-                            onclick="simulateAddDevice()">+ Add Device</button>
+                        <button class="btn btn-secondary" style="padding: 6px; width: auto;" id="connect">Connect Intiface</button>
                     </div>
-                    <div class="card-subtitle">Cross-brand hardware synced via OpenSDK</div>
-
-                    <div style="display: flex; flex-direction: column; gap: 10px;" id="device-list">
-                        <div
-                            style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: var(--radius-sm);">
-                            <div>
-                                <div style="font-size: 0.85rem; font-weight: 600;">Lovense Max 2</div>
-                                <div style="font-size: 0.68rem; color: var(--text-sub);">Bluetooth LE • Battery 88%
-                                </div>
-                            </div>
-                            <input type="range" style="width: 90px;" value="65">
-                        </div>
-                        <div
-                            style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: var(--radius-sm);">
-                            <div>
-                                <div style="font-size: 0.85rem; font-weight: 600;">We-Vibe Sync</div>
-                                <div style="font-size: 0.68rem; color: var(--text-sub);">OpenSDK Gateway • Battery 94%
-                                </div>
-                            </div>
-                            <input type="range" style="width: 90px;" value="40">
-                        </div>
+                    <div class="card-subtitle" role="status" id="hardware-status">Intiface disconnected</div>
+                    <div class="btn-grid">
+                        <select class="btn btn-secondary" aria-label="Vibration output" id="device-list" style="min-width:0;background:var(--bg-dark)" disabled>
+                            <option value="">No output</option>
+                        </select>
+                        <button class="btn btn-secondary" id="scan" disabled>Scan</button>
                     </div>
                 </div>
 
                 <div class="card">
                     <div class="card-title">Hand Over Control</div>
                     <div class="btn-grid">
-                        <button class="btn btn-secondary" onclick="triggerToast('Partner now controlling')">Partner
-                            Leads</button>
-                        <button class="btn btn-primary" onclick="triggerToast('You are in control')">I Lead</button>
+                        <button class="btn btn-secondary" id="partner" disabled>Partner Leads</button>
+                        <button class="btn btn-primary" id="local">I Lead</button>
                     </div>
                 </div>
             </div>
@@ -723,21 +706,20 @@
             <!-- TAB 6: SETTINGS & DIAGNOSTICS -->
             <div class="view-tab" id="tab-settings">
                 <div class="card">
-                    <div class="card-title">E2E Encryption Audit</div>
+                    <div class="card-title">Connection diagnostics</div>
                     <div style="font-size: 0.78rem; color: var(--text-sub); line-height: 1.4; margin-bottom: 10px;">
-                        Direct WebRTC Peer-to-Peer session. Zero server data retention or cloud session logging.
+                        Room IDs and connection setup go through the server. Intensity travels over WebRTC.
                     </div>
-                    <button class="btn btn-secondary" onclick="openModal('security-modal')">Verify Security
-                        Audit</button>
+                    <button class="btn btn-secondary" onclick="openModal('security-modal')">Show live stats</button>
                 </div>
 
                 <div class="card">
                     <div class="card-title">Hardware Diagnostics & Signal Guard</div>
                     <div class="btn-grid">
                         <button class="btn btn-secondary" style="font-size: 0.75rem;"
-                            onclick="openModal('diag-modal')">Run BLE Diag</button>
+                            onclick="openModal('diag-modal')">Device status</button>
                         <button class="btn btn-secondary" style="font-size: 0.75rem;"
-                            onclick="triggerToast('Safe Fallback Auto-Decay Set')">Signal Guard: Active</button>
+                            onclick="quickPause()">Pause output</button>
                     </div>
                 </div>
 
@@ -813,23 +795,19 @@
     <!-- Modal Sheets -->
     <div class="modal-backdrop" id="security-modal" onclick="closeModal('security-modal')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
-            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 10px;">Zero-Knowledge Audit</div>
+            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 10px;">WebRTC statistics</div>
             <div style="font-size: 0.82rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 18px;">
-                • Peer-to-Peer Signal Handshake: <strong>AES-GCM-256 Verified</strong><br>
-                • Transport Layer: <strong>DTLS / WebRTC Direct</strong><br>
-                • Telemetry Retained: <strong>0 Bytes</strong>
+                <span id="metrics">No connected peer</span>
             </div>
-            <button class="btn btn-primary" onclick="closeModal('security-modal')">Close Audit</button>
+            <button class="btn btn-primary" onclick="closeModal('security-modal')">Close</button>
         </div>
     </div>
 
     <div class="modal-backdrop" id="diag-modal" onclick="closeModal('diag-modal')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
-            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 10px;">BLE Hardware Diagnostics</div>
+            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 10px;">Intiface output</div>
             <div style="font-size: 0.8rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 18px;">
-                • Lovense Max 2: RSSI -58 dBm (Strong)<br>
-                • We-Vibe Sync: RSSI -64 dBm (Stable)<br>
-                • Packet Loss: 0.02%
+                <span id="device-summary">No output</span>
             </div>
             <button class="btn btn-primary" onclick="closeModal('diag-modal')">Close Diag</button>
         </div>
@@ -865,7 +843,7 @@
 
             const width = waveCanvas.width;
             const height = waveCanvas.height;
-            const amplitude = 22;
+            const amplitude = Number(document.getElementById('intensity-slider').value) * 0.35;
             const frequency = 0.02;
 
             for (let x = 0; x < width; x++) {
@@ -891,6 +869,9 @@
             pCanvas.height = pCanvas.parentElement.clientHeight;
 
             pCanvas.onpointerdown = (e) => {
+                quickPause();
+                pCanvas.setPointerCapture(e.pointerId);
+                pCtx.beginPath();
                 isDrawing = true;
                 patternPoints = [];
                 pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
@@ -899,7 +880,7 @@
             pCanvas.onpointermove = (e) => {
                 if (isDrawing) addPoint(e);
             };
-            pCanvas.onpointerup = () => { isDrawing = false; };
+            pCanvas.onpointerup = pCanvas.onpointercancel = () => { isDrawing = false; };
         }
 
         function addPoint(e) {
@@ -917,6 +898,7 @@
         }
 
         function clearPatternCanvas() {
+            quickPause();
             if (pCtx) pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
             patternPoints = [];
             triggerToast('Canvas Cleared');
@@ -927,11 +909,19 @@
                 triggerToast('Draw a line first');
                 return;
             }
-            triggerToast('Looping Custom Pattern');
+            playPattern(patternPoints.map(p => Math.round(100 * (1 - p.y / pCanvas.height))));
         }
 
         function loadPresetWave(preset) {
-            triggerToast('Loaded preset: ' + preset);
+            patternPoints = [];
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            pCtx.beginPath();
+            const rect = pCanvas.getBoundingClientRect();
+            for (let i = 0; i < 60; i++) {
+                const level = preset === 'ocean' ? 0.5 - 0.45 * Math.cos(i * Math.PI / 30)
+                    : preset === 'pulse' ? (i % 15 < 4 ? 0.7 : 0) : Math.floor(i / 12) / 5;
+                addPoint({clientX: rect.left + i * rect.width / 60, clientY: rect.top + (1 - level) * rect.height});
+            }
         }
 
         // Radar Visualizer
@@ -986,10 +976,6 @@
         }
         renderSpectrum();
 
-        document.getElementById('intensity-slider').addEventListener('input', (e) => {
-            document.getElementById('intensity-val').innerText = e.target.value + '%';
-        });
-
         document.getElementById('temp-slider').addEventListener('input', (e) => {
             document.getElementById('temp-val').innerText = e.target.value + '°C';
         });
@@ -999,12 +985,6 @@
             const orig = statusText.innerText;
             statusText.innerText = msg;
             setTimeout(() => { statusText.innerText = orig; }, 2400);
-        }
-
-        function quickPause() {
-            document.getElementById('intensity-slider').value = 0;
-            document.getElementById('intensity-val').innerText = '0%';
-            triggerToast('Paused • Safe Fallback Activated');
         }
 
         function toggleHandedness() { document.body.classList.toggle('left-handed'); }
@@ -1044,21 +1024,6 @@
             }
         }
 
-        function simulateAddDevice() {
-            const list = document.getElementById('device-list');
-            const newDev = document.createElement('div');
-            newDev.style.cssText = "display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: var(--radius-sm);";
-            newDev.innerHTML = `
-      <div>
-        <div style="font-size: 0.85rem; font-weight: 600;">Kiiroo Onyx 3</div>
-        <div style="font-size: 0.68rem; color: var(--text-sub);">OpenSDK Gateway • Battery 100%</div>
-      </div>
-      <input type="range" style="width: 90px;" value="50">
-    `;
-            list.appendChild(newDev);
-            triggerToast('Kiiroo Onyx 3 Connected');
-        }
-
         function toggleMic() {
             const btn = document.getElementById('mic-toggle-btn');
             if (btn.innerText.includes('Start')) {
@@ -1073,104 +1038,8 @@
         function pulseHeartbeat() { triggerToast('Heartbeat Streamed to Partner'); }
         function simulateBpmSync() { triggerToast('Ambient Track Synced'); }
 
-        // Real-Time WebSocket & Room Sync Logic
-        let ws = null;
-        let currentRoomId = localStorage.getItem('pulse_room_id') || 'room-' + Math.random().toString(36).substring(2, 8);
-        localStorage.setItem('pulse_room_id', currentRoomId);
-
-        function initWebSocket() {
-            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsUrl = `${protocol}//${window.location.host}`;
-            ws = new WebSocket(wsUrl);
-
-            ws.onopen = () => {
-                console.log('Connected to Pulse Sync WebSocket server');
-                ws.send(JSON.stringify({ type: 'join-room', roomId: currentRoomId }));
-                updateConnectionStatus('Connected • Room ' + currentRoomId);
-            };
-
-            ws.onmessage = (event) => {
-                try {
-                    const data = JSON.parse(event.data);
-                    if (data.type === 'joined') {
-                        triggerToast(`Joined Room: ${data.roomId} (${data.count} peers)`);
-                    } else if (data.type === 'peer-update') {
-                        triggerToast(`Peers in room: ${data.count}`);
-                        const badge = document.getElementById('peer-count-badge');
-                        if (badge) badge.innerText = `${data.count} Peer(s) Connected`;
-                    } else if (data.type === 'pulse-action') {
-                        if (data.intensity !== undefined) {
-                            const slider = document.getElementById('intensity-slider');
-                            if (slider) {
-                                slider.value = data.intensity;
-                                document.getElementById('intensity-val').innerText = data.intensity + '%';
-                                triggerToast(`Partner updated intensity: ${data.intensity}%`);
-                            }
-                        }
-                    }
-                } catch (err) {
-                    console.error('WS message parse error:', err);
-                }
-            };
-
-            ws.onclose = () => {
-                updateConnectionStatus('Disconnected • Reconnecting...');
-                setTimeout(initWebSocket, 3000);
-            };
-        }
-
-        function updateConnectionStatus(text) {
-            const statusText = document.getElementById('status-text');
-            if (statusText) statusText.innerText = text;
-        }
-
-        // Intensity slider broadcast override
-        const intensitySlider = document.getElementById('intensity-slider');
-        if (intensitySlider) {
-            intensitySlider.addEventListener('input', (e) => {
-                const val = e.target.value;
-                document.getElementById('intensity-val').innerText = val + '%';
-                if (ws && ws.readyState === WebSocket.OPEN) {
-                    ws.send(JSON.stringify({ type: 'pulse-action', roomId: currentRoomId, intensity: parseInt(val) }));
-                }
-            });
-        }
-
-        function createNewRoom() {
-            currentRoomId = 'room-' + Math.random().toString(36).substring(2, 8);
-            localStorage.setItem('pulse_room_id', currentRoomId);
-            if (ws && ws.readyState === WebSocket.OPEN) {
-                ws.send(JSON.stringify({ type: 'join-room', roomId: currentRoomId }));
-            }
-            const roomIdDisp = document.getElementById('room-id-display');
-            if (roomIdDisp) roomIdDisp.innerText = currentRoomId;
-            triggerToast('New Room Created: ' + currentRoomId);
-        }
-
-        function copyRoomInvite() {
-            const inviteUrl = window.location.origin + window.location.pathname + '#room=' + currentRoomId;
-            navigator.clipboard.writeText(inviteUrl).then(() => {
-                triggerToast('Secure Room Invite URL Copied!');
-            }).catch(() => {
-                triggerToast('Room ID: ' + currentRoomId);
-            });
-        }
-
-        window.addEventListener('load', () => {
-            const hash = window.location.hash;
-            if (hash.includes('room=')) {
-                const parts = hash.split('room=');
-                if (parts[1]) {
-                    currentRoomId = parts[1].trim();
-                    localStorage.setItem('pulse_room_id', currentRoomId);
-                    triggerToast('Joined invited room: ' + currentRoomId);
-                }
-            }
-            const roomIdDisp = document.getElementById('room-id-display');
-            if (roomIdDisp) roomIdDisp.innerText = currentRoomId;
-            initWebSocket();
-        });
     </script>
+    <script type="module" src="./js/app.js"></script>
 
 </body>
 

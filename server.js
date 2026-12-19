@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const server = createServer(app);
-const wss = new WebSocketServer({ server });
+const wss = new WebSocketServer({ server, maxPayload: 65536 });
 
 const PORT = process.env.PORT || 3000;
 
@@ -26,6 +26,10 @@ wss.on('connection', (ws) => {
       const data = JSON.parse(message.toString());
       
       if (data.type === 'join-room') {
+        if (currentRoom || typeof data.roomId !== 'string' || !/^[\w-]{1,64}$/.test(data.roomId)) {
+          return ws.close(1008, 'Invalid room');
+        }
+        if (rooms.get(data.roomId)?.size >= 2) return ws.close(1008, 'Room full');
         currentRoom = data.roomId;
         if (!rooms.has(currentRoom)) {
           rooms.set(currentRoom, new Set());
@@ -33,13 +37,17 @@ wss.on('connection', (ws) => {
         rooms.get(currentRoom).add(ws);
         ws.send(JSON.stringify({ type: 'joined', roomId: currentRoom, count: rooms.get(currentRoom).size }));
         broadcastToRoom(currentRoom, { type: 'peer-update', count: rooms.get(currentRoom).size }, ws);
-      } else if (data.type === 'pulse-action' && currentRoom) {
-        broadcastToRoom(currentRoom, data, ws);
+      } else if (data.type === 'signal' && currentRoom && rooms.get(currentRoom).size === 2) {
+        const { type, sdp } = data.description;
+        if (['offer', 'answer'].includes(type) && typeof sdp === 'string') {
+          broadcastToRoom(currentRoom, { type: 'signal', description: { type, sdp } }, ws);
+        }
       }
-    } catch (err) {
-      console.error('WebSocket message error:', err);
+    } catch {
+      ws.close(1008, 'Invalid message');
     }
   });
+  ws.on('error', () => ws.terminate());
 
   ws.on('close', () => {
     if (currentRoom && rooms.has(currentRoom)) {
@@ -65,6 +73,6 @@ function broadcastToRoom(roomId, data, sender = null) {
   }
 }
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Pulse Sync server running on http://0.0.0.0:${PORT}`);
+server.listen(PORT, process.env.HOST || '0.0.0.0', () => {
+  console.log(`Pulse Sync server running on http://localhost:${server.address().port}`);
 });

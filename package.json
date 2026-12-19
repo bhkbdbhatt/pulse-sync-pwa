@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
+    "mock": "node mock-device.js",
+    "test": "node --test",
+    "smoke": "node scripts/smoke.js",
     "build": "echo 'Build complete'",
     "lint": "echo 'Lint complete'"
   },
@@ -12,5 +15,8 @@
     "@types/ws": "^8.18.2",
     "express": "^4.19.2",
     "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
   }
 }
