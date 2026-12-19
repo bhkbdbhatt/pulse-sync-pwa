@@ -4,8 +4,8 @@ import { once } from 'node:events';
 import { WebSocketServer } from 'ws';
 
 test('only fresh ordered intensity is accepted, but delayed stop still wins', async () => {
-  const { acceptFrame } = await import('../js/sync.js');
-  const frame = { seq: 8, at: 900, value: 30 };
+  const { acceptFrame } = await import('../dist/lib/sync/index.js');
+  const frame = { seq: 8, at: 900, value: 0.3 };
   assert.ok(acceptFrame(frame, 7, 1000));
   assert.ok(!acceptFrame(frame, 8, 1000));
   assert.ok(!acceptFrame(frame, 7, 1300));
@@ -47,11 +47,12 @@ test('mock registers by name, answers binary queries and logs stop', { timeout: 
 });
 
 test('vibration targets the right feature and stop cancels queued output', { timeout: 3000 }, async t => {
-  const { connectHardware } = await import('../js/hardware.js');
+  const { connectHardware } = await import('../dist/lib/transport/index.js');
+  const { OutputGuard, defaults } = await import('../dist/lib/safety/index.js');
   const { promise: ready, resolve } = Promise.withResolvers();
   let hub;
   const peer = await loopback(t, url => {
-    hub = connectHardware(url, devices => { if (devices.length) resolve(); });
+    hub = connectHardware(({ devices }) => { if (devices.length) resolve(devices[0]); }, url);
   });
   const receive = async () => JSON.parse((await once(peer, 'message'))[0])[0];
   assert.equal((await receive()).RequestServerInfo.MessageVersion, 3);
@@ -61,14 +62,17 @@ test('vibration targets the right feature and stop cancels queued output', { tim
     DeviceIndex: 4, DeviceName: 'Test',
     DeviceMessages: { ScalarCmd: [{ ActuatorType: 'Rotate' }, { ActuatorType: 'Vibrate' }] }
   } }]));
-  await ready;
-  hub.select(4);
-  hub.write(55);
-  hub.write(90);
+  const profile = await ready;
+  const guard = new OutputGuard(profile, defaults, batch => hub.write(profile.id, batch));
+  guard.arm(0);
+  guard.input(0.55, 0);
+  guard.tick(50);
+  guard.input(0.9, 60);
   const { ScalarCmd } = await receive();
   assert.equal(ScalarCmd.DeviceIndex, 4);
-  assert.deepEqual(ScalarCmd.Scalars, [{ Index: 1, ActuatorType: 'Vibrate', Scalar: 0.55 }]);
-  hub.write(0);
+  assert.deepEqual(ScalarCmd.Scalars, [{ Index: 1, ActuatorType: 'Vibrate', Scalar: 0.05 }]);
+  guard.stop();
+  guard.tick(100);
   assert.equal((await receive()).StopDeviceCmd.DeviceIndex, 4);
   const extra = [];
   peer.on('message', data => extra.push(data));

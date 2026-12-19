@@ -4,12 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node server.js",
+    "dev": "tsc && node server.js",
     "mock": "node mock-device.js",
-    "test": "node --test",
-    "smoke": "node scripts/smoke.js",
-    "build": "echo 'Build complete'",
-    "lint": "echo 'Lint complete'"
+    "test": "tsc && node --test",
+    "smoke": "tsc && node scripts/smoke.js",
+    "trace": "tsc && node scripts/trace.js",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@types/ws": "^8.18.2",
@@ -17,6 +18,7 @@
     "ws": "^8.23.1"
   },
   "devDependencies": {
-    "playwright-core": "1.66.1"
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
   }
 }

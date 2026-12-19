@@ -4,8 +4,66 @@ Use Node 24 from the project root. In PowerShell:
 
 ```powershell
 npm install --no-package-lock
+npm run typecheck
+npm run build
 npm test
 ```
+
+`tsc` emits native browser ES modules from `src/` into `dist/`. Express serves
+them alongside the existing HTML/CSS. `dev`, `test`, `trace`, and `smoke`
+compile first. Use localhost or HTTPS for browser Web Crypto and microphone access.
+
+## No hardware or Intiface required
+
+Run `npm run dev` and open `http://localhost:3000`. In **Demo Mode (Simulated)**
+choose a mock output. Only vibration is enabled initially. Expand **Local limits
+& device timing** to allow rotation, oscillation or linear travel. Move the
+slider, play a Canvas pattern, or start the microphone under Sound. The slider
+shows the request; channel values show the limited commands. Connecting to
+Intiface removes the demo options. A device must be selected explicitly.
+
+In **Settings**, choose **Record commands** and later **Save JSON trace**.
+Recording is in memory and includes relative milliseconds, output batches
+(`[]` means stop), observed bridge acknowledgments, sampled ping variations
+of at least 50 ms, and peer disconnects. It excludes audio, invites and SDP.
+Use a short run and save before closing the tab.
+
+For a deterministic mock scenario and timed terminal replay in PowerShell:
+
+```powershell
+npm run --silent trace -- dual | Set-Content -Encoding utf8 trace.json
+npm run trace -- replay trace.json
+```
+
+Use `dual`, `rotator`, `oscillator`, or `linear`. The scenario includes a
+delayed acknowledgment, stale sample, and silent peer loss. Its final valid
+heartbeat is at 250 ms; output expires at 1000 ms. Replay accepts browser
+exports too. It prints commands at recorded times without connecting to a device.
+
+## Receiver behavior
+
+- Output starts off. Changes to permissions, curve, device or timing stop output.
+  Defaults: 60% cap, 1 normalized unit/s, linear curve. The cap and slew
+  limiter apply **after** shaping. Device bounds further reduce output.
+  Linear positions are limited to 85% of normalized travel. Reverse applies
+  only to bidirectional rotation. Stop uses `StopDeviceCmd`, not a move to zero.
+- The worker coalesces requests at up to 20 Hz, respecting larger device
+  timing gaps. Diagnostics count command batches in the trailing second,
+  including immediate stops. Unchanged values do not require repeated writes.
+  These are app commands, not measurements of physical movement.
+- Device delay is a per-selection target (0–200 ms) for this page session.
+  The receiver subtracts estimated frame age before scheduling. A zero or
+  explicit stop cancels delayed output. The worker requires a local heartbeat
+  or a peer ping reply every 750 ms; probes run at 250 ms. Explicit peer loss
+  and Stop disarm immediately. Suspending the whole browser/OS also suspends
+  workers; only an independent bridge/device watchdog can cover that case.
+- Share the complete `#roomId.key` link. The server receives the room ID,
+  SDP and its HMAC tag. The fragment key stays in the browsers. Each side
+  verifies descriptions before applying them. Previous `#room=` links need
+  replacing. Four timestamps estimate clock offset; subsequent corrections
+  are smoothed and bounded. Data-only WebRTC typically lacks RTP jitter;
+  `—` means unavailable. Ping variation is the difference between successive
+  application round-trip samples, not a substitute for RTP telemetry.
 
 ## Automated browser and device check
 
@@ -19,7 +77,8 @@ npm run smoke
 
 The test starts a temporary app server, a WebSocket-device-only engine, a
 Lovense mock and two isolated Chrome contexts. It checks opt-in, WebRTC stats,
-slider changes, pattern playback, pause and peer loss. It closes them on exit.
+demo caps, microphone input with a synthetic Chrome source, slider changes,
+pattern playback, pause, peer loss and a main-window timer stall. It closes them on exit.
 
 ## Manual session
 

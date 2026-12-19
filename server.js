@@ -39,8 +39,9 @@ wss.on('connection', (ws) => {
         broadcastToRoom(currentRoom, { type: 'peer-update', count: rooms.get(currentRoom).size }, ws);
       } else if (data.type === 'signal' && currentRoom && rooms.get(currentRoom).size === 2) {
         const { type, sdp } = data.description;
-        if (['offer', 'answer'].includes(type) && typeof sdp === 'string') {
-          broadcastToRoom(currentRoom, { type: 'signal', description: { type, sdp } }, ws);
+        if (['offer', 'answer'].includes(type) && typeof sdp === 'string'
+            && typeof data.tag === 'string' && data.tag.length === 44) {
+          broadcastToRoom(currentRoom, { type: 'signal', description: { type, sdp }, tag: data.tag }, ws);
         }
       }
     } catch {

@@ -2,13 +2,14 @@
 
 Read `tasks/plan.md` and `tasks/todo.md` for scope and verification status.
 This is a Node 24 server with plain browser modules. `index.html` owns the
-canvas and tab UI; `js/app.js` routes controls, `js/hardware.js` speaks
-Buttplug v3, and `js/sync.js` owns peer connections. `server.js` handles
+canvas and tab UI; `src/app.ts` binds controls. Under `src/lib`, `transport/`
+owns the worker and Buttplug v3, `safety/` and `mapper/` constrain commands,
+`testing/` handles mock profiles and traces, and `sync/` owns WebRTC. `server.js` handles
 signaling. The mock connects to Intiface's **device** socket, not the PWA.
 
 - Install with `bun install --frozen-lockfile` or `npm install --no-package-lock`.
-- Run `npm test` for loopback protocol and frame checks. `build` and `lint`
-  are placeholder commands; they provide no verification.
+- Run `npm run typecheck`, `npm run build` and `npm test`. Don't edit emitted
+  `dist/` files. Update the service worker shell when adding browser modules.
 - For changes to browser controls, transport or output, run the Chrome smoke
   test in `README.md`. Record which checks actually ran in the handoff.
 - Keep hardware selection and partner control explicit. Stop must cancel

@@ -227,6 +227,14 @@
         }
 
         /* Controls & Sliders */
+        #demo[hidden] { display: none; }
+        #permissions { font-size: 0.82rem; }
+        #permissions .slider-header { margin-top: 12px; }
+        #permissions select, #device-list { min-width: 0; background: var(--bg-dark); }
+        #channels, #output-stats, #metrics { overflow-wrap: anywhere; }
+        #channels { margin: 8px 0 0; }
+        #demo { margin-bottom: 10px; }
+        button:disabled { opacity: 0.6; cursor: default; }
         .control-group {
             margin-top: 12px;
         }
@@ -535,7 +543,7 @@
                     </div>
                     <div class="control-group">
                         <div class="slider-header">
-                            <label for="intensity-slider">Shared Intensity</label>
+                            <label for="intensity-slider">Requested intensity</label>
                             <span class="slider-val" id="intensity-val">0%</span>
                         </div>
                         <input type="range" id="intensity-slider" min="0" max="100" value="0">
@@ -548,12 +556,35 @@
                         <button class="btn btn-secondary" style="padding: 6px; width: auto;" id="connect">Connect Intiface</button>
                     </div>
                     <div class="card-subtitle" role="status" id="hardware-status">Intiface disconnected</div>
+                    <span class="badge-pill badge-rose" id="demo">Demo Mode (Simulated)</span>
                     <div class="btn-grid">
-                        <select class="btn btn-secondary" aria-label="Vibration output" id="device-list" style="min-width:0;background:var(--bg-dark)" disabled>
+                        <select class="btn btn-secondary" aria-label="Actuator output" id="device-list" disabled>
                             <option value="">No output</option>
                         </select>
                         <button class="btn btn-secondary" id="scan" disabled>Scan</button>
                     </div>
+                    <div class="card-subtitle" id="channels">No active commands</div>
+                    <details id="permissions" class="control-group">
+                        <summary>Local limits &amp; device timing</summary>
+                        <div class="slider-header"><label for="cap">Max intensity</label><output id="cap-val">60%</output></div>
+                        <input id="cap" type="range" min="0" max="100" value="60">
+                        <div class="slider-header"><label for="ramp">Max change per second</label><output id="ramp-val">1/s</output></div>
+                        <input id="ramp" type="range" min="0.1" max="3" step="0.1" value="1">
+                        <div class="slider-header"><label for="latency">Device delay</label><output id="latency-val">0 ms</output></div>
+                        <input id="latency" type="range" min="0" max="200" step="5" value="0">
+                        <label class="slider-header" for="curve">Response curve</label>
+                        <select id="curve" class="btn btn-secondary">
+                            <option value="linear">Linear</option><option value="ease-in">Ease-in</option><option value="soft-cap">Soft cap</option>
+                        </select>
+                        <div class="slider-header">Allowed channels · changes stop output</div>
+                        <div class="btn-grid">
+                            <label><input type="checkbox" id="vibrate" checked> Vibrate</label>
+                            <label><input type="checkbox" id="rotate"> Rotate</label>
+                            <label><input type="checkbox" id="oscillate"> Oscillate</label>
+                            <label><input type="checkbox" id="linear"> Linear</label>
+                        </div>
+                        <label class="control-group" style="display:block"><input type="checkbox" id="reverse"> Reverse bidirectional rotation</label>
+                    </details>
                 </div>
 
                 <div class="card">
@@ -599,20 +630,20 @@
             <div class="view-tab" id="tab-music">
                 <div class="card">
                     <div class="card-title">Audio & Spectrum Reactivity</div>
-                    <div class="card-subtitle">Vibrations auto-sync to live sound or ambient tracks</div>
+                    <div class="card-subtitle">Use local microphone volume to control intensity. Audio stays on this device.</div>
                     <div class="visualizer-box">
                         <canvas id="audio-spectrum-canvas"></canvas>
                     </div>
                     <div style="margin-top: 12px;" class="btn-grid">
-                        <button class="btn btn-primary" id="mic-toggle-btn" onclick="toggleMic()">Start Mic
+                        <button class="btn btn-primary" id="mic-toggle-btn">Start Mic
                             Audio</button>
-                        <button class="btn btn-secondary" onclick="simulateBpmSync()">Sync Ambient Track</button>
+                        <button class="btn btn-secondary" onclick="quickPause()">Stop output</button>
                     </div>
                 </div>
 
                 <div class="card">
                     <div class="card-title">Multi-Layer Soundscape Mixer</div>
-                    <div class="card-subtitle">Mix soothing sound layers into your private session</div>
+                    <div class="card-subtitle">Mixer preview · playback unavailable</div>
                     <div style="display: flex; flex-direction: column; gap: 10px;">
                         <div class="slider-header"><span>Rain & Thunder</span><span class="slider-val">40%</span></div>
                         <input type="range" min="0" max="100" value="40">
@@ -625,12 +656,12 @@
                 <div class="card">
                     <div class="card-title">Biometric Heartbeat Stream</div>
                     <div style="display: flex; align-items: center; gap: 16px; margin: 8px 0;">
-                        <div style="font-size: 2.2rem; font-weight: 700; color: var(--accent-rose);" id="bpm-readout">74
+                        <div style="font-size: 2.2rem; font-weight: 700; color: var(--accent-rose);" id="bpm-readout">—
                             <span style="font-size: 0.8rem; color: var(--text-sub);">BPM</span></div>
-                        <div style="font-size: 0.75rem; color: var(--text-sub);">Apple Watch / Galaxy Fit connected
+                        <div style="font-size: 0.75rem; color: var(--text-sub);">No biometric input
                         </div>
                     </div>
-                    <button class="btn btn-secondary" onclick="pulseHeartbeat()">Stream Pulse to Partner</button>
+                    <button class="btn btn-secondary" disabled>Stream Pulse to Partner</button>
                 </div>
             </div>
 
@@ -639,9 +670,9 @@
                 <div class="card">
                     <div class="card-title">
                         <span>Partner Presence Radar</span>
-                        <span class="badge-pill badge-emerald">Live Proximity</span>
+                        <span class="badge-pill badge-emerald">Visual preview</span>
                     </div>
-                    <div class="card-subtitle">Visual feedback of partner touch focus & intensity</div>
+                    <div class="card-subtitle">Decorative sweep · no proximity sensor</div>
                     <div class="visualizer-box" style="height: 130px;">
                         <canvas id="radar-canvas"></canvas>
                     </div>
@@ -685,19 +716,17 @@
 
                 <div class="card">
                     <div class="card-title">Session Afterglow & Memories</div>
-                    <div class="card-subtitle">Review previous synced sessions & favorite saved patterns</div>
+                    <div class="card-subtitle">Example sessions · no saved history</div>
                     <div style="display: flex; flex-direction: column; gap: 8px;">
                         <div
                             style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8rem;">
                             <span>Late Night Chill (24 mins)</span>
-                            <span style="color: var(--accent-rose); font-weight: 600;"
-                                onclick="triggerToast('Pattern Replayed')">Replay Pattern</span>
+                            <span style="color: var(--accent-rose); font-weight: 600;">Example</span>
                         </div>
                         <div
                             style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8rem;">
                             <span>Sunday Morning Warmth (18 mins)</span>
-                            <span style="color: var(--accent-rose); font-weight: 600;"
-                                onclick="triggerToast('Pattern Replayed')">Replay Pattern</span>
+                            <span style="color: var(--accent-rose); font-weight: 600;">Example</span>
                         </div>
                     </div>
                 </div>
@@ -715,12 +744,14 @@
 
                 <div class="card">
                     <div class="card-title">Hardware Diagnostics & Signal Guard</div>
+                    <div class="card-subtitle" id="output-stats">No commands yet</div>
                     <div class="btn-grid">
                         <button class="btn btn-secondary" style="font-size: 0.75rem;"
                             onclick="openModal('diag-modal')">Device status</button>
                         <button class="btn btn-secondary" style="font-size: 0.75rem;"
                             onclick="quickPause()">Pause output</button>
                     </div>
+                    <button class="btn btn-secondary control-group" id="trace">Record commands</button>
                 </div>
 
                 <div class="card">
@@ -731,8 +762,8 @@
                         <input type="checkbox" id="handedness-toggle" onchange="toggleHandedness()">
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 0.82rem;">Voice Command Control</span>
-                        <input type="checkbox" id="voice-toggle" onchange="toggleVoice()">
+                        <span style="font-size: 0.82rem;">Voice Command Control · unavailable</span>
+                        <input type="checkbox" id="voice-toggle" disabled>
                     </div>
                 </div>
             </div>
@@ -740,7 +771,7 @@
         </div>
 
         <!-- Floating Thumb Quick-Pause Action Button -->
-        <button class="floating-thumb-btn" onclick="quickPause()" title="Quick Pause / Safe Fallback">
+        <button class="floating-thumb-btn" onclick="quickPause()" title="Stop output" aria-label="Stop output">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
             </svg>
@@ -958,24 +989,6 @@
             renderRadar();
         }
 
-        // Audio Spectrum Simulator
-        const specCanvas = document.getElementById('audio-spectrum-canvas');
-        const specCtx = specCanvas.getContext('2d');
-        function renderSpectrum() {
-            specCanvas.width = specCanvas.parentElement.clientWidth;
-            specCanvas.height = specCanvas.parentElement.clientHeight;
-            specCtx.clearRect(0, 0, specCanvas.width, specCanvas.height);
-            const bars = 16;
-            const barWidth = specCanvas.width / bars;
-            for (let i = 0; i < bars; i++) {
-                const barHeight = Math.random() * specCanvas.height * 0.7;
-                specCtx.fillStyle = '#9d4edd';
-                specCtx.fillRect(i * barWidth, specCanvas.height - barHeight, barWidth - 2, barHeight);
-            }
-            requestAnimationFrame(renderSpectrum);
-        }
-        renderSpectrum();
-
         document.getElementById('temp-slider').addEventListener('input', (e) => {
             document.getElementById('temp-val').innerText = e.target.value + '°C';
         });
@@ -988,7 +1001,6 @@
         }
 
         function toggleHandedness() { document.body.classList.toggle('left-handed'); }
-        function toggleVoice() { triggerToast('Voice Command Control Active'); }
 
         const prompts = [
             "Share a warm secret memory",
@@ -1024,22 +1036,8 @@
             }
         }
 
-        function toggleMic() {
-            const btn = document.getElementById('mic-toggle-btn');
-            if (btn.innerText.includes('Start')) {
-                btn.innerText = 'Stop Mic Audio';
-                triggerToast('Microphone Sync Active');
-            } else {
-                btn.innerText = 'Start Mic Audio';
-                triggerToast('Microphone Stopped');
-            }
-        }
-
-        function pulseHeartbeat() { triggerToast('Heartbeat Streamed to Partner'); }
-        function simulateBpmSync() { triggerToast('Ambient Track Synced'); }
-
     </script>
-    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./dist/app.js"></script>
 
 </body>
 
