@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pulse-sync-v3';
+const CACHE_NAME = 'pulse-sync-v4';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -6,6 +6,7 @@ const ASSETS_TO_CACHE = [
     './pulse.svg',
     './css/styles.css',
     './dist/app.js',
+    './dist/studio.js',
     './dist/lib/mapper/index.js',
     './dist/lib/safety/index.js',
     './dist/lib/sync/index.js',

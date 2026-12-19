@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Pulse Sync — Intimate Connection Studio</title>
 
     <!-- PWA Meta Tags -->
@@ -29,543 +29,102 @@
         }
     </script>
 
-    <style>
-        :root {
-            --bg-dark: #08070e;
-            --bg-card: rgba(22, 18, 33, 0.75);
-            --bg-card-hover: rgba(35, 29, 51, 0.88);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --accent-rose: #ff4b72;
-            --accent-rose-glow: rgba(255, 75, 114, 0.45);
-            --accent-violet: #9d4edd;
-            --accent-violet-glow: rgba(157, 78, 221, 0.45);
-            --accent-warm: #ff85a1;
-            --accent-cyan: #4cc9f0;
-            --accent-emerald: #2ec4b6;
-            --text-main: #f8f9fa;
-            --text-sub: #a0a5ba;
-            --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-            --radius-lg: 24px;
-            --radius-md: 16px;
-            --radius-sm: 10px;
-            --dock-height: 72px;
-        }
-
-        body.left-handed {
-            --thumb-position: left;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: var(--font-family);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow-x: hidden;
-            background-image:
-                radial-gradient(circle at 12% 18%, rgba(157, 78, 221, 0.18) 0%, transparent 45%),
-                radial-gradient(circle at 88% 82%, rgba(255, 75, 114, 0.18) 0%, transparent 45%);
-        }
-
-        .app-frame {
-            width: 100%;
-            max-width: 440px;
-            height: 100vh;
-            max-height: 930px;
-            background: rgba(14, 11, 22, 0.96);
-            backdrop-filter: blur(24px);
-            border-radius: 36px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.85), 0 0 45px rgba(157, 78, 221, 0.12);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Top Status & App Bar */
-        .top-bar {
-            padding: 18px 20px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 10;
-            background: linear-gradient(180deg, rgba(8, 7, 14, 0.95) 0%, transparent 100%);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            font-size: 1.15rem;
-            letter-spacing: -0.02em;
-        }
-
-        .brand-logo {
-            width: 30px;
-            height: 30px;
-            background: linear-gradient(135deg, var(--accent-rose), var(--accent-violet));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 14px var(--accent-rose-glow);
-        }
-
-        .status-pill {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--text-sub);
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent-cyan);
-            box-shadow: 0 0 8px var(--accent-cyan);
-            animation: pulse-dot 2s infinite;
-        }
-
-        @keyframes pulse-dot {
-
-            0%,
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: scale(0.8);
-            }
-        }
-
-        /* Main Scrollable Viewport */
-        .viewport {
-            flex: 1;
-            overflow-y: auto;
-            padding: 12px 18px 90px;
-            scroll-behavior: smooth;
-        }
-
-        .viewport::-webkit-scrollbar {
-            display: none;
-        }
-
-        .view-tab {
-            display: none;
-            animation: fadeIn 0.3s ease-out forwards;
-        }
-
-        .view-tab.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Card System */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 18px;
-            margin-bottom: 14px;
-            transition: all 0.25s ease;
-        }
-
-        .card:hover {
-            background: var(--bg-card-hover);
-            border-color: rgba(255, 255, 255, 0.18);
-        }
-
-        .card-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .card-subtitle {
-            font-size: 0.78rem;
-            color: var(--text-sub);
-            margin-top: -6px;
-            margin-bottom: 12px;
-            line-height: 1.35;
-        }
-
-        /* Controls & Sliders */
-        #demo[hidden] { display: none; }
-        #permissions { font-size: 0.82rem; }
-        #permissions .slider-header { margin-top: 12px; }
-        #permissions select, #device-list { min-width: 0; background: var(--bg-dark); }
-        #channels, #output-stats, #metrics { overflow-wrap: anywhere; }
-        #channels { margin: 8px 0 0; }
-        #demo { margin-bottom: 10px; }
-        button:disabled { opacity: 0.6; cursor: default; }
-        .control-group {
-            margin-top: 12px;
-        }
-
-        .slider-header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.78rem;
-            color: var(--text-sub);
-            margin-bottom: 6px;
-        }
-
-        .slider-val {
-            color: var(--accent-rose);
-            font-weight: 600;
-        }
-
-        input[type="range"] {
-            width: 100%;
-            -webkit-appearance: none;
-            height: 8px;
-            border-radius: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            outline: none;
-        }
-
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent-rose), var(--accent-violet));
-            cursor: pointer;
-            box-shadow: 0 0 10px var(--accent-rose-glow);
-        }
-
-        /* Buttons */
-        .btn {
-            width: 100%;
-            padding: 12px;
-            border-radius: var(--radius-md);
-            border: none;
-            font-weight: 600;
-            font-size: 0.88rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--accent-rose), var(--accent-violet));
-            color: white;
-            box-shadow: 0 4px 15px var(--accent-rose-glow);
-        }
-
-        .btn-primary:active {
-            transform: scale(0.98);
-            opacity: 0.9;
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text-main);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .btn-secondary:active {
-            background: rgba(255, 255, 255, 0.14);
-        }
-
-        .btn-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        /* Visualizers & Canvas */
-        .visualizer-box {
-            width: 100%;
-            height: 110px;
-            background: rgba(0, 0, 0, 0.35);
-            border-radius: var(--radius-md);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        canvas {
-            width: 100%;
-            height: 100%;
-        }
-
-        #pattern-canvas {
-            touch-action: none;
-            background: radial-gradient(circle at center, rgba(157, 78, 221, 0.08) 0%, rgba(0, 0, 0, 0.4) 100%);
-            cursor: crosshair;
-        }
-
-        #radar-canvas {
-            background: radial-gradient(circle at center, rgba(76, 201, 240, 0.05) 0%, rgba(0, 0, 0, 0.5) 100%);
-        }
-
-        /* Bottom Navigation Dock */
-        .nav-dock {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: var(--dock-height);
-            background: rgba(10, 8, 18, 0.94);
-            backdrop-filter: blur(25px);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            padding: 6px 4px 18px;
-            z-index: 100;
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: none;
-            border: none;
-            color: var(--text-sub);
-            font-size: 0.62rem;
-            font-weight: 500;
-            cursor: pointer;
-            gap: 3px;
-            transition: color 0.2s ease;
-        }
-
-        .nav-item svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-            transition: transform 0.2s ease;
-        }
-
-        .nav-item.active {
-            color: var(--accent-rose);
-        }
-
-        .nav-item.active svg {
-            transform: translateY(-2px);
-        }
-
-        /* Floating Quick Action Overlay */
-        .floating-thumb-btn {
-            position: absolute;
-            bottom: 82px;
-            right: 18px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent-rose), var(--accent-violet));
-            border: none;
-            color: white;
-            box-shadow: 0 6px 20px var(--accent-rose-glow);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 90;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        body.left-handed .floating-thumb-btn {
-            right: auto;
-            left: 18px;
-        }
-
-        .game-wheel {
-            width: 170px;
-            height: 170px;
-            border-radius: 50%;
-            border: 4px solid var(--accent-violet);
-            margin: 8px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 14px;
-            background: radial-gradient(circle, rgba(157, 78, 221, 0.2) 0%, transparent 70%);
-            font-weight: 600;
-            font-size: 0.82rem;
-            transition: transform 0.6s cubic-bezier(0.1, 0.9, 0.2, 1);
-        }
-
-        /* Modal Sheet */
-        .modal-backdrop {
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(8px);
-            z-index: 200;
-            display: none;
-            align-items: flex-end;
-        }
-
-        .modal-backdrop.active {
-            display: flex;
-        }
-
-        .modal-sheet {
-            width: 100%;
-            background: var(--bg-dark);
-            border-top: 1px solid var(--border-color);
-            border-radius: 28px 28px 0 0;
-            padding: 22px;
-            animation: slideUp 0.3s ease-out;
-        }
-
-        @keyframes slideUp {
-            from {
-                transform: translateY(100%);
-            }
-
-            to {
-                transform: translateY(0);
-            }
-        }
-
-        .badge-pill {
-            font-size: 0.68rem;
-            padding: 3px 8px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text-sub);
-        }
-
-        .badge-cyan {
-            background: rgba(76, 201, 240, 0.15);
-            color: var(--accent-cyan);
-        }
-
-        .badge-rose {
-            background: rgba(255, 75, 114, 0.15);
-            color: var(--accent-rose);
-        }
-
-        .badge-emerald {
-            background: rgba(46, 196, 182, 0.15);
-            color: var(--accent-emerald);
-        }
-    </style>
+    <link rel="stylesheet" href="./css/styles.css">
 </head>
-
 <body>
-
     <div class="app-frame">
-        <!-- Top Bar -->
-        <div class="top-bar">
+        <header class="rail">
             <div class="brand">
-                <div class="brand-logo">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
-                        <path
-                            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-                    </svg>
-                </div>
-                <span>Pulse Sync</span>
+                <svg viewBox="0 0 36 36" aria-hidden="true">
+                    <path d="M2 17v3m6-9v15M14 5v26M20 10v16m6-18v20m6-13v6"/>
+                </svg>
+                Pulse Sync
             </div>
-            <div class="status-pill" id="global-status">
-                <div class="status-dot"></div>
-                <span id="status-text" role="status">Pulse Sync</span>
+            <div class="nav-dock" role="tablist" aria-label="Studio">
+                <button class="nav-item" role="tab" aria-selected="true" aria-controls="tab-session">
+                    <svg aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Session
+                </button>
+                <button class="nav-item" role="tab" aria-controls="tab-pattern">
+                    <svg aria-hidden="true"><path d="M14 5l5 5m-16 11 1-5L16 4q2-2 4 0t0 4L8 20z"/></svg>Canvas
+                </button>
+                <button class="nav-item" role="tab" aria-controls="tab-music">
+                    <svg aria-hidden="true"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg>Sound
+                </button>
+                <button class="nav-item" role="tab" aria-controls="tab-sensory">
+                    <svg aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M7 7a7 7 0 0 0 0 10m10 0a7 7 0 0 0 0-10M4 4a11 11 0 0 0 0 16m16 0a11 11 0 0 0 0-16"/></svg>Sensory
+                </button>
+                <button class="nav-item" role="tab" aria-controls="tab-games">
+                    <svg aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 0l-1-1H8l-1 1q-5 5-5 0l1-5q1-6 5-6zM6 11h4M8 9v4m7-1h.1M18 10h.1"/></svg>Games
+                </button>
+                <button class="nav-item" role="tab" aria-controls="tab-settings">
+                    <svg aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.7 2.4 2.1 1.2 2.5-.6 2 3.5-1.8 1.8v3.4l1.8 1.8-2 3.5-2.5-.6-2.1 1.2L14 22h-4l-.7-2.4-2.1-1.2-2.5.6-2-3.5 1.8-1.8v-3.4L2.7 8.5l2-3.5 2.5.6 2.1-1.2z"/></svg>Settings
+                </button>
             </div>
-        </div>
-
-        <!-- Scrollable Viewport -->
-        <div class="viewport">
-
-            <!-- TAB 1: SESSION (Multi-Device & Live Controls) -->
+            <button class="floating-thumb-btn btn" onclick="quickPause(); triggerToast('Output stopped')">
+                <svg aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>Stop output
+            </button>
+        </header>
+        <div id="status-text" role="status"></div>
+        <main class="viewport">
+            <div class="page-title">
+                <h1 id="page-title">Your session</h1>
+                <span id="demo" class="badge-pill">Demo Mode (Simulated)</span>
+            </div>
             <div class="view-tab active" id="tab-session">
-                <div class="card">
-                    <div class="card-title">
-                        <span>P2P Sync Room</span>
-                        <span class="badge-pill badge-cyan" id="peer-count-badge">Connecting…</span>
+                <section class="card intensity">
+                    <div class="wave-stage">
+                        <canvas id="live-wave-canvas" aria-hidden="true"></canvas>
+                        <label for="intensity-slider">Intensity</label>
+                        <span id="intensity-val" aria-hidden="true"><span id="level">0</span><small>%</small></span>
                     </div>
-                    <div class="card-subtitle">Share the link with one partner. Choose Partner Leads to accept their input.</div>
-                    <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: var(--radius-sm); margin-bottom: 4px;">
-                        <div>
-                            <div style="font-size: 0.72rem; color: var(--text-sub);">Room prefix</div>
-                            <div style="font-size: 0.95rem; font-weight: 700; color: var(--accent-cyan);" id="room-id-display">room-loading</div>
+                    <input type="range" id="intensity-slider" min="0" max="100" value="0">
+                    <div class="scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+                    <div class="lead-row">
+                        <h2>Session control</h2>
+                        <div class="leader" role="group" aria-label="Session control">
+                            <button class="btn btn-primary" id="local" aria-pressed="true">
+                                <svg aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2q0-5 8-5t8 5v2"/></svg>I lead
+                            </button>
+                            <button class="btn btn-secondary" id="partner" disabled aria-pressed="false">
+                                <svg aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1q0-5 7-5t7 5v1m0-16a3.5 3.5 0 0 1 0 7m2 3q4 1 4 5v1"/></svg>Partner leads
+                            </button>
                         </div>
-                        <div style="display: flex; gap: 6px;">
-                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem; width: auto;" onclick="copyRoomInvite()">Copy Link</button>
-                            <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.75rem; width: auto;" onclick="createNewRoom()">New Room</button>
-                        </div>
                     </div>
-                </div>
-
-                <div class="card">
+                </section>
+                <section class="card room">
                     <div class="card-title">
-                        <span>Live Partner Wave</span>
-                        <span class="badge-pill badge-cyan" id="rtt">RTT —</span>
+                        <h2><svg aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Sync room</h2>
+                        <span id="peer-count-badge" role="status">Connecting…</span>
                     </div>
-                    <div class="visualizer-box">
-                        <canvas id="live-wave-canvas"></canvas>
+                    <p class="card-subtitle" id="room-help">Share an invite link to connect with a partner.</p>
+                    <div class="room-id">Room ID <code id="room-id-display">—</code><span id="rtt">RTT —</span></div>
+                    <div class="btn-grid">
+                        <button class="btn btn-primary" onclick="copyRoomInvite()">
+                            <svg aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2"/></svg>Copy link
+                        </button>
+                        <button class="btn btn-secondary" onclick="createNewRoom()">
+                            <svg aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New room
+                        </button>
                     </div>
-                    <div class="control-group">
-                        <div class="slider-header">
-                            <label for="intensity-slider">Requested intensity</label>
-                            <span class="slider-val" id="intensity-val">0%</span>
-                        </div>
-                        <input type="range" id="intensity-slider" min="0" max="100" value="0">
-                    </div>
-                </div>
-
-                <div class="card">
+                </section>
+                <div class="card device">
                     <div class="card-title">
-                        <span>Hardware Control Hub</span>
-                        <button class="btn btn-secondary" style="padding: 6px; width: auto;" id="connect">Connect Intiface</button>
+                        <h2><svg aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="4"/><path d="M11 17h2M2 9v6m20-6v6"/></svg>Device output</h2>
+                        <button class="connect" id="connect">Connect Intiface</button>
                     </div>
                     <div class="card-subtitle" role="status" id="hardware-status">Intiface disconnected</div>
-                    <span class="badge-pill badge-rose" id="demo">Demo Mode (Simulated)</span>
-                    <div class="btn-grid">
+                    <div class="device-picker">
                         <select class="btn btn-secondary" aria-label="Actuator output" id="device-list" disabled>
                             <option value="">No output</option>
                         </select>
-                        <button class="btn btn-secondary" id="scan" disabled>Scan</button>
+                        <button class="btn btn-secondary" id="scan" disabled>
+                            <svg aria-hidden="true"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5M8 20H3v-4m0-4h18"/></svg>Scan
+                        </button>
                     </div>
-                    <div class="card-subtitle" id="channels">No active commands</div>
+                    <div class="card-subtitle" id="channels" hidden>No active commands</div>
                     <details id="permissions" class="control-group">
-                        <summary>Local limits &amp; device timing</summary>
+                        <summary><svg aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Local limits &amp; device timing</summary>
+                        <div class="limits">
                         <div class="slider-header"><label for="cap">Max intensity</label><output id="cap-val">60%</output></div>
                         <input id="cap" type="range" min="0" max="100" value="60">
                         <div class="slider-header"><label for="ramp">Max change per second</label><output id="ramp-val">1/s</output></div>
@@ -584,28 +143,20 @@
                             <label><input type="checkbox" id="linear"> Linear</label>
                         </div>
                         <label class="control-group" style="display:block"><input type="checkbox" id="reverse"> Reverse bidirectional rotation</label>
+                        </div>
                     </details>
                 </div>
-
-                <div class="card">
-                    <div class="card-title">Hand Over Control</div>
-                    <div class="btn-grid">
-                        <button class="btn btn-secondary" id="partner" disabled>Partner Leads</button>
-                        <button class="btn btn-primary" id="local">I Lead</button>
-                    </div>
-                </div>
             </div>
-
             <!-- TAB 2: PATTERN CANVAS (Custom Vibration Curve Designer) -->
             <div class="view-tab" id="tab-pattern">
                 <div class="card">
                     <div class="card-title">
-                        <span>Pattern Canvas</span>
+                        <h2>Pattern Canvas</h2>
                         <span class="badge-pill badge-rose">Draw Custom Curve</span>
                     </div>
-                    <div class="card-subtitle">Drag finger on canvas below to create real-time tactile rhythms</div>
-                    <div class="visualizer-box" style="height: 140px;">
-                        <canvas id="pattern-canvas"></canvas>
+                    <div class="card-subtitle">Draw a curve or choose a preset. Higher points mean more intensity.</div>
+                    <div class="visualizer-box">
+                        <canvas id="pattern-canvas" aria-label="Draw a pattern or use a preset below"></canvas>
                     </div>
                     <div style="margin-top: 10px;" class="btn-grid">
                         <button class="btn btn-secondary" onclick="clearPatternCanvas()">Clear Canvas</button>
@@ -614,7 +165,7 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-title">Preset Vibration Curves</div>
+                    <h2 class="card-title">Preset Vibration Curves</h2>
                     <div class="btn-grid" style="grid-template-columns: repeat(3, 1fr); gap: 8px;">
                         <button class="btn btn-secondary" style="padding: 8px; font-size: 0.75rem;"
                             onclick="loadPresetWave('ocean')">Ocean Tide</button>
@@ -629,7 +180,7 @@
             <!-- TAB 3: MUSIC & SOUNDSCAPES -->
             <div class="view-tab" id="tab-music">
                 <div class="card">
-                    <div class="card-title">Audio & Spectrum Reactivity</div>
+                    <h2 class="card-title">Audio & Spectrum Reactivity</h2>
                     <div class="card-subtitle">Use local microphone volume to control intensity. Audio stays on this device.</div>
                     <div class="visualizer-box">
                         <canvas id="audio-spectrum-canvas"></canvas>
@@ -642,19 +193,19 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-title">Multi-Layer Soundscape Mixer</div>
+                    <h2 class="card-title">Multi-Layer Soundscape Mixer</h2>
                     <div class="card-subtitle">Mixer preview · playback unavailable</div>
                     <div style="display: flex; flex-direction: column; gap: 10px;">
                         <div class="slider-header"><span>Rain & Thunder</span><span class="slider-val">40%</span></div>
-                        <input type="range" min="0" max="100" value="40">
+                        <input type="range" min="0" max="100" value="40" aria-label="Rain and thunder preview" disabled>
                         <div class="slider-header"><span>Warm Binaural Alpha (10Hz)</span><span
                                 class="slider-val">65%</span></div>
-                        <input type="range" min="0" max="100" value="65">
+                        <input type="range" min="0" max="100" value="65" aria-label="Binaural preview" disabled>
                     </div>
                 </div>
 
                 <div class="card">
-                    <div class="card-title">Biometric Heartbeat Stream</div>
+                    <h2 class="card-title">Biometric Heartbeat Stream</h2>
                     <div style="display: flex; align-items: center; gap: 16px; margin: 8px 0;">
                         <div style="font-size: 2.2rem; font-weight: 700; color: var(--accent-rose);" id="bpm-readout">—
                             <span style="font-size: 0.8rem; color: var(--text-sub);">BPM</span></div>
@@ -669,7 +220,7 @@
             <div class="view-tab" id="tab-sensory">
                 <div class="card">
                     <div class="card-title">
-                        <span>Partner Presence Radar</span>
+                        <h2>Partner Presence Radar</h2>
                         <span class="badge-pill badge-emerald">Visual preview</span>
                     </div>
                     <div class="card-subtitle">Decorative sweep · no proximity sensor</div>
@@ -679,7 +230,7 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-title">4-7-8 Breathing Harmony</div>
+                    <h2 class="card-title">4-7-8 Breathing Harmony</h2>
                     <div class="card-subtitle">Synchronize breath cycles before intimacy</div>
                     <div style="text-align: center; padding: 14px 0;">
                         <div id="breath-circle"
@@ -692,10 +243,10 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-title">Thermal Feedback Simulation</div>
+                    <h2 class="card-title">Thermal Feedback Simulation</h2>
                     <div class="control-group">
                         <div class="slider-header">
-                            <span>Warmth Level</span>
+                            <label for="temp-slider">Warmth Level</label>
                             <span class="slider-val" id="temp-val">37.5°C</span>
                         </div>
                         <input type="range" id="temp-slider" min="35" max="42" step="0.5" value="37.5">
@@ -706,7 +257,7 @@
             <!-- TAB 5: GAMES & MEMORIES -->
             <div class="view-tab" id="tab-games">
                 <div class="card">
-                    <div class="card-title">Truth or Pulse Wheel</div>
+                    <h2 class="card-title">Truth or Pulse Wheel</h2>
                     <div class="card-subtitle">Spin for shared intimate challenges</div>
                     <div class="game-wheel" id="game-wheel">
                         Tap Spin to start partner challenge
@@ -715,7 +266,7 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-title">Session Afterglow & Memories</div>
+                    <h2 class="card-title">Session Afterglow & Memories</h2>
                     <div class="card-subtitle">Example sessions · no saved history</div>
                     <div style="display: flex; flex-direction: column; gap: 8px;">
                         <div
@@ -735,7 +286,7 @@
             <!-- TAB 6: SETTINGS & DIAGNOSTICS -->
             <div class="view-tab" id="tab-settings">
                 <div class="card">
-                    <div class="card-title">Connection diagnostics</div>
+                    <h2 class="card-title">Connection diagnostics</h2>
                     <div style="font-size: 0.78rem; color: var(--text-sub); line-height: 1.4; margin-bottom: 10px;">
                         Room IDs and connection setup go through the server. Intensity travels over WebRTC.
                     </div>
@@ -743,7 +294,7 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-title">Hardware Diagnostics & Signal Guard</div>
+                    <h2 class="card-title">Hardware Diagnostics & Signal Guard</h2>
                     <div class="card-subtitle" id="output-stats">No commands yet</div>
                     <div class="btn-grid">
                         <button class="btn btn-secondary" style="font-size: 0.75rem;"
@@ -755,76 +306,23 @@
                 </div>
 
                 <div class="card">
-                    <div class="card-title">Ergonomics & Accessibility</div>
+                    <h2 class="card-title">Ergonomics & Accessibility</h2>
                     <div
                         style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <span style="font-size: 0.82rem;">Left-Handed Ergonomics Mode</span>
+                        <label for="handedness-toggle">Left-handed mobile controls</label>
                         <input type="checkbox" id="handedness-toggle" onchange="toggleHandedness()">
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 0.82rem;">Voice Command Control · unavailable</span>
+                        <label for="voice-toggle">Voice Command Control · unavailable</label>
                         <input type="checkbox" id="voice-toggle" disabled>
                     </div>
                 </div>
             </div>
 
-        </div>
-
-        <!-- Floating Thumb Quick-Pause Action Button -->
-        <button class="floating-thumb-btn" onclick="quickPause()" title="Stop output" aria-label="Stop output">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-            </svg>
-        </button>
-
-        <!-- Navigation Dock (6 Tabs) -->
-        <div class="nav-dock">
-            <button class="nav-item active" onclick="switchTab('tab-session', this)">
-                <svg viewBox="0 0 24 24">
-                    <path
-                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
-                </svg>
-                <span>Session</span>
-            </button>
-            <button class="nav-item" onclick="switchTab('tab-pattern', this)">
-                <svg viewBox="0 0 24 24">
-                    <path
-                        d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
-                </svg>
-                <span>Canvas</span>
-            </button>
-            <button class="nav-item" onclick="switchTab('tab-music', this)">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
-                </svg>
-                <span>Sound</span>
-            </button>
-            <button class="nav-item" onclick="switchTab('tab-sensory', this)">
-                <svg viewBox="0 0 24 24">
-                    <path
-                        d="M12 2c1.1 0 2 .9 2 2v1.18c2.16.42 3.84 2.1 4.28 4.26H19.5c1.1 0 2 .9 2 2s-.9 2-2 2h-1.22c-.44 2.16-2.12 3.84-4.28 4.26V19.5c0 1.1-.9 2-2 2s-2-.9-2-2v-1.22c-2.16-.44-3.84-2.12-4.26-4.28H4.5c-1.1 0-2-.9-2-2s.9-2 2-2h1.24c.42-2.16 2.1-3.84 4.26-4.26V4c0-1.1.9-2 2-2z" />
-                </svg>
-                <span>Sensory</span>
-            </button>
-            <button class="nav-item" onclick="switchTab('tab-games', this)">
-                <svg viewBox="0 0 24 24">
-                    <path
-                        d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
-                </svg>
-                <span>Games</span>
-            </button>
-            <button class="nav-item" onclick="switchTab('tab-settings', this)">
-                <svg viewBox="0 0 24 24">
-                    <path
-                        d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
-                </svg>
-                <span>Settings</span>
-            </button>
-        </div>
+        </main>
     </div>
-
     <!-- Modal Sheets -->
-    <div class="modal-backdrop" id="security-modal" onclick="closeModal('security-modal')">
+    <dialog aria-label="WebRTC statistics" id="security-modal" onclick="closeModal('security-modal')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 10px;">WebRTC statistics</div>
             <div style="font-size: 0.82rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 18px;">
@@ -832,9 +330,9 @@
             </div>
             <button class="btn btn-primary" onclick="closeModal('security-modal')">Close</button>
         </div>
-    </div>
+    </dialog>
 
-    <div class="modal-backdrop" id="diag-modal" onclick="closeModal('diag-modal')">
+    <dialog aria-label="Intiface output" id="diag-modal" onclick="closeModal('diag-modal')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 10px;">Intiface output</div>
             <div style="font-size: 0.8rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 18px;">
@@ -842,58 +340,16 @@
             </div>
             <button class="btn btn-primary" onclick="closeModal('diag-modal')">Close Diag</button>
         </div>
-    </div>
+    </dialog>
 
     <script>
-        function switchTab(tabId, el) {
-            document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            el.classList.add('active');
-            if (tabId === 'tab-pattern') initPatternCanvas();
-            if (tabId === 'tab-sensory') initRadarCanvas();
-        }
-
-        // Live Wave Visualizer
-        const waveCanvas = document.getElementById('live-wave-canvas');
-        const waveCtx = waveCanvas.getContext('2d');
-        let wavePhase = 0;
-
-        function resizeCanvases() {
-            waveCanvas.width = waveCanvas.parentElement.clientWidth;
-            waveCanvas.height = waveCanvas.parentElement.clientHeight;
-        }
-        window.addEventListener('resize', resizeCanvases);
-        resizeCanvases();
-
-        function renderWave() {
-            waveCtx.clearRect(0, 0, waveCanvas.width, waveCanvas.height);
-            waveCtx.beginPath();
-            waveCtx.lineWidth = 3;
-            waveCtx.strokeStyle = '#ff4b72';
-
-            const width = waveCanvas.width;
-            const height = waveCanvas.height;
-            const amplitude = Number(document.getElementById('intensity-slider').value) * 0.35;
-            const frequency = 0.02;
-
-            for (let x = 0; x < width; x++) {
-                const y = height / 2 + Math.sin(x * frequency + wavePhase) * amplitude;
-                if (x === 0) waveCtx.moveTo(x, y);
-                else waveCtx.lineTo(x, y);
-            }
-            waveCtx.stroke();
-            wavePhase += 0.08;
-            requestAnimationFrame(renderWave);
-        }
-        renderWave();
-
         // Pattern Canvas Drawing
         let pCanvas, pCtx;
         let isDrawing = false;
         let patternPoints = [];
 
         function initPatternCanvas() {
+            if (pCanvas) return;
             pCanvas = document.getElementById('pattern-canvas');
             pCtx = pCanvas.getContext('2d');
             pCanvas.width = pCanvas.parentElement.clientWidth;
@@ -916,12 +372,12 @@
 
         function addPoint(e) {
             const rect = pCanvas.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+            const x = (e.clientX - rect.left) * pCanvas.width / rect.width;
+            const y = (e.clientY - rect.top) * pCanvas.height / rect.height;
             patternPoints.push({ x, y });
 
             pCtx.lineWidth = 4;
-            pCtx.strokeStyle = '#9d4edd';
+            pCtx.strokeStyle = getComputedStyle(pCanvas).getPropertyValue('--accent-rose');
             pCtx.lineTo(x, y);
             pCtx.stroke();
             pCtx.beginPath();
@@ -930,6 +386,7 @@
 
         function clearPatternCanvas() {
             quickPause();
+            pCtx?.beginPath();
             if (pCtx) pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
             patternPoints = [];
             triggerToast('Canvas Cleared');
@@ -956,7 +413,9 @@
         }
 
         // Radar Visualizer
+        let radarFrame;
         function initRadarCanvas() {
+            cancelAnimationFrame(radarFrame);
             const rCanvas = document.getElementById('radar-canvas');
             const rCtx = rCanvas.getContext('2d');
             rCanvas.width = rCanvas.parentElement.clientWidth;
@@ -982,8 +441,9 @@
                 rCtx.fill();
 
                 radarAngle += 0.03;
-                if (document.getElementById('tab-sensory').classList.contains('active')) {
-                    requestAnimationFrame(renderRadar);
+                if (document.getElementById('tab-sensory').classList.contains('active') &&
+                    !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    radarFrame = requestAnimationFrame(renderRadar);
                 }
             }
             renderRadar();
@@ -993,11 +453,13 @@
             document.getElementById('temp-val').innerText = e.target.value + '°C';
         });
 
+        let toastTimer;
         function triggerToast(msg) {
             const statusText = document.getElementById('status-text');
-            const orig = statusText.innerText;
-            statusText.innerText = msg;
-            setTimeout(() => { statusText.innerText = orig; }, 2400);
+            clearTimeout(toastTimer);
+            statusText.textContent = msg;
+            statusText.classList.add('show');
+            toastTimer = setTimeout(() => statusText.classList.remove('show'), 2400);
         }
 
         function toggleHandedness() { document.body.classList.toggle('left-handed'); }
@@ -1018,8 +480,8 @@
             }, 600);
         }
 
-        function openModal(id) { document.getElementById(id).classList.add('active'); }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        function openModal(id) { document.getElementById(id).showModal(); }
+        function closeModal(id) { document.getElementById(id).close(); }
 
         let breathingActive = false;
         function toggleBreathing() {

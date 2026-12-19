@@ -1,4 +1,5 @@
 import { invite, joinRoom, type Metrics } from './lib/sync/index.js';
+import { initStudio, paintRange } from './studio.js';
 import { channels, unit, type Curve } from './lib/mapper/index.js';
 import { heartbeatMs, type Permissions } from './lib/safety/index.js';
 import { profiles } from './lib/testing/index.js';
@@ -20,6 +21,7 @@ const el = (id: string) => document.getElementById(id)!;
 const input = (id: string) => el(id) as HTMLInputElement;
 const button = (id: string) => el(id) as HTMLButtonElement;
 const slider = input('intensity-slider');
+const setWave = initStudio();
 const outputs = el('device-list') as HTMLSelectElement;
 const worker = new Worker(new URL('./lib/transport/worker.js', import.meta.url), { type: 'module' });
 const post = (data: Request) => worker.postMessage(data);
@@ -42,7 +44,10 @@ function settings(): Permissions {
 
 function output(value: number, age = 0) {
   slider.value = String(Math.round(unit(value) * 100));
-  el('intensity-val').textContent = `${slider.value}%`;
+  el('level').textContent = slider.value;
+  slider.setAttribute('aria-valuetext', `${slider.value}%`);
+  paintRange(slider);
+  setWave(slider.valueAsNumber / 100);
   if (!outputs.value) return;
   if (!armed && value > 0) {
     post({ type: 'arm', id: outputs.value, limits: settings() });
@@ -103,7 +108,7 @@ window.playPattern = levels => {
     const phase = ((performance.now() - start) % 3000) / 3000;
     transmit(unit(levels[Math.floor(phase * levels.length)] / 100));
   }, 50);
-  window.triggerToast('Looping • Pause to stop');
+  window.triggerToast('Pattern playing · Stop output to end');
 };
 
 button('mic-toggle-btn').onclick = async () => {
@@ -111,6 +116,7 @@ button('mic-toggle-btn').onclick = async () => {
   window.quickPause();
   if (wasRunning) return;
   const token = generation;
+  button('mic-toggle-btn').textContent = 'Requesting microphone…';
   try {
     const source = await microphone();
     if (generation !== token) return source.close();
@@ -124,19 +130,22 @@ button('mic-toggle-btn').onclick = async () => {
       transmit(level);
       canvas.width = canvas.clientWidth;
       canvas.height = canvas.clientHeight;
-      ctx.fillStyle = '#9d4edd';
+      ctx.fillStyle = getComputedStyle(canvas).getPropertyValue('--accent-rose');
       const width = canvas.width / 32;
       for (let i = 0; i < 32; i++) {
         ctx.fillRect(i * width, canvas.height, width - 2, -bins[i * 3] * canvas.height / 255);
       }
     }, 50);
   } catch (error) {
+    if (generation !== token) return;
+    button('mic-toggle-btn').textContent = 'Start Mic Audio';
     console.warn('Microphone startup failed', error);
     window.triggerToast('Microphone unavailable');
   }
 };
 
 function deviceStatus(state: BridgeState) {
+  const failed = connecting && !state.connected;
   const previous = outputs.value;
   const wasConnected = connected;
   connected = state.connected;
@@ -152,10 +161,13 @@ function deviceStatus(state: BridgeState) {
   button('connect').textContent = connected ? 'Disconnect' : 'Connect Intiface';
   button('scan').disabled = !connected;
   el('hardware-status').textContent = connected ? `${state.label} · ${options.length} supported devices` : state.label;
+  if (failed) el('hardware-status').textContent = 'Couldn’t connect. Start Intiface Central and try again.';
   showSelection();
 }
 function showSelection() {
   input('latency').value = String(offsets.get(outputs.value) ?? 0);
+  paintRange(input('latency'));
+  el('channels').hidden = !outputs.value;
   el('latency-val').textContent = `${input('latency').value} ms`;
   el('device-summary').textContent = `${connected ? 'Intiface' : 'Demo Mode (Simulated)'} · ${outputs.selectedOptions[0]?.text ?? 'No output'}`;
 }
@@ -235,7 +247,12 @@ function openRoom() {
     drop() { dropped++; },
     stats: metrics,
     status(label, ready) {
-      el('peer-count-badge').textContent = label;
+      const badge = el('peer-count-badge');
+      if (badge.textContent !== label) badge.textContent = label;
+      badge.classList.toggle('ready', ready);
+      el('room-help').textContent = ready
+        ? 'Choose Partner leads to accept their input.'
+        : 'Share an invite link to connect with a partner.';
       button('partner').disabled = !ready;
       if (!ready) {
         metrics();
