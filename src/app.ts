@@ -44,8 +44,9 @@ function settings(): Permissions {
 
 function output(value: number, age = 0) {
   slider.value = String(Math.round(unit(value) * 100));
-  el('level').textContent = slider.value;
-  slider.setAttribute('aria-valuetext', `${slider.value}%`);
+  const pct = `${slider.value}%`;
+  el('level').textContent = pct;
+  slider.setAttribute('aria-valuetext', pct);
   paintRange(slider);
   setWave(slider.valueAsNumber / 100);
   if (!outputs.value) return;

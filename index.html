@@ -75,7 +75,7 @@
                     <div class="wave-stage">
                         <canvas id="live-wave-canvas" aria-hidden="true"></canvas>
                         <label for="intensity-slider">Intensity</label>
-                        <span id="intensity-val" aria-hidden="true"><span id="level">0</span><small>%</small></span>
+                        <span id="intensity-val" aria-hidden="true"><span id="level">0%</span></span>
                     </div>
                     <input type="range" id="intensity-slider" min="0" max="100" value="0">
                     <div class="scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
@@ -324,21 +324,21 @@
     <!-- Modal Sheets -->
     <dialog aria-label="WebRTC statistics" id="security-modal" onclick="closeModal('security-modal')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
-            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 10px;">WebRTC statistics</div>
-            <div style="font-size: 0.82rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 18px;">
+            <h2 class="modal-title">WebRTC statistics</h2>
+            <p class="modal-copy">
                 <span id="metrics">No connected peer</span>
-            </div>
+            </p>
             <button class="btn btn-primary" onclick="closeModal('security-modal')">Close</button>
         </div>
     </dialog>
 
     <dialog aria-label="Intiface output" id="diag-modal" onclick="closeModal('diag-modal')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
-            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 10px;">Intiface output</div>
-            <div style="font-size: 0.8rem; color: var(--text-sub); line-height: 1.5; margin-bottom: 18px;">
+            <h2 class="modal-title">Intiface output</h2>
+            <p class="modal-copy">
                 <span id="device-summary">No output</span>
-            </div>
-            <button class="btn btn-primary" onclick="closeModal('diag-modal')">Close Diag</button>
+            </p>
+            <button class="btn btn-primary" onclick="closeModal('diag-modal')">Close</button>
         </div>
     </dialog>
 
