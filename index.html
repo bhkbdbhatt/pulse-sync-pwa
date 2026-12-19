@@ -17,6 +17,19 @@
 
     <!-- Service Worker Registration -->
     <script>
+        // Defensive stubs for module-provided globals (prevents ReferenceError if dist/app.js fails to load).
+        window.triggerToast = window.triggerToast || function (msg) {
+            var el = document.getElementById('status-text');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+        };
+        window.quickPause = window.quickPause || function () { window.triggerToast('App is still loading'); };
+        window.playPattern = window.playPattern || function () { window.triggerToast('App is still loading'); };
+        window.createNewRoom = window.createNewRoom || function () { window.triggerToast('App is still loading'); };
+        window.copyRoomInvite = window.copyRoomInvite || function () { window.triggerToast('App is still loading'); };
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js')
@@ -61,7 +74,7 @@
                     <svg aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.7 2.4 2.1 1.2 2.5-.6 2 3.5-1.8 1.8v3.4l1.8 1.8-2 3.5-2.5-.6-2.1 1.2L14 22h-4l-.7-2.4-2.1-1.2-2.5.6-2-3.5 1.8-1.8v-3.4L2.7 8.5l2-3.5 2.5.6 2.1-1.2z"/></svg>Settings
                 </button>
             </div>
-            <button class="floating-thumb-btn btn" onclick="quickPause(); triggerToast('Output stopped')">
+            <button class="floating-thumb-btn btn" onclick="window.quickPause && window.quickPause(); window.triggerToast && window.triggerToast('Output stopped')">
                 <svg aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></svg>Stop output
             </button>
         </header>
@@ -501,6 +514,13 @@
 
     </script>
     <script type="module" src="./dist/app.js"></script>
+    <script>
+        window.addEventListener('error', function (e) {
+            if (e && e.filename && e.filename.indexOf('/dist/app.js') !== -1) {
+                window.triggerToast && window.triggerToast('App failed to load. Refresh after deploy.');
+            }
+        }, true);
+    </script>
 
 </body>
 
