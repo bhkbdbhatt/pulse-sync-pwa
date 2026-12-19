@@ -25,7 +25,7 @@
     accent-color: var(--accent-rose);
 }
 * { box-sizing: border-box; margin: 0; }
-[hidden], .view-tab:not(.active) { display: none; }
+[hidden], .view-tab:not(.active) { display: none !important; }
 button, input, select { font: inherit; color: inherit; min-width: 0; }
 button, summary, select, input { cursor: pointer; touch-action: manipulation; }
 button { background: none; border: none; padding: 0; }
@@ -110,6 +110,9 @@ svg {
 .btn-primary { background: var(--accent-rose); color: var(--rose-ink); }
 .btn-secondary { background: var(--raised); border-color: #423e49; }
 .btn:active:enabled, .nav-item:active { transform: scale(.975); }
+.card, .btn, .nav-item, input, select, summary { transition-timing-function: var(--ease); }
+.card { transition: border-color .2s, background-color .2s, transform .2s; }
+#tab-session .card:hover { border-color: #4a4652; }
 .btn.floating-thumb-btn {
     width: auto;
     color: var(--accent-rose);
@@ -133,7 +136,7 @@ h1 { font: 400 clamp(2rem, 4vw, 3rem)/1.14 Georgia, serif; letter-spacing: -.04e
     color: var(--text-sub);
 }
 .badge-pill { background: var(--raised); border-radius: 20px; padding: 6px 12px; }
-#demo { background: #282128; color: #f4b9c5; border: 1px solid #49303c; gap: 8px; }
+#demo { background: #282128; color: #f4b9c5; border: 1px solid #49303c; gap: 8px; transition: opacity .2s, transform .2s; }
 #demo::before, #peer-count-badge::before {
     content: "";
     width: 7px;
@@ -326,6 +329,8 @@ dialog {
 dialog[open] { animation: arrive .25s var(--ease); }
 dialog::backdrop { background: #07050abd; backdrop-filter: blur(6px); }
 .modal-sheet { padding: 24px; }
+.modal-title { font-size: 1.1rem; margin-bottom: 10px; }
+.modal-copy { font-size: .875rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 18px; overflow-wrap: anywhere; }
 #status-text {
     position: fixed;
     z-index: 5;
