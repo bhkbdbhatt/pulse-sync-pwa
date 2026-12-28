@@ -42,7 +42,7 @@ export function signer(roomId: string, secret: string) {
   };
 }
 
-export function joinRoom({ roomId, key }: ReturnType<typeof invite>, listener: Listener) {
+export function joinRoom({ roomId, key }: ReturnType<typeof invite>, listener: Listener, signalingUrl?: string) {
   const auth = signer(roomId, key);
   let ws: WebSocket, peer: RTCPeerConnection | undefined, channel: RTCDataChannel | undefined;
   let heartbeat: number | undefined, retry: number | undefined;
@@ -139,7 +139,7 @@ export function joinRoom({ roomId, key }: ReturnType<typeof invite>, listener: L
   }
 
   function connect() {
-    const socket = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`);
+    const socket = ws = new WebSocket(signalingUrl ?? `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`);
     socket.onopen = () => signal({ type: 'join-room', roomId });
     socket.onmessage = event => {
       const data = JSON.parse(event.data);

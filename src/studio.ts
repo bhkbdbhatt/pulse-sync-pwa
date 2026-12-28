@@ -1,7 +1,6 @@
 declare global {
   interface Window {
     initPatternCanvas(): void;
-    initRadarCanvas(): void;
   }
 }
 
@@ -29,7 +28,7 @@ export function initStudio() {
     document.getElementById('page-title')!.textContent = headings[index];
     window.scrollTo(0, 0);
     if (panels[index].id === 'tab-pattern') window.initPatternCanvas();
-    if (panels[index].id === 'tab-sensory') window.initRadarCanvas();
+    document.dispatchEvent(new Event('pulse-tab-change'));
   }
 
   tabs.forEach((tab, i) => {

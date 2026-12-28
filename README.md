@@ -110,3 +110,13 @@ pattern playback, pause, peer loss and a main-window timer stall. It closes them
 For controller testing, enable supported gamepad discovery in Central,
 scan, and select a device exposing a vibration feature. Physical rumble is
 not covered by the smoke test. This setup targets local peers without TURN.
+
+## Built-in phone haptics (local only)
+
+Open **Session → Phone haptics** on a supported mobile browser, such as Android Chrome. Tap **Play on phone** to try a short test, double cue, six-beat metronome or bounded custom pulse train. No Intiface connection, device selection, microphone or partner is required. Stop phone or the global Stop output cancels playback; changing controls, leaving the Session tab or hiding the page also stops it. Starting a phone cue revokes existing partner control and stops the selected external output. No phone haptics data is sent to the peer. Unsupported or rejected API requests show a visual preview instead. API acceptance is not proof of motor movement: check the system vibration / Do Not Disturb settings and test on actual hardware. The web API controls timing, not motor amplitude. No background vibration or automatic replay is attempted. See https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate.
+
+## Production local tools and deployment
+
+Normal visits no longer expose simulated actuator profiles. Developers can explicitly use `http://localhost:3000/?demo=1` for the existing smoke fixture. Local phone cues, generated soundscape, Bluetooth heart-rate display, guided breathing, ambient screen color, and opt-in local session history do not require signaling. Bluetooth requires browser and sensor support; no medical or physical temperature claims are made. No biometric streaming or voice recording is enabled. Escape stops output/audio/breathing; hidden pages stop output and disconnect the sensor.
+
+Netlify publishes only the compiled browser shell via `scripts/publish.js`. It cannot host this persistent WebSocket server. Without `PULSE_SIGNAL_URL`, deployed builds explicitly show local mode and disable room controls. To enable remote rooms deploy the Node server to a WebSocket-capable HTTPS host and configure its public WSS endpoint in Netlify build settings. WebRTC still requires network reachability; TURN provisioning and real cross-network validation remain outstanding. Intiface still requires a compatible local bridge and physical testing. Thermal and voice placeholders were replaced with functional screen color and keyboard stop; these are not equivalent hardware capabilities.

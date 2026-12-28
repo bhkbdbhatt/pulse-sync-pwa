@@ -1,5 +1,7 @@
 import { invite, joinRoom, type Metrics } from './lib/sync/index.js';
 import { initStudio, paintRange } from './studio.js';
+import { initPhoneHaptics } from './phone-haptics.js';
+import { initProductionTools } from './production-tools.js';
 import { channels, unit, type Curve } from './lib/mapper/index.js';
 import { heartbeatMs, type Permissions } from './lib/safety/index.js';
 import { profiles } from './lib/testing/index.js';
@@ -26,10 +28,14 @@ const outputs = el('device-list') as HTMLSelectElement;
 const worker = new Worker(new URL('./lib/transport/worker.js', import.meta.url), { type: 'module' });
 const post = (data: Request) => worker.postMessage(data);
 const offsets = new Map<string, number>();
-let room: ReturnType<typeof joinRoom>, loop: number | undefined;
+let room: ReturnType<typeof joinRoom> | undefined, loop: number | undefined;
 let mic: Awaited<ReturnType<typeof microphone>> | undefined;
 let following = false, armed = false, connected = false, connecting = false, recording = false;
 let generation = 0, dropped = 0, activePeer = false;
+const stopPhone = initPhoneHaptics(() => window.quickPause());
+const stopTools = initProductionTools();
+const devSimulation = ['localhost','127.0.0.1','[::1]'].includes(location.hostname) && new URLSearchParams(location.search).get('demo') === '1';
+const outputMode = () => connected ? 'Intiface' : devSimulation ? 'Developer simulation' : 'Local / no external output';
 
 function settings(): Permissions {
   return {
@@ -63,6 +69,7 @@ function transmit(value: number) {
 }
 
 function cancelSource() {
+  stopPhone();
   clearInterval(loop);
   generation++;
   mic?.close();
@@ -88,13 +95,14 @@ function setLeader(partner: boolean) {
 
 window.quickPause = () => {
   setLeader(false);
+  stopTools();
   room?.send(0);
 };
 setInterval(() => {
   if (armed && !following) post({ type: 'beat' });
 }, heartbeatMs);
 button('partner').onclick = () => {
-  room.send(0);
+  room?.send(0);
   setLeader(true);
 };
 button('local').onclick = window.quickPause;
@@ -153,12 +161,12 @@ function deviceStatus(state: BridgeState) {
   connecting = false;
   const options = connected
     ? state.devices.map(d => new Option(d.name, String(d.id)))
-    : Object.entries(profiles).map(([id, p]) => new Option(p.name, id));
+    : devSimulation ? Object.entries(profiles).map(([id, p]) => new Option(p.name, id)) : [];
   outputs.replaceChildren(new Option('No output', ''), ...options);
   outputs.value = options.some(o => o.value === previous) ? previous : '';
   if (wasConnected !== connected || previous !== outputs.value) window.quickPause();
   outputs.disabled = !options.length;
-  el('demo').hidden = connected;
+  el('demo').hidden = connected || !devSimulation;
   button('connect').textContent = connected ? 'Disconnect' : 'Connect Intiface';
   button('scan').disabled = !connected;
   el('hardware-status').textContent = connected ? `${state.label} · ${options.length} supported devices` : state.label;
@@ -170,7 +178,7 @@ function showSelection() {
   paintRange(input('latency'));
   el('channels').hidden = !outputs.value;
   el('latency-val').textContent = `${input('latency').value} ms`;
-  el('device-summary').textContent = `${connected ? 'Intiface' : 'Demo Mode (Simulated)'} · ${outputs.selectedOptions[0]?.text ?? 'No output'}`;
+  el('device-summary').textContent = `${outputMode()} · ${outputs.selectedOptions[0]?.text ?? 'No output'}`;
 }
 deviceStatus({ connected: false, label: 'Intiface disconnected', devices: [] });
 button('connect').onclick = () => {
@@ -212,7 +220,7 @@ worker.onmessage = ({ data }: MessageEvent<Reply>) => {
     case 'metrics': {
       const last = data.last ? new Date(data.last).toISOString() : '—';
       const values = data.commands.map(c => `${c.channel} ${c.index + 1}: ${c.value.toFixed(2)}`).join(' · ');
-      const mode = connected ? 'Intiface' : 'Demo Mode (Simulated)';
+      const mode = outputMode();
       el('output-stats').textContent = `${mode} · ${data.hz} Hz · ${dropped + data.dropped} dropped · Last command ${last}`;
       el('channels').textContent = values || 'No active commands';
       break;
@@ -231,6 +239,7 @@ function metrics(m?: Metrics) {
   if (m?.variation !== undefined && m.variation >= 50) post({ type: 'jitter', ms: m.variation });
   const ms = (n?: number) => n === undefined ? '—' : `${n.toFixed(1)} ms`;
   el('rtt').textContent = `RTT ${ms(m?.rtt)}`;
+  el('presence-rtt').textContent = el('rtt').textContent;
   el('metrics').textContent = m
     ? `${el('rtt').textContent} · Clock offset ${ms(m.offset)} · ICE ${m.ice ?? '—'} · DTLS ${m.dtls ?? '—'} ${m.cipher ?? '—'} · RTP jitter ${ms(m.jitter)} · Ping variation ${ms(m.variation)}`
     : 'No connected peer';
@@ -238,6 +247,16 @@ function metrics(m?: Metrics) {
 
 function openRoom() {
   room?.close();
+  room = undefined;
+  const endpoint = document.querySelector<HTMLMetaElement>('meta[name=pulse-signaling]')?.content ?? 'same-origin';
+  if (endpoint === 'disabled') {
+    el('peer-count-badge').textContent = 'Local mode';
+    el('presence-status').textContent = 'Remote signaling not configured';
+    el('room-help').textContent = 'Local tools are available. Remote rooms require a configured signaling server.';
+    button('partner').disabled = true;
+    document.querySelectorAll<HTMLButtonElement>('.room .btn-grid button').forEach(b => b.disabled = true);
+    return;
+  }
   const session = invite(location.hash);
   history.replaceState(null, '', session.hash);
   el('room-id-display').textContent = session.roomId.slice(0, 8);
@@ -251,6 +270,7 @@ function openRoom() {
       const badge = el('peer-count-badge');
       if (badge.textContent !== label) badge.textContent = label;
       badge.classList.toggle('ready', ready);
+      el('presence-status').textContent = ready ? 'Authenticated peer connected' : label;
       el('room-help').textContent = ready
         ? 'Choose Partner leads to accept their input.'
         : 'Share an invite link to connect with a partner.';
@@ -262,7 +282,7 @@ function openRoom() {
       }
       activePeer = ready;
     }
-  });
+  }, endpoint === 'same-origin' ? undefined : endpoint);
 }
 window.createNewRoom = () => {
   window.quickPause();
@@ -280,7 +300,11 @@ window.addEventListener('hashchange', openRoom);
 window.addEventListener('pagehide', () => {
   window.quickPause();
   post({ type: 'close' });
-  room.close();
+  room?.close();
 });
 window.addEventListener('pageshow', event => { if (event.persisted) openRoom(); });
 openRoom();
+
+document.addEventListener('keydown', event => { if (event.key === 'Escape') window.quickPause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) window.quickPause(); });
+document.addEventListener('pulse-tab-change', () => stopPhone());
