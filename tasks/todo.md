@@ -14,3 +14,8 @@ physical controller rumble, and packet-delay testing on a real network.
 
 - Added local-only bounded phone cues, preview fallback, global stop and visibility cancellation, and unit test coverage for pattern generation and API outcomes.
 - Pending: typecheck, build, unit tests, Chrome/Intiface smoke and physical Android vibration verification. Do not claim actual hardware movement from browser API acceptance.
+
+## Production-mode pass
+- Removed normal-visit simulation; loopback-only developer mode retained.
+- Implemented local mixer, Bluetooth heart rate, authenticated presence, breathing phases, ambient color, local history and Escape stop. Added static publish allowlist and explicit signaling configuration.
+- Pending runtime checks: typecheck, build, automated tests, browser smoke, physical phone/BLE/Intiface and cross-network signaling/TURN. No hardware or remote deployment claims until verified.

@@ -39,7 +39,7 @@ try {
       if (msg.type() === 'error') errors.push(msg.text());
     });
   }
-  await leader.goto(url);
+  await leader.goto(`${url}/?demo=1`);
   const { hash } = new URL(leader.url());
   assert.match(hash, /^#[\w-]+\.[a-f0-9]{64}$/);
   const frames = [];

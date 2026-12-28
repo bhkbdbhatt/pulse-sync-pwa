@@ -9,6 +9,7 @@
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#08070e">
+    <meta name="pulse-signaling" content="same-origin">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -82,7 +83,7 @@
         <main class="viewport">
             <div class="page-title">
                 <h1 id="page-title">Your session</h1>
-                <span id="demo" class="badge-pill">Demo Mode (Simulated)</span>
+                <span id="demo" class="badge-pill" hidden>Developer simulation</span>
             </div>
             <div class="view-tab active" id="tab-session">
                 <section class="card intensity">
@@ -235,64 +236,48 @@
                 </div>
 
                 <div class="card">
-                    <h2 class="card-title">Multi-Layer Soundscape Mixer</h2>
-                    <div class="card-subtitle">Mixer preview · playback unavailable</div>
-                    <div style="display: flex; flex-direction: column; gap: 10px;">
-                        <div class="slider-header"><span>Rain & Thunder</span><span class="slider-val">40%</span></div>
-                        <input type="range" min="0" max="100" value="40" aria-label="Rain and thunder preview" disabled>
-                        <div class="slider-header"><span>Warm Binaural Alpha (10Hz)</span><span
-                                class="slider-val">65%</span></div>
-                        <input type="range" min="0" max="100" value="65" aria-label="Binaural preview" disabled>
-                    </div>
+                    <h2 class="card-title">Soundscape Mixer</h2>
+                    <p class="card-subtitle">Locally generated rain-like noise and soft tones. Start at low device volume.</p>
+                    <label for="rain-volume">Rain noise <output id="rain-value">20%</output></label>
+                    <input id="rain-volume" type="range" min="0" max="100" value="20">
+                    <label for="tone-volume">Soft tone <output id="tone-value">10%</output></label>
+                    <input id="tone-volume" type="range" min="0" max="100" value="10">
+                    <div class="btn-grid"><button class="btn btn-primary" id="audio-play">Start soundscape</button><button class="btn btn-secondary" id="audio-stop">Stop audio</button></div>
+                    <p class="card-subtitle" id="audio-status" role="status">Audio off.</p>
                 </div>
-
                 <div class="card">
-                    <h2 class="card-title">Biometric Heartbeat Stream</h2>
-                    <div style="display: flex; align-items: center; gap: 16px; margin: 8px 0;">
-                        <div style="font-size: 2.2rem; font-weight: 700; color: var(--accent-rose);" id="bpm-readout">—
-                            <span style="font-size: 0.8rem; color: var(--text-sub);">BPM</span></div>
-                        <div style="font-size: 0.75rem; color: var(--text-sub);">No biometric input
-                        </div>
-                    </div>
-                    <button class="btn btn-secondary" disabled>Stream Pulse to Partner</button>
+                    <h2 class="card-title">Heart rate monitor</h2>
+                    <p class="card-subtitle">Connect a compatible Bluetooth Heart Rate Service sensor. Measurements stay on this device and are not medical advice.</p>
+                    <p id="bpm-readout" role="status">No measurement</p>
+                    <div class="btn-grid"><button class="btn btn-primary" id="hr-connect">Connect heart rate sensor</button><button class="btn btn-secondary" id="hr-stop">Disconnect</button></div>
+                    <p id="hr-status" class="card-subtitle" role="status">No sensor connected.</p>
                 </div>
             </div>
 
             <!-- TAB 4: SENSORY & RADAR -->
             <div class="view-tab" id="tab-sensory">
                 <div class="card">
-                    <div class="card-title">
-                        <h2>Partner Presence Radar</h2>
-                        <span class="badge-pill badge-emerald">Visual preview</span>
-                    </div>
-                    <div class="card-subtitle">Decorative sweep · no proximity sensor</div>
-                    <div class="visualizer-box" style="height: 130px;">
-                        <canvas id="radar-canvas"></canvas>
-                    </div>
+                    <h2 class="card-title">Partner connection</h2>
+                    <p id="presence-status" role="status">No connected peer</p>
+                    <p id="presence-rtt" class="card-subtitle">RTT unavailable</p>
+                    <p class="card-subtitle">Actual authenticated session status; no location or proximity tracking.</p>
                 </div>
-
                 <div class="card">
-                    <h2 class="card-title">4-7-8 Breathing Harmony</h2>
-                    <div class="card-subtitle">Synchronize breath cycles before intimacy</div>
-                    <div style="text-align: center; padding: 14px 0;">
-                        <div id="breath-circle"
-                            style="width: 85px; height: 85px; border-radius: 50%; background: radial-gradient(circle, var(--accent-rose) 0%, transparent 70%); margin: 0 auto; transition: transform 4s ease-in-out;">
-                        </div>
-                        <div id="breath-label" style="margin-top: 10px; font-weight: 600; font-size: 0.85rem;">Inhale
-                            Gently...</div>
+                    <h2 class="card-title">4-7-8 Breathing Timer</h2>
+                    <p class="card-subtitle">Optional guided timing. Stop if uncomfortable and breathe normally.</p>
+                    <div style="text-align:center;padding:14px 0">
+                        <div id="breath-circle" style="width:85px;height:85px;border-radius:50%;background:radial-gradient(circle,var(--accent-rose) 0%,transparent 70%);margin:0 auto;"></div>
+                        <div id="breath-label" role="status">Ready</div>
+                        <progress id="breath-progress" max="1" value="0" aria-label="Breathing phase progress"></progress>
                     </div>
-                    <button class="btn btn-primary" onclick="toggleBreathing()">Start Breath Sync</button>
+                    <button class="btn btn-primary" id="breath-toggle">Start breathing timer</button>
                 </div>
-
                 <div class="card">
-                    <h2 class="card-title">Thermal Feedback Simulation</h2>
-                    <div class="control-group">
-                        <div class="slider-header">
-                            <label for="temp-slider">Warmth Level</label>
-                            <span class="slider-val" id="temp-val">37.5°C</span>
-                        </div>
-                        <input type="range" id="temp-slider" min="35" max="42" step="0.5" value="37.5">
-                    </div>
+                    <h2 class="card-title">Ambient color</h2>
+                    <p class="card-subtitle">Changes the screen color only. This is not a temperature reading or heating control.</p>
+                    <label for="ambient-slider">Color warmth <output id="ambient-value">50%</output></label>
+                    <input id="ambient-slider" type="range" min="0" max="100" value="50">
+                    <div id="ambient-color" style="height:72px;border-radius:12px;background:hsl(27,65%,40%)" aria-hidden="true"></div>
                 </div>
             </div>
 
@@ -308,20 +293,12 @@
                 </div>
 
                 <div class="card">
-                    <h2 class="card-title">Session Afterglow & Memories</h2>
-                    <div class="card-subtitle">Example sessions · no saved history</div>
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <div
-                            style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8rem;">
-                            <span>Late Night Chill (24 mins)</span>
-                            <span style="color: var(--accent-rose); font-weight: 600;">Example</span>
-                        </div>
-                        <div
-                            style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8rem;">
-                            <span>Sunday Morning Warmth (18 mins)</span>
-                            <span style="color: var(--accent-rose); font-weight: 600;">Example</span>
-                        </div>
-                    </div>
+                    <h2 class="card-title">Private session history</h2>
+                    <p class="card-subtitle">Optional local timer. Saving is explicit. Only end time and elapsed duration are stored on this browser; no invite, names, audio or sensor readings.</p>
+                    <p id="history-clock" role="status">Timer off</p>
+                    <div class="btn-grid"><button class="btn btn-primary" id="history-start">Start session timer</button><button class="btn btn-secondary" id="history-save" disabled>Stop and save</button><button class="btn btn-secondary" id="history-clear">Clear saved history</button></div>
+                    <p id="history-status" class="card-subtitle" role="status"></p>
+                    <div id="history-list"></div>
                 </div>
             </div>
 
@@ -355,8 +332,8 @@
                         <input type="checkbox" id="handedness-toggle" onchange="toggleHandedness()">
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <label for="voice-toggle">Voice Command Control · unavailable</label>
-                        <input type="checkbox" id="voice-toggle" disabled>
+                        <span>Keyboard emergency stop</span>
+                        <kbd>Esc</kbd>
                     </div>
                 </div>
             </div>
@@ -454,47 +431,7 @@
             }
         }
 
-        // Radar Visualizer
-        let radarFrame;
-        function initRadarCanvas() {
-            cancelAnimationFrame(radarFrame);
-            const rCanvas = document.getElementById('radar-canvas');
-            const rCtx = rCanvas.getContext('2d');
-            rCanvas.width = rCanvas.parentElement.clientWidth;
-            rCanvas.height = rCanvas.parentElement.clientHeight;
-
-            let radarAngle = 0;
-            function renderRadar() {
-                rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
-                const cx = rCanvas.width / 2;
-                const cy = rCanvas.height / 2;
-                const radius = Math.min(cx, cy) - 10;
-
-                rCtx.strokeStyle = 'rgba(76, 201, 240, 0.2)';
-                rCtx.beginPath();
-                rCtx.arc(cx, cy, radius, 0, Math.PI * 2);
-                rCtx.arc(cx, cy, radius * 0.6, 0, Math.PI * 2);
-                rCtx.stroke();
-
-                rCtx.beginPath();
-                rCtx.moveTo(cx, cy);
-                rCtx.arc(cx, cy, radius, radarAngle, radarAngle + 0.3);
-                rCtx.fillStyle = 'rgba(76, 201, 240, 0.15)';
-                rCtx.fill();
-
-                radarAngle += 0.03;
-                if (document.getElementById('tab-sensory').classList.contains('active') &&
-                    !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    radarFrame = requestAnimationFrame(renderRadar);
-                }
-            }
-            renderRadar();
-        }
-
-        document.getElementById('temp-slider').addEventListener('input', (e) => {
-            document.getElementById('temp-val').innerText = e.target.value + '°C';
-        });
-
+        // Presence now comes from authenticated connection events.
         let toastTimer;
         function triggerToast(msg) {
             const statusText = document.getElementById('status-text');
@@ -525,21 +462,7 @@
         function openModal(id) { document.getElementById(id).showModal(); }
         function closeModal(id) { document.getElementById(id).close(); }
 
-        let breathingActive = false;
-        function toggleBreathing() {
-            const circle = document.getElementById('breath-circle');
-            const label = document.getElementById('breath-label');
-            breathingActive = !breathingActive;
-            if (breathingActive) {
-                circle.style.transform = 'scale(1.7)';
-                label.innerText = 'Exhale Softly...';
-                triggerToast('Breathing Cycle Running');
-            } else {
-                circle.style.transform = 'scale(1)';
-                label.innerText = 'Inhale Gently...';
-            }
-        }
-
+        // Breathing timer is implemented by the production tools module.
     </script>
     <script type="module" src="./dist/app.js"></script>
     <script>
