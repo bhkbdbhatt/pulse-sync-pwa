@@ -1,5 +1,6 @@
 import { invite, joinRoom, type Metrics } from './lib/sync/index.js';
 import { initStudio, paintRange } from './studio.js';
+import { initPhoneHaptics } from './phone-haptics.js';
 import { channels, unit, type Curve } from './lib/mapper/index.js';
 import { heartbeatMs, type Permissions } from './lib/safety/index.js';
 import { profiles } from './lib/testing/index.js';
@@ -30,6 +31,7 @@ let room: ReturnType<typeof joinRoom>, loop: number | undefined;
 let mic: Awaited<ReturnType<typeof microphone>> | undefined;
 let following = false, armed = false, connected = false, connecting = false, recording = false;
 let generation = 0, dropped = 0, activePeer = false;
+const stopPhone = initPhoneHaptics(() => window.quickPause());
 
 function settings(): Permissions {
   return {
@@ -63,6 +65,7 @@ function transmit(value: number) {
 }
 
 function cancelSource() {
+  stopPhone();
   clearInterval(loop);
   generation++;
   mic?.close();

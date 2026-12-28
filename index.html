@@ -105,6 +105,34 @@
                         </div>
                     </div>
                 </section>
+                <section class="card" aria-labelledby="phone-haptics-title">
+                    <div class="card-title"><h2 id="phone-haptics-title">Phone haptics</h2></div>
+                    <p class="card-subtitle">Use this phone's vibration motor for tactile cues. Local only; no external device or partner control.</p>
+                    <div class="limits">
+                        <label for="phone-pattern">Pattern</label>
+                        <select id="phone-pattern" class="btn btn-secondary">
+                            <option value="test">Quick vibration test</option>
+                            <option value="double">Double notification</option>
+                            <option value="rhythm">Rhythm / metronome</option>
+                            <option value="custom">Custom pulse train</option>
+                        </select>
+                        <label for="phone-bpm">Rhythm speed (BPM)</label>
+                        <input id="phone-bpm" type="number" min="40" max="180" value="100">
+                        <label for="phone-pulse">Custom pulse length (ms)</label>
+                        <input id="phone-pulse" type="number" min="30" max="300" value="120">
+                        <label for="phone-gap">Custom pause (ms)</label>
+                        <input id="phone-gap" type="number" min="50" max="600" value="200">
+                        <label for="phone-count">Custom pulse count</label>
+                        <input id="phone-count" type="number" min="1" max="6" value="4">
+                        <div class="btn-grid">
+                            <button class="btn btn-primary" type="button" id="phone-play">Play on phone</button>
+                            <button class="btn btn-secondary" type="button" id="phone-stop">Stop phone</button>
+                        </div>
+                        <progress id="phone-progress" max="1" value="0" aria-label="Pattern progress" style="width:100%"></progress>
+                        <p id="phone-status" class="card-subtitle" role="status" aria-live="polite">Checking browser support…</p>
+                        <p class="card-subtitle">Keep this page visible. Turn on system vibration and try Android Chrome if nothing is felt. Browsers cannot verify motor movement or set its actual strength.</p>
+                    </div>
+                </section>
                 <section class="card room">
                     <div class="card-title">
                         <h2><svg aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Sync room</h2>

@@ -110,3 +110,7 @@ pattern playback, pause, peer loss and a main-window timer stall. It closes them
 For controller testing, enable supported gamepad discovery in Central,
 scan, and select a device exposing a vibration feature. Physical rumble is
 not covered by the smoke test. This setup targets local peers without TURN.
+
+## Built-in phone haptics (local only)
+
+Open **Session → Phone haptics** on a supported mobile browser, such as Android Chrome. Tap **Play on phone** to try a short test, double cue, six-beat metronome or bounded custom pulse train. No Intiface connection, device selection, microphone or partner is required. Stop phone or the global Stop output cancels playback; changing controls, leaving the Session tab or hiding the page also stops it. Starting a phone cue revokes existing partner control and stops the selected external output. No phone haptics data is sent to the peer. Unsupported or rejected API requests show a visual preview instead. API acceptance is not proof of motor movement: check the system vibration / Do Not Disturb settings and test on actual hardware. The web API controls timing, not motor amplitude. No background vibration or automatic replay is attempted. See https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate.

@@ -9,3 +9,8 @@
 
 Follow-up checks outside the local fixture: Central GUI config on the target version,
 physical controller rumble, and packet-delay testing on a real network.
+
+## Phone haptics follow-up
+
+- Added local-only bounded phone cues, preview fallback, global stop and visibility cancellation, and unit test coverage for pattern generation and API outcomes.
+- Pending: typecheck, build, unit tests, Chrome/Intiface smoke and physical Android vibration verification. Do not claim actual hardware movement from browser API acceptance.
