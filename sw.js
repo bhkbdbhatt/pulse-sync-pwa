@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spanda-v10-mauna';
+const CACHE_NAME = 'spanda-v11-personalization';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -18,6 +18,7 @@ const ASSETS_TO_CACHE = [
     './dist/jnana.js',
     './dist/sakshi.js',
     './dist/mauna.js',
+    './dist/personalization.js',
     './dist/lib/mapper/index.js',
     './dist/lib/safety/index.js',
     './dist/lib/sync/index.js',

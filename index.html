@@ -58,6 +58,21 @@
             <h1 data-i18n="headline">From sensation to awareness.</h1>
             <p data-i18n="intro">Explore touch, sound, natural breath, reflection and silence. An optional practice, not a medical treatment or a promise of spiritual attainment.</p>
         </section>
+        <details class="spanda-card personal-dashboard" id="personal-dashboard">
+            <summary data-i18n="personalTitle">My Spanda · daily dashboard</summary>
+            <div class="personal-grid">
+                <p data-i18n="personalIntro">Choose your interests and available time.</p>
+                <label for="personal-goal" data-i18n="personalGoal">Interest</label><select id="personal-goal"><option value="balanced" data-i18n="personalBalanced">Explore all studios</option><option value="calm" data-i18n="personalCalm">Quiet and breath</option><option value="listen" data-i18n="personalListen">Sound and rhythm</option><option value="learn" data-i18n="personalLearn">Wisdom and reflection</option></select>
+                <label for="personal-time" data-i18n="personalTime">Available time</label><select id="personal-time"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="180">3 min</option><option value="300">5 min</option></select>
+                <label for="personal-sound" data-i18n="personalSound">Preferred sound family</label><select id="personal-sound"><option value="nature" data-i18n="personalNature">Nature</option><option value="indian" data-i18n="personalIndian">Indian-inspired</option><option value="quiet" data-i18n="personalQuiet">Prefer quiet</option></select>
+                <button class="spanda-primary" id="personal-save" data-i18n="personalSave">Save preferences locally</button><button class="spanda-stop" id="personal-reset" data-i18n="personalReset">Reset personalization</button><p id="personal-status" role="status"></p>
+                <p data-i18n="personalPrivacy">Preferences stay local.</p>
+                <section class="personal-tile"><h3 data-i18n="personalToday">Today's suggested practice</h3><p id="personal-recommendation"></p><button class="spanda-stop" id="personal-open" data-i18n="personalOpen">Open suggested studio</button></section>
+                <section class="personal-tile"><h3 data-i18n="personalSoundPick">Suggested sound</h3><p id="personal-sound-pick"></p><button class="spanda-stop" id="personal-apply-sound" data-i18n="personalApplySound">Prepare soundscape</button></section>
+                <section class="personal-tile"><h3 data-i18n="personalNext">Next suggested journey step</h3><p id="personal-next"></p><button class="spanda-stop" id="personal-open-journey" data-i18n="personalOpenJourney">Open journey</button></section>
+                <section class="personal-tile"><h3 data-i18n="personalLearning">Learning overview</h3><p id="personal-learning"></p><p id="personal-journey-count"></p><button class="spanda-stop" id="personal-refresh" data-i18n="personalRefresh">Refresh dashboard</button></section>
+            </div>
+        </details>
         <nav class="spanda-nav" id="wellness-nav" aria-label="Wellness studios">
             <button type="button" data-studio="touch" aria-pressed="true"><b>01 · Sparsha</b><span data-i18n="touch">Touch</span></button>
             <button type="button" data-studio="sound" aria-pressed="false"><b>02 · Nada</b><span data-i18n="sound">Sound</span></button>
@@ -184,6 +199,13 @@
             <label class="spanda-check"><input id="jnana-bookmarked" type="checkbox"><span data-i18n="jnanaSaved">Bookmarks only</span></label>
             <p id="jnana-progress" role="status"></p><progress id="jnana-progress-bar" max="14" value="0" data-i18n-aria="jnanaProgress" aria-label="Studied"></progress>
             <p id="jnana-count" role="status"></p><div id="jnana-lessons" class="jnana-lessons"></div>
+            <section class="personal-tile" id="jnana-guide">
+                <h3 data-i18n="assistantTitle">Jnana guide · source-based assistant</h3><p data-i18n="assistantIntro">Ask about a concept in the wisdom library.</p>
+                <label for="assistant-question" data-i18n="assistantQuestion">Question (do not include personal details)</label><textarea id="assistant-question" maxlength="240" rows="3" autocomplete="off"></textarea>
+                <button id="assistant-ask" class="spanda-primary" data-i18n="assistantAsk">Find sources offline</button>
+                <details id="assistant-online"><summary data-i18n="assistantOptional">Optional online AI selector</summary><p data-i18n="assistantOnlineNote">Optional deployment configuration required.</p><label for="assistant-code" data-i18n="assistantCode">Operator access code (not saved)</label><input id="assistant-code" type="password" maxlength="128" autocomplete="off"><label class="spanda-check"><input id="assistant-consent" type="checkbox"><span data-i18n="assistantConsent">I agree to send this question and language for this request.</span></label><button class="spanda-stop" id="assistant-ask-online" disabled data-i18n="assistantAskOnline">Use optional online selection</button></details>
+                <p id="assistant-status" role="status"></p><div id="assistant-results"></div><button class="spanda-stop" id="assistant-clear" data-i18n="assistantClear">Clear question and results</button>
+            </section>
             <p data-i18n="jnanaLocal">Only lesson IDs are stored locally.</p><button id="jnana-reset" type="button" class="spanda-stop" data-i18n="jnanaReset">Clear bookmarks and progress</button><p id="jnana-storage" role="status"></p>
             <p data-i18n="spandaNote">Spanda is a philosophical term in Kashmir Shaivism. A phone's mechanical vibration is not equivalent to consciousness or spiritual realization.</p>
         </section>
