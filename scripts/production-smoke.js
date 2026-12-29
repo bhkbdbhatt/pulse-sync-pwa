@@ -37,7 +37,7 @@ try{
   await page.reload();
   assert.equal(await page.locator('#spanda-language').inputValue(),'gu');
   await page.selectOption('#spanda-language','en');
-  await page.locator('#commerce-panel summary').click();
+  await page.locator('#commerce-panel > summary').click();
   assert.ok(await page.locator('#commerce-auth').isHidden());
   assert.ok(await page.locator('#commerce-account').isHidden());
   await page.route('**/.netlify/functions/spanda-commerce',async route=>{await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({auth:false,checkout:false})});});
@@ -45,7 +45,7 @@ try{
   await page.locator('#commerce-status').filter({hasText:'Commercial services are disabled'}).waitFor();
   assert.ok(await page.locator('#commerce-auth').isHidden());
   await page.unroute('**/.netlify/functions/spanda-commerce');
-  await page.locator('#commerce-panel summary').click();
+  await page.locator('#commerce-panel > summary').click();
   await page.locator('#personal-dashboard summary').click();
   await page.selectOption('#personal-goal','learn');
   await page.selectOption('#personal-sound','indian');
