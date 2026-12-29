@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 const target='public-build';
 await rm(target,{recursive:true,force:true});
 await mkdir(target,{recursive:true});
-for(const file of ['index.html','manifest.json','pulse.svg','sw.js','css','dist']) await cp(file,target+'/'+file,{recursive:true});
+for(const file of ['index.html','manifest.json','pulse.svg','sw.js','css','dist','checkout.html','checkout.js','privacy.html','terms.html']) await cp(file,target+'/'+file,{recursive:true});
 let endpoint='disabled';
 if(process.env.PULSE_SIGNAL_URL){
   const url=new URL(process.env.PULSE_SIGNAL_URL);

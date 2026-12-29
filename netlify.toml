@@ -7,5 +7,7 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "no-referrer"
-    X-Frame-Options = "DENY"
+    X-Frame-Options = "SAMEORIGIN"
+    Strict-Transport-Security = "max-age=31536000"
+    Content-Security-Policy = "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://*.razorpay.com"
     Permissions-Policy = "microphone=(self), camera=(), geolocation=()"

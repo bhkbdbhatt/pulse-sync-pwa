@@ -48,6 +48,7 @@
 </head>
 <body>
     <main id="wellness-workspace" class="spanda-shell">
+        <a class="skip-link" href="#wellness-nav" data-i18n="hardSkip">Skip to wellness studios</a>
         <header class="spanda-header">
             <a class="spanda-brand" href="#wellness" id="spanda-home" aria-label="Spanda">स्पन्द <span>SPANDA</span></a>
             <div><label for="spanda-language" data-i18n="language">Language</label>
@@ -72,7 +73,9 @@
  <h3 data-i18n="commerceAnalytics">Optional commercial analytics</h3><p data-i18n="commerceAnalyticsNote">Analytics are optional.</p><p id="commerce-analytics-state"></p><button id="commerce-optin" class="spanda-stop" data-i18n="commerceOptIn">Enable optional analytics</button><button id="commerce-optout" class="spanda-stop" data-i18n="commerceOptOut">Withdraw consent and delete my analytics</button><button id="commerce-record" class="spanda-stop" data-i18n="commerceRecord">Record this membership-page visit</button>
  <div id="commerce-manager" hidden><h3 data-i18n="commerceManager">Organisation manager dashboard</h3><p id="commerce-aggregate"></p></div>
  <div class="commerce-stack"><label for="commerce-org" data-i18n="commerceOrgName">Organisation name</label><input id="commerce-org" maxlength="100"><label for="commerce-type" data-i18n="commerceOrgType">Offering</label><select id="commerce-type"><option value="studio" data-i18n="commerceStudioType">Wellness studio</option><option value="corporate" data-i18n="commerceCorporateType">Corporate wellness</option></select><label class="spanda-check"><input type="checkbox" id="commerce-inquiry-consent"><span data-i18n="commerceInquiryConsent">I agree to store the inquiry.</span></label><button id="commerce-inquiry" class="spanda-stop" data-i18n="commerceInquiry">Save pilot inquiry</button></div>
- <button id="commerce-logout" class="spanda-stop" data-i18n="commerceSignOut">Sign out</button></div>
+ <details><summary data-i18n="hardDelete">Delete test account</summary><p data-i18n="hardDeleteNote">Deletes test account records; local journal remains.</p><label for="commerce-delete-password" data-i18n="hardDeletePassword">Confirm your password</label><input id="commerce-delete-password" type="password" autocomplete="current-password" maxlength="128"><label class="spanda-check"><input id="commerce-delete-consent" type="checkbox"><span data-i18n="hardDeleteConfirm">I understand this permanently deletes my test account.</span></label><button id="commerce-delete" class="spanda-stop" data-i18n="hardDelete">Delete test account</button></details>
+ <button id="commerce-logout" class="spanda-stop" data-i18n="commerceSignOut">Sign out</button>
+ <dialog id="commerce-checkout-dialog" aria-labelledby="commerce-checkout-title"><h3 id="commerce-checkout-title" data-i18n="hardCheckoutTitle">Isolated Razorpay test checkout</h3><div id="commerce-checkout-frame"></div><button id="commerce-checkout-close" class="spanda-stop" data-i18n="hardCloseCheckout">Close test checkout</button></dialog></div>
  <h3 data-i18n="commerceOrg">Wellness studio & corporate offerings</h3><p data-i18n="commerceStudio">Wellness studio pilot.</p><p data-i18n="commerceCorporate">Corporate pilot.</p><p data-i18n="commercePrivacy">No live payments.</p>
  </details>
  <details class="spanda-card personal-dashboard" id="personal-dashboard">
@@ -90,7 +93,7 @@
                 <section class="personal-tile"><h3 data-i18n="personalLearning">Learning overview</h3><p id="personal-learning"></p><p id="personal-journey-count"></p><button class="spanda-stop" id="personal-refresh" data-i18n="personalRefresh">Refresh dashboard</button></section>
             </div>
         </details>
-        <nav class="spanda-nav" id="wellness-nav" aria-label="Wellness studios">
+        <nav tabindex="-1" class="spanda-nav" id="wellness-nav" aria-label="Wellness studios">
             <button type="button" data-studio="touch" aria-pressed="true"><b>01 · Sparsha</b><span data-i18n="touch">Touch</span></button>
             <button type="button" data-studio="sound" aria-pressed="false"><b>02 · Nada</b><span data-i18n="sound">Sound</span></button>
             <button type="button" data-studio="breath" aria-pressed="false"><b>03 · Shvasa</b><span data-i18n="breath">Breath</span></button>
@@ -306,7 +309,7 @@
             <label class="spanda-check"><input id="private-consent" type="checkbox"><span data-i18n="consent">I am 18 or older and choose to enter. Device and partner control require separate opt-in.</span></label>
             <button class="spanda-primary" id="private-enter" disabled data-i18n="enter">Enter private workspace</button>
         </details>
-        <footer data-i18n="privacy">Wellness is local. No account, analytics, microphone, biometric or remote control is required. Language preference is stored locally.</footer>
+        <footer><p data-i18n="privacy">Wellness is local. No account, analytics, microphone, biometric or remote control is required. Language preference is stored locally.</p><a href="./privacy.html" data-i18n="hardPrivacy">Privacy notice (draft)</a> · <a href="./terms.html" data-i18n="hardTerms">Commercial terms (draft)</a></footer>
     </main>
     <div class="app-frame" id="private-workspace" hidden>
         <header class="rail">
