@@ -73,6 +73,44 @@
             <select id="wellness-pattern"><option value="test" data-i18n="single">Single cue</option><option value="double" data-i18n="double">Double cue</option><option value="interval" data-i18n="interval">Interval cue</option></select>
             <label class="spanda-check"><input type="checkbox" id="wellness-visual" checked><span data-i18n="visual">Visual only (no vibration)</span></label>
             <button class="spanda-primary" id="wellness-touch-start" data-i18n="start">Start</button>
+            <section class="sparsha-section" aria-labelledby="sparsha-title">
+                <h3 id="sparsha-title" data-i18n="sparshaRhythm">Rhythm studio</h3>
+                <p data-i18n="sparshaIntro">Explore simplified groupings inspired by Indian tala. These are not traditional performances or formal tala lessons. Motor strength is not controlled.</p>
+                <label for="sparsha-preset" data-i18n="pattern">Pattern</label>
+                <select id="sparsha-preset">
+                    <option value="teental" data-i18n="sparshaTeen">Teental-inspired · 16 beats</option>
+                    <option value="keherwa" data-i18n="sparshaKeh">Keherwa-inspired · 8 beats</option>
+                    <option value="dadra" data-i18n="sparshaDad">Dadra-inspired · 6 beats</option>
+                    <option value="rupak" data-i18n="sparshaRup">Rupak-inspired · 7 beats</option>
+                    <option value="custom" data-i18n="sparshaCustom">Custom · 8 beats</option>
+                </select>
+                <label for="sparsha-bpm" data-i18n="sparshaTempo">Tempo (BPM)</label>
+                <input id="sparsha-bpm" type="number" min="60" max="120" step="1" value="80">
+                <div class="sparsha-gesture" id="sparsha-gesture">
+                    <button type="button" id="sparsha-tap" data-i18n="sparshaTap">Tap tempo</button>
+                    <button type="button" id="sparsha-slower" aria-label="− 5 BPM">−5</button>
+                    <button type="button" id="sparsha-faster" aria-label="+ 5 BPM">+5</button>
+                </div>
+                <p data-i18n="sparshaGesture">Tap three or more times, or swipe left/right on Tap tempo to adjust the speed. Keyboard controls also work.</p>
+                <div id="sparsha-steps" class="sparsha-steps" role="group" aria-label="Rhythm steps" data-i18n-aria="sparshaSteps"></div>
+                <p data-i18n="sparshaEdit">Choose Custom to edit eight beats. Each beat cycles through rest, short cue and accent. Accents use longer pulses, not stronger vibration.</p>
+                <p id="sparsha-summary"></p>
+                <label class="spanda-check"><input type="checkbox" id="sparsha-audio"><span data-i18n="sparshaAudio">Play a soft synchronized rhythm</span></label>
+                <p data-i18n="sparshaSync">Sound and vibration use the same beat schedule. Browser and motor latency may differ. Visual-only mode prevents motor requests.</p>
+                <button class="spanda-primary" id="sparsha-play" data-i18n="sparshaPlay">Play one cycle</button>
+                <p id="sparsha-feedback" role="status"></p>
+            </section>
+            <section class="sparsha-section" aria-labelledby="sparsha-practice-title">
+                <h3 id="sparsha-practice-title" data-i18n="sparshaExercises">Sensory awareness exercises</h3>
+                <label for="sparsha-exercise" data-i18n="sparshaExercise">Exercise</label>
+                <select id="sparsha-exercise">
+                    <option value="contact" data-i18n="sparshaContact">Contact awareness</option>
+                    <option value="pause" data-i18n="sparshaPause">Notice a pause</option>
+                    <option value="surroundings" data-i18n="sparshaSurround">Notice surroundings</option>
+                </select>
+                <p id="sparsha-instructions"></p>
+                <button class="spanda-primary" id="sparsha-practice" data-i18n="sparshaStartExercise">Start 30-second exercise</button>
+            </section>
         </section>
         <section class="spanda-card" data-panel="sound" hidden>
             <h2 data-i18n="soundTitle">Nada · Listening awareness</h2>

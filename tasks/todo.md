@@ -36,3 +36,7 @@ physical controller rumble, and packet-delay testing on a real network.
 ## Spanda V5 Nada
 - V4 run 52501352041 passed; PR #3 merged. Production deployment checked separately.
 - Added seven original Indian-inspired sound loops, 19 total choices, multilingual descriptions, listening duration and optional tanpura accompaniment with bounded combined gain. Added unit and browser regressions. Latest V5 CI and human listening review pending at commit time.
+
+## Spanda V6 Sparsha
+- V5 run 52501921541 passed, PR #4 merged.
+- Added bounded tala-inspired cues, editable sequencer, tap/swipe tempo, synchronized procedural percussion and three translated exercises. Unit and browser coverage added. New CI and physical timing validation pending.
