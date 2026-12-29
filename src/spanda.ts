@@ -6,6 +6,7 @@ import { boundedTempo, rhythmSteps, rhythmSchedule, rhythmSample, type Step } fr
 import { resolveShvasaMode, shvasaPaced, shvasaDuration, breathPhase, phaseCue, type BreathPhase } from './shvasa.js';
 import { initJnana } from './jnana.js';
 import { initSakshi, awarenessPhase } from './sakshi.js';
+import { maunaPlan, maunaPhase, maunaGain, maunaCues, type MaunaPlan } from './mauna.js';
 
 export const studioIds=['touch','sound','breath','wisdom','awareness','silence'] as const;
 export function practiceSeconds(value:number):number{return [30,60,180,300].includes(value)?value:60;}
@@ -21,6 +22,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
   let vibrated=false,token=0,accompanimentGain:GainNode|undefined;
   let custom:Step[]=[2,1,0,1,2,1,0,1],taps:number[]=[];
   let rhythmFrame:number|undefined;
+  let silencePlan:MaunaPlan|undefined,silenceElapsed=0,silenceCue:CopyKey|undefined,silenceAudioFailed=false;
   let breathFrame:number|undefined,breathState:BreathPhase|undefined,breathCueState:CopyKey|undefined;
   const rhythmFeedback=el('sparsha-feedback');
   let feedback:CopyKey|undefined;
@@ -36,7 +38,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
     for(const node of shell.querySelectorAll<HTMLOptGroupElement>('[data-i18n-label]'))node.label=t(node.dataset.i18nLabel as CopyKey);
     for(const node of shell.querySelectorAll<HTMLOptionElement>('[data-nada-name]')){const id=node.dataset.nadaName??'';if(isNadaId(id))node.textContent=nadaCatalog[id].name[lang];}
     for(const node of shell.querySelectorAll<HTMLElement>('[data-i18n-aria]'))node.setAttribute('aria-label',t(node.dataset.i18nAria as CopyKey));
-    describeSound();renderRhythm();describeExercise();describeBreath();renderJnana(lang);sakshi.render(lang);showState(state);
+    describeSound();renderRhythm();describeExercise();describeBreath();renderJnana(lang);sakshi.render(lang);describeMauna();showState(state);
     if(breathCueState)el('shvasa-cue-status').textContent=t(breathCueState);
     rhythmFeedback.textContent=feedback?t(feedback):'';
   }
@@ -44,6 +46,9 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
   select('spanda-language').onchange=()=>{lang=resolveLanguage(select('spanda-language').value);try{localStorage.setItem('spanda-language',lang);}catch{}localize();};
   function stop(key:CopyKey='stopped'){
     token++;clearInterval(timer);timer=undefined;sakshi.setPhase();
+    silencePlan=undefined;silenceElapsed=0;silenceCue=undefined;silenceAudioFailed=false;
+    const wasMinimal=shell.classList.contains('mauna-minimal');shell.classList.remove('mauna-minimal');renderMauna();
+    if(wasMinimal&&!document.hidden&&!shell.hidden)button('wellness-silence-start').focus();
     if(breathFrame!==undefined)cancelAnimationFrame(breathFrame);breathFrame=undefined;
     breathState=undefined;breathCueState=undefined;
     el('shvasa-cue-status').textContent='';renderBreath();
@@ -217,7 +222,71 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
     run(seconds);frame(started);
   };
   button('wellness-awareness-start').onclick=()=>{if(shell.hidden||document.hidden)return;stop('ready');const duration=practiceSeconds(Number(select('sakshi-duration').value));run(duration,'running',elapsed=>sakshi.setPhase(awarenessPhase(elapsed,duration)));};
-  button('wellness-silence-start').onclick=()=>{stop('ready');run(practiceSeconds(Number(select('wellness-duration').value)));};
+  function renderMauna(){
+    const phase=el('mauna-phase'),key:CopyKey=silencePlan?(maunaPhase(silencePlan,silenceElapsed)==='fade'?'maunaFading':'maunaSilent'):'ready';
+    if(phase.textContent!==t(key))phase.textContent=t(key);
+    el('mauna-cue-status').textContent=silenceAudioFailed?t('maunaAudioUnavailable'):(silenceCue?t(silenceCue):'');
+  }
+  function describeMauna(){
+    const fade=select('mauna-mode').value==='fade';
+    el('mauna-transition').hidden=!fade;
+    if(!fade){input('mauna-audio').checked=false;input('mauna-haptic').checked=false;}
+    select('mauna-sound').disabled=!input('mauna-audio').checked;
+    // Disallow transitions that would consume more than half the session.
+    const duration=Number(select('wellness-duration').value);
+    for(const o of select('mauna-fade').options)o.disabled=Number(o.value)>duration/2;
+    if(select('mauna-fade').selectedOptions[0]?.disabled)select('mauna-fade').value='10';
+    renderMauna();
+  }
+  for(const id of ['mauna-mode','wellness-duration','mauna-fade','mauna-sound'])select(id).onchange=()=>{stop('ready');describeMauna();};
+  for(const id of ['mauna-audio','mauna-haptic','mauna-minimal'])input(id).onchange=()=>{stop('ready');describeMauna();};
+  button('wellness-silence-start').onclick=async()=>{
+    if(shell.hidden||document.hidden)return;stop('ready');const current=token;
+    let plan=maunaPlan(select('mauna-mode').value,Number(select('wellness-duration').value),Number(select('mauna-fade').value),input('mauna-audio').checked,input('mauna-haptic').checked);
+    let source:AudioBufferSourceNode|undefined,fadeGain:GainNode|undefined;
+    if(plan.sound){
+      try{
+        const ctx=context=new AudioContext();await ctx.resume();
+        if(current!==token||shell.hidden||document.hidden){if(current===token)stop();return;}
+        const samples=select('mauna-sound').value==='tanpura'?generateNada('tanpura',ctx.sampleRate):generateLayer('rain',ctx.sampleRate);
+        const buffer=ctx.createBuffer(1,samples.length,ctx.sampleRate);buffer.getChannelData(0).set(samples);
+        source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;
+        fadeGain=ctx.createGain();fadeGain.gain.value=0;source.connect(fadeGain).connect(ctx.destination);
+      }catch{
+        if(current!==token)return;const old=context;context=undefined;if(old)void old.close().catch(()=>{});
+        silenceAudioFailed=true;plan=maunaPlan('fade',plan.duration,Number(select('mauna-fade').value),false,plan.tactile);
+      }
+    }
+    if(current!==token||shell.hidden||document.hidden)return;
+    silencePlan=plan;silenceElapsed=0;
+    if(input('mauna-minimal').checked){shell.classList.add('mauna-minimal');button('wellness-stop').focus();}
+    if(source&&fadeGain&&context){
+      const at=context.currentTime;
+      fadeGain.gain.setValueAtTime(0,at);fadeGain.gain.linearRampToValueAtTime(maunaGain(plan,0),at+.15);
+      fadeGain.gain.linearRampToValueAtTime(0,at+plan.fade);source.start(at);source.stop(at+plan.fade);
+    }
+    const cues=maunaCues(plan);let index=0;
+    run(plan.duration,'running',elapsed=>{
+      silenceElapsed=elapsed;
+      while(index<cues.length&&elapsed>=cues[index].at){
+        const cue=cues[index++];
+        if(elapsed-cue.at>.35||elapsed>=plan.fade)continue;
+        const result=requestPhoneVibration(motor,[cue.pulse],!document.hidden&&!shell.hidden);
+        vibrated=vibrated||result==='accepted';silenceCue=result==='accepted'?'maunaCueAccepted':'maunaCueUnavailable';
+      }
+      if(elapsed>=plan.fade&&plan.fade>0){
+        if(vibrated){try{motor?.(0);}catch{}vibrated=false;}
+        silenceCue=undefined;
+        if(context){const old=context;context=undefined;void old.close().catch(()=>{});}
+      }
+      renderMauna();
+    });
+  };
+  button('mauna-read').onclick=()=>shell.querySelector<HTMLButtonElement>('[data-studio=wisdom]')?.click();
+  button('mauna-return').onclick=()=>{
+    if(select('sakshi-journey').value==='ground'){select('sakshi-journey').value='listen';select('sakshi-journey').dispatchEvent(new Event('change'));}
+    shell.querySelector<HTMLButtonElement>('[data-studio=awareness]')?.click();select('sakshi-journey').focus();
+  };
   button('wellness-stop').onclick=()=>stop();
   button('wellness-reflection-clear').onclick=()=>{el<HTMLTextAreaElement>('wellness-reflection').value='';};
   input('private-consent').onchange=()=>{button('private-enter').disabled=!input('private-consent').checked;};

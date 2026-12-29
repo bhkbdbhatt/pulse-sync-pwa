@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spanda-v9-sakshi';
+const CACHE_NAME = 'spanda-v10-mauna';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -17,6 +17,7 @@ const ASSETS_TO_CACHE = [
     './dist/shvasa.js',
     './dist/jnana.js',
     './dist/sakshi.js',
+    './dist/mauna.js',
     './dist/lib/mapper/index.js',
     './dist/lib/safety/index.js',
     './dist/lib/sync/index.js',
