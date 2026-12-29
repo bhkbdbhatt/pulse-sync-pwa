@@ -152,7 +152,28 @@
         <section class="spanda-card" data-panel="breath" hidden>
             <h2 data-i18n="breathTitle">Shvasa · Natural breath</h2>
             <p data-i18n="breathText">Notice your natural breathing. No breath holding or forced pace. Stop if uncomfortable.</p>
-            <button class="spanda-primary" id="wellness-breath-start" data-i18n="minute">Start a one-minute practice</button>
+            <label for="shvasa-mode" data-i18n="shvasaMode">Practice</label>
+            <select id="shvasa-mode">
+                <option value="natural" data-i18n="shvasaNatural">Natural breath observation</option>
+                <option value="equal" data-i18n="shvasaEqual">Gentle equal breathing · 4 / 4</option>
+                <option value="longer" data-i18n="shvasaLonger">Optional longer exhale · 4 / 5</option>
+                <option value="humming" data-i18n="shvasaHum">Humming-inspired observation</option>
+            </select>
+            <p id="shvasa-instructions"></p>
+            <label for="shvasa-duration" data-i18n="duration">Duration</label>
+            <select id="shvasa-duration"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="180">3 min</option><option value="300">5 min</option></select>
+            <div class="shvasa-visual">
+                <div class="shvasa-ring" id="shvasa-ring" aria-hidden="true"></div>
+                <p id="shvasa-phase" role="status"></p>
+                <progress id="shvasa-phase-progress" max="1" value="0" data-i18n-aria="shvasaPhaseProgress" aria-label="Current phase progress"></progress>
+            </div>
+            <label class="spanda-check"><input type="checkbox" id="shvasa-audio"><span data-i18n="shvasaAudio">Soft audio phase cues</span></label>
+            <label class="spanda-check"><input type="checkbox" id="shvasa-haptic"><span data-i18n="shvasaHaptic">Short tactile phase cues</span></label>
+            <p data-i18n="shvasaCueNote">Cues are optional for paced modes only. Timing is approximate; the phone cannot measure your breathing.</p>
+            <p id="shvasa-cue-status" role="status"></p>
+            <aside class="shvasa-safety"><strong data-i18n="shvasaSafetyTitle">Practice comfortably</strong><p data-i18n="shvasaSafety">Breathe normally if a pace feels uncomfortable. Do not force, hold or deepen your breath. Stop if dizzy, short of breath or distressed. If you have a breathing or heart condition, ask a clinician before trying paced breathing.</p></aside>
+            <button class="spanda-primary" id="wellness-breath-start" data-i18n="start">Start</button>
+            <details class="shvasa-education"><summary data-i18n="shvasaEducation">About pranayama</summary><p data-i18n="shvasaContext">Yoga Sutra 2.49 discusses pranayama in the classical yoga path. These are modern, gentle awareness exercises, not full traditional pranayama instruction. Humming is optional, without breath retention or closing the ears.</p></details>
         </section>
         <section class="spanda-card" data-panel="wisdom" hidden>
             <h2 data-i18n="wisdomTitle">Jnana · Philosophy and reflection</h2>

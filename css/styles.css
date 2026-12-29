@@ -465,3 +465,10 @@ dialog::backdrop { background: #07050abd; backdrop-filter: blur(6px); }
 .sparsha-gesture button{border:1px solid #a58a65;min-height:44px;padding:8px 14px;border-radius:8px}
 #sparsha-tap{touch-action:pan-y;user-select:none}
 #sparsha-bpm{max-width:120px;background:#211e28;border:1px solid #a58a65;padding:8px;border-radius:8px}
+
+.shvasa-visual{display:grid;justify-items:center;gap:14px;padding:18px 8px}
+.shvasa-ring{width:100px;height:100px;border:2px solid #e2b879;border-radius:50%;background:radial-gradient(circle,#e2b87922,#211e28);transform:scale(var(--shvasa-scale,1));margin:16px}
+.shvasa-visual progress{width:min(100%,300px);accent-color:#e2b879}
+.shvasa-safety{border:1px solid #a58a65;padding:12px;border-radius:10px;display:grid;gap:6px}
+.shvasa-education summary{min-height:44px;cursor:pointer;color:#f2d3a1}
+@media(prefers-reduced-motion:reduce){.shvasa-ring{transform:none}}
