@@ -124,8 +124,14 @@ export function initProductionTools() {
   button('history-save').onclick=()=>{if(timer===undefined)return;clearInterval(timer);timer=undefined;store([{ended:Date.now(),seconds:elapsed()},...history].slice(0,50));button('history-start').disabled=false;button('history-save').disabled=true;el('history-clock').textContent='Timer off';};
   button('history-clear').onclick=()=>{try{localStorage.removeItem(key);history=[];render();el('history-status').textContent='History cleared.';}catch{el('history-status').textContent='Could not clear storage.';}};
   function stop(){stopAudio();stopBreath();}
+  function leavePrivate(){
+    stop();disconnect();clearInterval(timer);timer=undefined;
+    button('history-start').disabled=false;button('history-save').disabled=true;
+    el('history-clock').textContent='Timer off';
+  }
+  document.addEventListener('spanda-private-exit',leavePrivate);
   document.addEventListener('pulse-tab-change',()=>{stop();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();disconnect();}});
-  window.addEventListener('pagehide',()=>{stop();disconnect();clearInterval(timer);timer=undefined;});
+  window.addEventListener('pagehide',leavePrivate);
   return stop;
 }

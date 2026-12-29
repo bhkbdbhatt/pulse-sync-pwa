@@ -113,11 +113,21 @@ try{
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('pulse-local-history-v1')).length),1);
   await page.click('#history-clear');
   await page.getByText('No saved sessions.').waitFor();
+  await page.click('#history-start');
+  await page.getByRole('tab',{name:'Settings'}).click();
+  await page.click('#trace');
   await page.click('#private-exit');
   assert.ok(await page.locator('#private-workspace').isHidden());
   assert.ok(await page.locator('#wellness-workspace').isVisible());
   assert.equal(await page.locator('#wellness-reflection').inputValue(),'');
   assert.ok(await page.locator('#private-enter').isDisabled());
+  await page.check('#private-consent');await page.click('#private-enter');
+  await page.getByRole('tab',{name:'Games'}).click();
+  assert.ok(await page.locator('#history-start').isEnabled());
+  assert.ok(await page.locator('#history-save').isDisabled());
+  await page.getByRole('tab',{name:'Settings'}).click();
+  assert.equal(await page.locator('#trace').textContent(),'Record commands');
+  await page.click('#private-exit');
   assert.deepEqual(errors,[]);
   console.log('PASS: static local mode, mock vibration API, audio, breathing, history');
 }finally{await browser?.close();server.close();}

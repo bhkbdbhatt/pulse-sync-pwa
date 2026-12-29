@@ -324,8 +324,10 @@ initSpanda({
     if (!privateMode) return;
     window.quickPause();
     privateMode = false;
+    document.dispatchEvent(new Event('spanda-private-exit'));
     room?.close(); room = undefined;
     activePeer = false;
+    if (recording) {post({type:'discard-trace'});recording=false;button('trace').textContent='Record commands';}
     post({ type: 'close' });
     button('partner').disabled = true;
     outputs.value = '';
