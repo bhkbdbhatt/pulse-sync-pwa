@@ -52,3 +52,7 @@ physical controller rumble, and packet-delay testing on a real network.
 ## Spanda V9 Sakshi
 - V8 run 52515313953 passed; PR #7 merged.
 - Added six guided activities, daily calendar selection, optional local journal with export/deletion, three cross-studio journeys and multilingual privacy/safety copy. Unit and browser tests added. Latest CI and independent production deployment verification pending.
+
+## Spanda V10 Mauna
+- V9 run 52515965118 passed; PR #8 merged.
+- Added quiet/fade modes, bounded duration, optional low-gain audio fade, shorter tactile cues, minimalist view, three-language safety/education and journey return. Unit and browser regressions added. Latest CI and independent production deployment verification pending.

@@ -226,9 +226,34 @@
         <section class="spanda-card" data-panel="silence" hidden>
             <h2 data-i18n="silenceTitle">Mauna · Quiet pause</h2>
             <p data-i18n="silenceText">A silent timer with no sound or vibration. Keep your eyes open or closed as comfortable.</p>
-            <label for="wellness-duration" data-i18n="duration">Duration</label>
-            <select id="wellness-duration"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="180">3 min</option><option value="300">5 min</option></select>
-            <button class="spanda-primary" id="wellness-silence-start" data-i18n="start">Start</button>
+            <div class="mauna-config">
+                <label for="mauna-mode" data-i18n="maunaMode">Silence experience</label>
+                <select id="mauna-mode"><option value="quiet" data-i18n="maunaQuiet">Quiet pause — no output</option><option value="fade" data-i18n="maunaFade">Transition into silence</option></select>
+                <label for="wellness-duration" data-i18n="duration">Duration</label>
+                <select id="wellness-duration"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="180">3 min</option><option value="300">5 min</option><option value="600">10 min</option></select>
+                <div id="mauna-transition" hidden>
+                    <p data-i18n="maunaIntro">Begin with optional gentle cues that fade away.</p>
+                    <label for="mauna-fade" data-i18n="maunaFadeLength">Transition duration</label><select id="mauna-fade"><option value="10">10 s</option><option value="20">20 s</option><option value="30">30 s</option></select>
+                    <label class="spanda-check"><input type="checkbox" id="mauna-audio"><span data-i18n="maunaAudio">Gradually fade a soft sound</span></label>
+                    <label for="mauna-sound" data-i18n="maunaSound">Soft starting sound</label><select id="mauna-sound"><option value="rain" data-i18n="maunaRain">Gentle rain</option><option value="tanpura" data-i18n="maunaTanpura">Tanpura-inspired drone</option></select>
+                    <label class="spanda-check"><input type="checkbox" id="mauna-haptic"><span data-i18n="maunaHaptic">Optional decreasing tactile cues</span></label>
+                    <p data-i18n="maunaCueNote">Tactile cues become shorter, not weaker.</p>
+                </div>
+                <label class="spanda-check"><input type="checkbox" id="mauna-minimal"><span data-i18n="maunaMinimal">Use distraction-free view during practice</span></label>
+                <p data-i18n="maunaSafety">Use only in a safe, comfortable place. Stop if uncomfortable.</p>
+                <button class="spanda-primary" id="wellness-silence-start" data-i18n="start">Start</button>
+            </div>
+            <div class="mauna-phase-view">
+                <div class="mauna-orb" aria-hidden="true"></div>
+                <p id="mauna-phase" role="status"></p>
+                <p id="mauna-cue-status" role="status"></p>
+            </div>
+            <div class="mauna-education">
+                <details><summary data-i18n="maunaEducation">Pratyahara and Mauna</summary><p data-i18n="maunaContext">A modern pause inspired by Yoga Sutra 2.54.</p><a href="https://www.himalayanacademy.com/saivite-scriptures/patanjalis-yoga-sutras/" target="_blank" rel="noopener noreferrer">Yoga Sutra 2.54</a></details>
+                <button id="mauna-read" class="spanda-stop" data-i18n="maunaRead">Explore the wisdom library</button>
+                <p data-i18n="maunaJourneyNote">Mark journey progress manually in Sakshi.</p>
+                <button id="mauna-return" class="spanda-stop" data-i18n="maunaReturn">Return to experiential journeys</button>
+            </div>
         </section>
         <section class="spanda-status" aria-label="Practice status">
             <p id="wellness-status" role="status" data-i18n="ready">Ready</p>
