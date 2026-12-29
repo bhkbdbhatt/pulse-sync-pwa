@@ -58,7 +58,24 @@
             <h1 data-i18n="headline">From sensation to awareness.</h1>
             <p data-i18n="intro">Explore touch, sound, natural breath, reflection and silence. An optional practice, not a medical treatment or a promise of spiritual attainment.</p>
         </section>
-        <details class="spanda-card personal-dashboard" id="personal-dashboard">
+        <details class="spanda-card" id="commerce-panel">
+ <summary data-i18n="commerceTitle">Membership & organisations</summary>
+ <p data-i18n="commerceFree">Free · all existing six studios remain free.</p><p data-i18n="commercePlus">Plus · proposed ₹199 for 30 days, manual renewal; test checkout only.</p>
+ <p id="commerce-status" role="status" data-i18n="commerceStatus">Commercial services are disabled until configured.</p><button id="commerce-check" class="spanda-stop" data-i18n="commerceCheck">Check availability</button>
+ <div id="commerce-auth" hidden class="commerce-stack">
+ <label for="commerce-email" data-i18n="commerceEmail">Email</label><input id="commerce-email" type="email" maxlength="254" autocomplete="email">
+ <label for="commerce-password" data-i18n="commercePassword">Password</label><input id="commerce-password" type="password" minlength="12" maxlength="128" autocomplete="current-password">
+ <button id="commerce-login" class="spanda-primary" data-i18n="commerceSignIn">Sign in</button><button id="commerce-register" class="spanda-stop" data-i18n="commerceRegister">Create account</button></div>
+ <div id="commerce-account" hidden class="commerce-stack">
+ <h3 data-i18n="commerceMembership">Membership status</h3><p id="commerce-membership"></p><button id="commerce-refresh" class="spanda-stop" data-i18n="commerceRefresh">Refresh membership</button><button id="commerce-buy" class="spanda-primary" data-i18n="commerceBuy">Test checkout / renew</button><button id="commerce-recover" class="spanda-stop" data-i18n="commerceRecover">Recover captured test payments</button>
+ <h3 data-i18n="commercePremium">Plus journeys</h3><p id="commerce-locked" data-i18n="commerceLocked">Sign in with a verified test Plus entitlement.</p><div id="commerce-journeys"></div>
+ <h3 data-i18n="commerceAnalytics">Optional commercial analytics</h3><p data-i18n="commerceAnalyticsNote">Analytics are optional.</p><p id="commerce-analytics-state"></p><button id="commerce-optin" class="spanda-stop" data-i18n="commerceOptIn">Enable optional analytics</button><button id="commerce-optout" class="spanda-stop" data-i18n="commerceOptOut">Withdraw consent and delete my analytics</button><button id="commerce-record" class="spanda-stop" data-i18n="commerceRecord">Record this membership-page visit</button>
+ <div id="commerce-manager" hidden><h3 data-i18n="commerceManager">Organisation manager dashboard</h3><p id="commerce-aggregate"></p></div>
+ <div class="commerce-stack"><label for="commerce-org" data-i18n="commerceOrgName">Organisation name</label><input id="commerce-org" maxlength="100"><label for="commerce-type" data-i18n="commerceOrgType">Offering</label><select id="commerce-type"><option value="studio" data-i18n="commerceStudioType">Wellness studio</option><option value="corporate" data-i18n="commerceCorporateType">Corporate wellness</option></select><label class="spanda-check"><input type="checkbox" id="commerce-inquiry-consent"><span data-i18n="commerceInquiryConsent">I agree to store the inquiry.</span></label><button id="commerce-inquiry" class="spanda-stop" data-i18n="commerceInquiry">Save pilot inquiry</button></div>
+ <button id="commerce-logout" class="spanda-stop" data-i18n="commerceSignOut">Sign out</button></div>
+ <h3 data-i18n="commerceOrg">Wellness studio & corporate offerings</h3><p data-i18n="commerceStudio">Wellness studio pilot.</p><p data-i18n="commerceCorporate">Corporate pilot.</p><p data-i18n="commercePrivacy">No live payments.</p>
+ </details>
+ <details class="spanda-card personal-dashboard" id="personal-dashboard">
             <summary data-i18n="personalTitle">My Spanda · daily dashboard</summary>
             <div class="personal-grid">
                 <p data-i18n="personalIntro">Choose your interests and available time.</p>

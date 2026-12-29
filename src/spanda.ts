@@ -8,6 +8,7 @@ import { initJnana } from './jnana.js';
 import { initSakshi, awarenessPhase } from './sakshi.js';
 import { maunaPlan, maunaPhase, maunaGain, maunaCues, type MaunaPlan } from './mauna.js';
 import { initPersonalization } from './personalization.js';
+import { initCommercial } from './commercial.js';
 
 export const studioIds=['touch','sound','breath','wisdom','awareness','silence'] as const;
 export function practiceSeconds(value:number):number{return [30,60,180,300].includes(value)?value:60;}
@@ -32,6 +33,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
   const renderJnana=initJnana(()=>{if(shell.hidden||document.hidden)return;stop('ready');run(30);});
   const sakshi=initSakshi({visit(studio){shell.querySelector<HTMLButtonElement>('[data-studio='+studio+']')?.click();},changed(){stop('ready');}});
   const personal=initPersonalization({visit(studio,seconds,sound){shell.querySelector<HTMLButtonElement>('[data-studio='+studio+']')?.click();const durationId=studio==='sound'?'nada-duration':studio==='breath'?'shvasa-duration':studio==='awareness'?'sakshi-duration':studio==='silence'?'wellness-duration':undefined;if(durationId&&seconds){select(durationId).value=String(seconds);select(durationId).dispatchEvent(new Event('change'));}if(sound&&studio==='sound'){select('wellness-sound').value=sound;select('wellness-sound').dispatchEvent(new Event('change'));}shell.querySelector<HTMLElement>('[data-panel='+studio+']')?.scrollIntoView({block:'start'});},journey(id){shell.querySelector<HTMLButtonElement>('[data-studio=awareness]')?.click();select('sakshi-journey').value=id;select('sakshi-journey').dispatchEvent(new Event('change'));select('sakshi-journey').focus();}});
+  const commercial=initCommercial(studio=>{shell.querySelector<HTMLButtonElement>('[data-studio='+studio+']')?.click();});
   function showState(key:CopyKey){state=key;el('wellness-status').textContent=t(key);}
   function describeSound(){const id=select('wellness-sound').value;el('nada-description').textContent=isNadaId(id)?nadaCatalog[id].description[lang]:t('nadaLegacy');input('nada-accompaniment').disabled=id==='tanpura';}
   function localize(){
@@ -40,7 +42,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
     for(const node of shell.querySelectorAll<HTMLOptGroupElement>('[data-i18n-label]'))node.label=t(node.dataset.i18nLabel as CopyKey);
     for(const node of shell.querySelectorAll<HTMLOptionElement>('[data-nada-name]')){const id=node.dataset.nadaName??'';if(isNadaId(id))node.textContent=nadaCatalog[id].name[lang];}
     for(const node of shell.querySelectorAll<HTMLElement>('[data-i18n-aria]'))node.setAttribute('aria-label',t(node.dataset.i18nAria as CopyKey));
-    describeSound();renderRhythm();describeExercise();describeBreath();renderJnana(lang);sakshi.render(lang);describeMauna();personal.render(lang);showState(state);
+    describeSound();renderRhythm();describeExercise();describeBreath();renderJnana(lang);sakshi.render(lang);describeMauna();personal.render(lang);commercial.render(lang);showState(state);
     if(breathCueState)el('shvasa-cue-status').textContent=t(breathCueState);
     rhythmFeedback.textContent=feedback?t(feedback):'';
   }
@@ -294,7 +296,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
   input('private-consent').onchange=()=>{button('private-enter').disabled=!input('private-consent').checked;};
   button('private-enter').onclick=()=>{
     if(!input('private-consent').checked)return;stop('ready');
-    el<HTMLTextAreaElement>('wellness-reflection').value='';personal.clear();
+    el<HTMLTextAreaElement>('wellness-reflection').value='';personal.clear();commercial.clear();
     shell.hidden=true;privateShell.hidden=false;document.documentElement.lang='en';
     hooks.enter();button('private-exit').focus();window.scrollTo(0,0);
   };
@@ -305,6 +307,6 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
   };
   el('spanda-home').onclick=e=>{e.preventDefault();shell.querySelector<HTMLButtonElement>('[data-studio=touch]')?.click();};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-  window.addEventListener('pagehide',()=>{stop();personal.clear();el<HTMLTextAreaElement>('wellness-reflection').value='';});
+  window.addEventListener('pagehide',()=>{stop();personal.clear();commercial.clear();el<HTMLTextAreaElement>('wellness-reflection').value='';});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shell.hidden)stop();});
 }
