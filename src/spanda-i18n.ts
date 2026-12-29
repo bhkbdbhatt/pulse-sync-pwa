@@ -2,6 +2,16 @@
 export const languages = ['en','hi','gu'] as const;
 export type Language = typeof languages[number];
 const copy = {
+hardDelete:["Delete test account","टेस्ट खाता मिटाएँ","ટેસ્ટ એકાઉન્ટ દૂર કરો"],
+hardDeleteNote:["Deletes the test account and associated server records, including test memberships, inquiries and analytics. Local journal and lesson history remain on this device. Provider test transaction records are separate.","टेस्ट खाता और संबंधित सर्वर रिकॉर्ड, सदस्यता, अनुरोध व विश्लेषण मिटते हैं। स्थानीय डायरी और पाठ इसी उपकरण पर रहते हैं। भुगतान प्रदाता के टेस्ट रिकॉर्ड अलग हैं।","ટેસ્ટ એકાઉન્ટ અને સંબંધિત સર્વર રેકોર્ડ, સભ્યપદ, વિનંતીઓ અને વિશ્લેષણ દૂર થાય છે. સ્થાનિક ડાયરી અને પાઠ ઉપકરણ પર રહે છે. ચુકવણી પ્રદાતાના ટેસ્ટ રેકોર્ડ અલગ છે."],
+hardDeletePassword:["Confirm your password","पासवर्ड की पुष्टि करें","પાસવર્ડની પુષ્ટિ કરો"],
+hardDeleteConfirm:["I understand this permanently deletes my test account.","मैं समझता हूँ कि मेरा टेस्ट खाता स्थायी रूप से मिट जाएगा।","હું સમજું છું કે મારું ટેસ્ટ એકાઉન્ટ કાયમ માટે દૂર થશે."],
+hardDeleted:["Test account deleted.","टेस्ट खाता मिटाया गया।","ટેસ્ટ એકાઉન્ટ દૂર થયું."],
+hardCloseCheckout:["Close test checkout","टेस्ट चेकआउट बंद करें","ટેસ્ટ ચેકઆઉટ બંધ કરો"],
+hardCheckoutTitle:["Isolated Razorpay test checkout","अलग Razorpay टेस्ट चेकआउट","અલગ Razorpay ટેસ્ટ ચેકઆઉટ"],
+hardPrivacy:["Privacy notice (draft)","गोपनीयता सूचना (मसौदा)","ગોપનીયતા સૂચના (મસૂદો)"],
+hardTerms:["Commercial terms (draft)","वाणिज्यिक शर्तें (मसौदा)","વ્યાપારી શરતો (મસૂદો)"],
+hardSkip:["Skip to wellness studios","स्टूडियो पर जाएँ","સ્ટુડિયો પર જાઓ"],
 commerceTitle:["Membership & organisations","सदस्यता और संस्थाएँ","સભ્યપદ અને સંસ્થાઓ"],
 commerceFree:["Free · all existing six studios, wisdom, journal and local guidance remain free.","मुफ़्त · सभी छह स्टूडियो, ज्ञान, डायरी और स्थानीय मार्गदर्शन मुफ़्त हैं।","મફત · તમામ છ સ્ટુડિયો, જ્ઞાન, ડાયરી અને સ્થાનિક માર્ગદર્શન મફત છે."],
 commercePlus:["Plus · proposed ₹199 for 30 days, manual renewal; no automatic debit. Test checkout only.","प्लस · प्रस्तावित ₹199 प्रति 30 दिन, स्वयं नवीनीकरण; स्वचालित भुगतान नहीं। केवल टेस्ट चेकआउट।","પ્લસ · સૂચિત ₹199 પ્રતિ 30 દિવસ, જાતે નવીકરણ; આપમેળે ચુકવણી નહીં. માત્ર ટેસ્ટ ચેકઆઉટ."],

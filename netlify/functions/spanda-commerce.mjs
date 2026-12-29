@@ -45,6 +45,13 @@ export async function handleCommerce(request,env=process.env,send=fetch){
   if(!u?.id||!/^[0-9a-f-]{36}$/i.test(u.id)||!u.email_confirmed_at)return json(403,{error:'unverified'});
   const uid=u.id,org=typeof u.app_metadata?.spanda_org==='string'&&/^[0-9a-f-]{36}$/i.test(u.app_metadata.spanda_org)?u.app_metadata.spanda_org:null;
   const manager=!!org&&u.app_metadata?.spanda_role==='manager';
+  if(data.action==='delete_account'){
+   if(data.confirm!=='DELETE TEST ACCOUNT'||typeof data.password!=='string'||data.password.length<12||data.password.length>128)return json(400,{error:'confirmation'});
+   const fresh=await call(base+'/auth/v1/token?grant_type=password',anon,'POST',{email:u.email,password:data.password});
+   if(fresh?.user?.id!==uid)return json(403,{error:'reauthentication'});
+   await call(base+'/auth/v1/admin/users/'+uid,service,'DELETE');
+   return json(200,{ok:true});
+  }
   if(data.action==='logout'){await call(base+'/auth/v1/logout',{...anon,Authorization:token},'POST');return json(200,{ok:true});}
   if(data.action==='account'){
    const a=await rpc('spanda_account',{p_uid:uid});const active=a?.active===true;
@@ -71,7 +78,7 @@ export async function handleCommerce(request,env=process.env,send=fetch){
    if(!validId(oid,'order')||!validId(pid,'pay'))return false;
    const owned=await rpc('spanda_owns_order',{p_uid:uid,p_order:oid});if(owned!==true)return false;
    const [o,p]=await Promise.all([razor('orders/'+oid),razor('payments/'+pid)]);
-   if(!verifiedPayment(o,p,oid))return false;
+   if(p?.id!==pid||!verifiedPayment(o,p,oid))return false;
    await rpc('spanda_grant',{p_uid:uid,p_order:oid,p_payment:pid});return true;
   }
   if(data.action==='verify'){

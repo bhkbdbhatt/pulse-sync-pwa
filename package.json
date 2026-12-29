@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "playwright-core": "1.66.1",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "axe-core": "4.10.3"
   }
 }

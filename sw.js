@@ -1,7 +1,9 @@
-const CACHE_NAME = 'spanda-v12-commercial';
+const CACHE_NAME = 'spanda-v13-hardening';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
+    './privacy.html',
+    './terms.html',
     './manifest.json',
     './pulse.svg',
     './css/styles.css',
@@ -55,7 +57,8 @@ self.addEventListener('activate', (event) => {
 // Fetch Event - Network-First Strategy with Offline Cache Fallback
 self.addEventListener('fetch', (event) => {
     const request = event.request;
-    if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+    const url=new URL(request.url);
+    if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/.netlify/') || url.pathname.endsWith('/checkout.html') || url.pathname.endsWith('/checkout.js')) return;
     event.respondWith(fetch(request).catch(async () => {
         const cache = await caches.open(CACHE_NAME);
         const cached = await cache.match(request);

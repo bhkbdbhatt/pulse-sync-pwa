@@ -64,3 +64,9 @@ physical controller rumble, and packet-delay testing on a real network.
 ## Spanda V12 Commercial
 - V11 run 52518978347 passed; PR #10 merged.
 - Test-only account and manual membership foundation, Razorpay verification, transactional SQL, premium journeys, organisation inquiries and consent-based aggregate dashboard. Tests use mocked provider; no credentials or live payments enabled. Database migration, actual sandbox transactions, deployment, refund/webhook workflows and live approval outstanding.
+
+## V13
+- V12 run 52520365522 passed, PR #11 merged.
+- Hardening source, test-only webhook/refund, persistent AI quota, account removal, isolated checkout, database CI, accessibility and release checks, draft legal pages. Provider and physical-device verification remain pending.
+
+- Run 52521505520: functional checks, database, asset validation and axe scan passed; dependency audit blocked by ENOLOCK. Generate CI-only npm lockfile and enforce accessibility regression gate; recheck all jobs.
