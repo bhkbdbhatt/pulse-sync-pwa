@@ -420,3 +420,35 @@ dialog::backdrop { background: #07050abd; backdrop-filter: blur(6px); }
 .phone-on{background:var(--accent-rose,#f45289)}
 .phone-gap{background:transparent}
 #phone-name,#phone-import{max-width:100%;width:100%;box-sizing:border-box}
+
+/* Spanda wellness shell is intentionally separate from the legacy private studio. */
+.spanda-shell{width:min(100%,960px);margin:auto;padding:clamp(18px,4vw,40px);display:grid;gap:20px;color:#f6f0e4;--accent-rose:#e2b879;font-family:system-ui,"Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;}
+.spanda-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.spanda-brand{color:#e2b879;text-decoration:none;font-size:1.6rem;font-weight:650;letter-spacing:.03em}
+.spanda-brand span{font-size:.8rem;letter-spacing:.15em;margin-inline-start:8px}
+.spanda-shell select,.spanda-shell textarea{background:#211e28;color:#f6f0e4;border:1px solid #70634e;border-radius:9px;padding:10px;max-width:100%;font:inherit}
+.spanda-hero{padding:clamp(24px,5vw,56px);border:1px solid #77603b;border-radius:24px;background:radial-gradient(ellipse at 90% 10%,#3a2d3b 0%,transparent 60%),#1d1a25;display:grid;gap:16px}
+.spanda-hero h1{font-family:Georgia,system-ui,serif;letter-spacing:-.025em;line-height:1.25}
+.spanda-kicker{color:#e2b879;font-size:.78rem;letter-spacing:.08em}
+.spanda-hero p:not(.spanda-kicker),.spanda-card p,.spanda-private p,.spanda-shell footer{color:#d0c9c2}
+.spanda-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.spanda-nav button{display:grid;gap:4px;text-align:start;border:1px solid #675b50;border-radius:12px;padding:13px;min-height:72px;background:#211e28}
+.spanda-nav button[aria-pressed=true]{border-color:#e2b879;background:#382e2b;color:#ffdfa6}
+.spanda-nav span{font-size:.85rem;color:#e3ddd4}
+.spanda-card,.spanda-private,.spanda-status{display:grid;gap:12px;padding:clamp(16px,4vw,28px);border:1px solid #625748;border-radius:18px;background:#211e28}
+.spanda-card h2{font-size:1.35rem;color:#f2d3a1;letter-spacing:0}
+.spanda-primary,.spanda-stop,#wellness-reflection-clear{border-radius:10px;min-height:44px;padding:10px 15px;font-weight:650;background:#e2b879;color:#211a12;text-align:center}
+.spanda-stop,#wellness-reflection-clear{background:#352c31;color:#f6f0e4;border:1px solid #9f8571}
+.spanda-card button,.spanda-private button{justify-self:start}
+.spanda-check{display:flex;align-items:flex-start;gap:10px;line-height:1.6}
+.spanda-check input{margin-top:.3rem;flex:none;width:18px;height:18px}
+.spanda-status progress{width:100%;accent-color:#e2b879}
+.spanda-reading{display:grid;gap:8px;border-top:1px solid #675b50;padding-top:12px}
+.spanda-reading a{color:#ffdda2}
+.spanda-private summary{font-weight:650;cursor:pointer;min-height:44px}
+.spanda-private:not([open]){display:block}
+.spanda-private[open]>*+*{margin-top:12px}
+.spanda-return{width:auto;max-width:160px}
+.spanda-shell :focus-visible{outline:3px solid #ffd99c;outline-offset:3px}
+@media(max-width:540px){.spanda-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.spanda-return{font-size:.72rem;max-width:110px;padding:6px}}
+@media(prefers-reduced-motion:reduce){.spanda-shell *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

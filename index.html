@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Pulse Sync — Intimate Connection Studio</title>
+    <title>Spanda — From sensation to awareness</title>
 
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="manifest.json">
@@ -13,7 +13,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Pulse Sync">
+    <meta name="apple-mobile-web-app-title" content="Spanda">
     <link rel="icon" href="pulse.svg">
 
     <!-- Service Worker Registration -->
@@ -47,14 +47,105 @@
     <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-    <div class="app-frame">
+    <main id="wellness-workspace" class="spanda-shell">
+        <header class="spanda-header">
+            <a class="spanda-brand" href="#wellness" id="spanda-home" aria-label="Spanda">स्पन्द <span>SPANDA</span></a>
+            <div><label for="spanda-language" data-i18n="language">Language</label>
+            <select id="spanda-language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select></div>
+        </header>
+        <section class="spanda-hero">
+            <p class="spanda-kicker" data-i18n="eyebrow">INDIAN WISDOM · SENSORY AWARENESS</p>
+            <h1 data-i18n="headline">From sensation to awareness.</h1>
+            <p data-i18n="intro">Explore touch, sound, natural breath, reflection and silence. An optional practice, not a medical treatment or a promise of spiritual attainment.</p>
+        </section>
+        <nav class="spanda-nav" id="wellness-nav" aria-label="Wellness studios">
+            <button type="button" data-studio="touch" aria-pressed="true"><b>01 · Sparsha</b><span data-i18n="touch">Touch</span></button>
+            <button type="button" data-studio="sound" aria-pressed="false"><b>02 · Nada</b><span data-i18n="sound">Sound</span></button>
+            <button type="button" data-studio="breath" aria-pressed="false"><b>03 · Shvasa</b><span data-i18n="breath">Breath</span></button>
+            <button type="button" data-studio="wisdom" aria-pressed="false"><b>04 · Jnana</b><span data-i18n="wisdom">Wisdom</span></button>
+            <button type="button" data-studio="awareness" aria-pressed="false"><b>05 · Sakshi</b><span data-i18n="awareness">Awareness</span></button>
+            <button type="button" data-studio="silence" aria-pressed="false"><b>06 · Mauna</b><span data-i18n="silence">Silence</span></button>
+        </nav>
+        <section class="spanda-card" data-panel="touch">
+            <h2 data-i18n="touchTitle">Sparsha · Touch awareness</h2>
+            <p data-i18n="touchText">Try one short tactile cue. Notice the sensation and the pause. Phone vibration depends on your browser and device.</p>
+            <label for="wellness-pattern" data-i18n="pattern">Pattern</label>
+            <select id="wellness-pattern"><option value="test" data-i18n="single">Single cue</option><option value="double" data-i18n="double">Double cue</option><option value="interval" data-i18n="interval">Interval cue</option></select>
+            <label class="spanda-check"><input type="checkbox" id="wellness-visual" checked><span data-i18n="visual">Visual only (no vibration)</span></label>
+            <button class="spanda-primary" id="wellness-touch-start" data-i18n="start">Start</button>
+        </section>
+        <section class="spanda-card" data-panel="sound" hidden>
+            <h2 data-i18n="soundTitle">Nada · Listening awareness</h2>
+            <p data-i18n="soundText">Listen to an original synthesized sound at low device volume. Notice when your attention wanders. No recording or microphone access.</p>
+            <label for="wellness-sound" data-i18n="layer">Sound</label>
+            <select id="wellness-sound">
+                <option value="rain" data-i18n="layer_rain">rain</option>
+                <option value="tone" data-i18n="layer_tone">tone</option>
+                <option value="ocean" data-i18n="layer_ocean">ocean</option>
+                <option value="wind" data-i18n="layer_wind">wind</option>
+                <option value="fire" data-i18n="layer_fire">fire</option>
+                <option value="stream" data-i18n="layer_stream">stream</option>
+                <option value="white" data-i18n="layer_white">white</option>
+                <option value="pink" data-i18n="layer_pink">pink</option>
+                <option value="brown" data-i18n="layer_brown">brown</option>
+                <option value="bells" data-i18n="layer_bells">bells</option>
+                <option value="drone" data-i18n="layer_drone">drone</option>
+                <option value="birds" data-i18n="layer_birds">birds</option>
+            </select>
+            <label for="wellness-volume" data-i18n="volume">Volume</label><input id="wellness-volume" type="range" min="0" max="100" value="25">
+            <button class="spanda-primary" id="wellness-sound-start" data-i18n="listen">Listen for 30 seconds</button>
+        </section>
+        <section class="spanda-card" data-panel="breath" hidden>
+            <h2 data-i18n="breathTitle">Shvasa · Natural breath</h2>
+            <p data-i18n="breathText">Notice your natural breathing. No breath holding or forced pace. Stop if uncomfortable.</p>
+            <button class="spanda-primary" id="wellness-breath-start" data-i18n="minute">Start a one-minute practice</button>
+        </section>
+        <section class="spanda-card" data-panel="wisdom" hidden>
+            <h2 data-i18n="wisdomTitle">Jnana · Philosophy and reflection</h2>
+            <p data-i18n="wisdomText">Explore a few source-referenced ideas. These short explanations are original summaries, not literal translations or authoritative commentary.</p>
+            <article class="spanda-reading"><h3>समत्व · Samatva</h3><p data-i18n="samatva">The Bhagavad Gita 2.48 describes steadiness amid success and failure. Reflect on how you respond to both.</p><a href="https://heritage.iitk.ac.in/SBG/2.48" target="_blank" rel="noopener noreferrer">Bhagavad Gita 2.48</a></article>
+            <article class="spanda-reading"><h3>धारणा · Dharana</h3><p data-i18n="dharana">Yoga Sutra 3.1 describes concentration on a chosen point. Try returning attention gently to one sound.</p><small>Yoga Sutra 3.1</small></article>
+            <article class="spanda-reading"><h3>प्रत्याहार · Pratyahara</h3><p data-i18n="pratyahara">Yoga Sutra 2.54 describes drawing the senses away from their objects. A quiet pause is a modern exercise inspired by this idea, not the full classical practice.</p><small>Yoga Sutra 2.54</small></article>
+            <p data-i18n="spandaNote">Spanda is a philosophical term in Kashmir Shaivism. A phone's mechanical vibration is not equivalent to consciousness or spiritual realization.</p>
+        </section>
+        <section class="spanda-card" data-panel="awareness" hidden>
+            <h2 data-i18n="awarenessTitle">Sakshi · Observing experience</h2>
+            <p data-i18n="awarenessText">Notice a sensation, thought or sound without needing to change it. Return to your surroundings whenever you choose.</p>
+            <button class="spanda-primary" id="wellness-awareness-start" data-i18n="minute">Start a one-minute practice</button>
+            <label for="wellness-reflection" data-i18n="reflection">Optional reflection (not saved)</label>
+            <textarea id="wellness-reflection" rows="3" maxlength="500"></textarea>
+            <button id="wellness-reflection-clear" data-i18n="clear">Clear reflection</button>
+        </section>
+        <section class="spanda-card" data-panel="silence" hidden>
+            <h2 data-i18n="silenceTitle">Mauna · Quiet pause</h2>
+            <p data-i18n="silenceText">A silent timer with no sound or vibration. Keep your eyes open or closed as comfortable.</p>
+            <label for="wellness-duration" data-i18n="duration">Duration</label>
+            <select id="wellness-duration"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="180">3 min</option><option value="300">5 min</option></select>
+            <button class="spanda-primary" id="wellness-silence-start" data-i18n="start">Start</button>
+        </section>
+        <section class="spanda-status" aria-label="Practice status">
+            <p id="wellness-status" role="status" data-i18n="ready">Ready</p>
+            <progress id="wellness-progress" max="1" value="0" aria-label="Practice progress"></progress>
+            <span id="wellness-clock" aria-hidden="true">—</span>
+            <button class="spanda-stop" id="wellness-stop" data-i18n="stop">Stop practice</button>
+        </section>
+        <details class="spanda-private">
+            <summary data-i18n="privateTitle">Private connection · separate workspace</summary>
+            <p data-i18n="privateText">Optional adult-only tools for consensual private connection and external devices. No connection opens until you explicitly enter. The existing advanced workspace uses English controls in V4.</p>
+            <label class="spanda-check"><input id="private-consent" type="checkbox"><span data-i18n="consent">I am 18 or older and choose to enter. Device and partner control require separate opt-in.</span></label>
+            <button class="spanda-primary" id="private-enter" disabled data-i18n="enter">Enter private workspace</button>
+        </details>
+        <footer data-i18n="privacy">Wellness is local. No account, analytics, microphone, biometric or remote control is required. Language preference is stored locally.</footer>
+    </main>
+    <div class="app-frame" id="private-workspace" hidden>
         <header class="rail">
             <div class="brand">
                 <svg viewBox="0 0 36 36" aria-hidden="true">
                     <path d="M2 17v3m6-9v15M14 5v26M20 10v16m6-18v20m6-13v6"/>
                 </svg>
-                Pulse Sync
+                Pulse Sync · Private
             </div>
+            <button class="btn btn-secondary spanda-return" id="private-exit" type="button">Return to Spanda</button>
             <div class="nav-dock" role="tablist" aria-label="Studio">
                 <button class="nav-item" role="tab" aria-selected="true" aria-controls="tab-session">
                     <svg aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Session

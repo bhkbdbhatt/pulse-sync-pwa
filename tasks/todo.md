@@ -27,3 +27,8 @@ physical controller rumble, and packet-delay testing on a real network.
 
 ## Sound Studio expansion
 - Prior V3 CI verified successful (52495762353). Added 12 procedural layers, six mixes, normalized master gain, mute and auto-stop. Added unit and browser coverage. Physical audio quality and new CI results pending at commit time.
+
+## Spanda V4 Foundation
+- Prior Sound Studio CI 52497703176 and Netlify preview verified successful.
+- Implemented default local wellness workspace, six functioning studios, three-language wellness copy and explicit private workspace entry/exit; retained all previous features in the advanced English workspace.
+- Added unit/browser regressions, cache and manifest updates. New CI, Netlify preview, physical phone verification, native-language review and cross-network signaling remain pending at commit time.
