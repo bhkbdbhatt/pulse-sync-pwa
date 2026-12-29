@@ -43,6 +43,27 @@ try{
   await page.selectOption('#wellness-sound','ocean');
   await page.click('#wellness-sound-start');
   await page.locator('#wellness-status').filter({hasText:'Practice running'}).waitFor();
+  assert.equal(await page.locator('#wellness-sound option').count(),19);
+  await page.selectOption('#wellness-sound','bansuri');
+  await page.selectOption('#spanda-language','hi');
+  assert.match(await page.locator('#nada-description').textContent(),/बाँसुरी/);
+  await page.selectOption('#spanda-language','gu');
+  assert.match(await page.locator('#nada-description').textContent(),/વાંસળી/);
+  await page.selectOption('#spanda-language','en');
+  await page.selectOption('#nada-duration','60');
+  await page.check('#nada-accompaniment');
+  await page.click('#wellness-sound-start');
+  await page.locator('#wellness-status').filter({hasText:'Practice running'}).waitFor();
+  await page.click('#wellness-stop');
+  await page.locator('#wellness-status').filter({hasText:'Practice stopped'}).waitFor();
+  await page.selectOption('#wellness-sound','tanpura');
+  assert.ok(await page.locator('#nada-accompaniment').isDisabled());
+  for(const id of ['tanpura','veena','sitar','tabla','temple-bell','monsoon']){
+    await page.selectOption('#wellness-sound',id);
+    await page.click('#wellness-sound-start');
+    await page.locator('#wellness-status').filter({hasText:'Practice running'}).waitFor();
+    await page.click('#wellness-stop');
+  }
   await page.click('[data-studio=breath]');
   await page.click('#wellness-breath-start');
   await page.locator('#wellness-status').filter({hasText:'Practice running'}).waitFor();

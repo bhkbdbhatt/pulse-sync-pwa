@@ -79,6 +79,16 @@
             <p data-i18n="soundText">Listen to an original synthesized sound at low device volume. Notice when your attention wanders. No recording or microphone access.</p>
             <label for="wellness-sound" data-i18n="layer">Sound</label>
             <select id="wellness-sound">
+                <optgroup label="Indian-inspired sounds" data-i18n-label="nadaIndian">
+                    <option value="tanpura" data-nada-name="tanpura">tanpura</option>
+                    <option value="bansuri" data-nada-name="bansuri">bansuri</option>
+                    <option value="veena" data-nada-name="veena">veena</option>
+                    <option value="sitar" data-nada-name="sitar">sitar</option>
+                    <option value="tabla" data-nada-name="tabla">tabla</option>
+                    <option value="temple-bell" data-nada-name="temple-bell">temple-bell</option>
+                    <option value="monsoon" data-nada-name="monsoon">monsoon</option>
+                </optgroup>
+                <optgroup label="Original soundscapes" data-i18n-label="nadaOriginal">
                 <option value="rain" data-i18n="layer_rain">rain</option>
                 <option value="tone" data-i18n="layer_tone">tone</option>
                 <option value="ocean" data-i18n="layer_ocean">ocean</option>
@@ -91,9 +101,15 @@
                 <option value="bells" data-i18n="layer_bells">bells</option>
                 <option value="drone" data-i18n="layer_drone">drone</option>
                 <option value="birds" data-i18n="layer_birds">birds</option>
+                </optgroup>
             </select>
+            <p id="nada-description" class="nada-description"></p>
+            <p data-i18n="nadaDisclaimer">Original procedural approximations, not recordings or classical performances.</p>
+            <label for="nada-duration" data-i18n="duration">Duration</label>
+            <select id="nada-duration"><option value="30">30 s</option><option value="60">1 min</option><option value="180">3 min</option><option value="300">5 min</option></select>
+            <label class="spanda-check"><input type="checkbox" id="nada-accompaniment"><span data-i18n="nadaAccompaniment">Add soft tanpura accompaniment</span></label>
             <label for="wellness-volume" data-i18n="volume">Volume</label><input id="wellness-volume" type="range" min="0" max="100" value="25">
-            <button class="spanda-primary" id="wellness-sound-start" data-i18n="listen">Listen for 30 seconds</button>
+            <button class="spanda-primary" id="wellness-sound-start" data-i18n="nadaListen">Start listening</button>
         </section>
         <section class="spanda-card" data-panel="breath" hidden>
             <h2 data-i18n="breathTitle">Shvasa · Natural breath</h2>
