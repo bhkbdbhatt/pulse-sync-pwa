@@ -40,3 +40,7 @@ physical controller rumble, and packet-delay testing on a real network.
 ## Spanda V6 Sparsha
 - V5 run 52501921541 passed, PR #4 merged.
 - Added bounded tala-inspired cues, editable sequencer, tap/swipe tempo, synchronized procedural percussion and three translated exercises. Unit and browser coverage added. New CI and physical timing validation pending.
+
+## Spanda V7 Shvasa
+- V6 run 52507106020 passed; PR #5 merged. Production deployment not independently confirmed at start.
+- Added four awareness modes, multilingual educational and safety copy, bounded duration, optional phase audio/tactile cues and visual phase indicator. Unit and browser regressions added. Latest CI and physical timing review pending at commit time.

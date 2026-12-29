@@ -3,6 +3,7 @@ import { generateLayer, layerNames, type Layer } from './sound-studio.js';
 import { translate, resolveLanguage, type CopyKey, type Language } from './spanda-i18n.js';
 import { generateNada, isNadaId, nadaCatalog, nadaMix } from './nada.js';
 import { boundedTempo, rhythmSteps, rhythmSchedule, rhythmSample, type Step } from './sparsha.js';
+import { resolveShvasaMode, shvasaPaced, shvasaDuration, breathPhase, phaseCue, type BreathPhase } from './shvasa.js';
 
 export const studioIds=['touch','sound','breath','wisdom','awareness','silence'] as const;
 export function practiceSeconds(value:number):number{return [30,60,180,300].includes(value)?value:60;}
@@ -18,6 +19,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
   let vibrated=false,token=0,accompanimentGain:GainNode|undefined;
   let custom:Step[]=[2,1,0,1,2,1,0,1],taps:number[]=[];
   let rhythmFrame:number|undefined;
+  let breathFrame:number|undefined,breathState:BreathPhase|undefined,breathCueState:CopyKey|undefined;
   const rhythmFeedback=el('sparsha-feedback');
   let feedback:CopyKey|undefined;
   const motor=typeof navigator.vibrate==='function'?navigator.vibrate.bind(navigator):undefined;
@@ -30,13 +32,17 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
     for(const node of shell.querySelectorAll<HTMLOptGroupElement>('[data-i18n-label]'))node.label=t(node.dataset.i18nLabel as CopyKey);
     for(const node of shell.querySelectorAll<HTMLOptionElement>('[data-nada-name]')){const id=node.dataset.nadaName??'';if(isNadaId(id))node.textContent=nadaCatalog[id].name[lang];}
     for(const node of shell.querySelectorAll<HTMLElement>('[data-i18n-aria]'))node.setAttribute('aria-label',t(node.dataset.i18nAria as CopyKey));
-    describeSound();renderRhythm();describeExercise();showState(state);
+    describeSound();renderRhythm();describeExercise();describeBreath();showState(state);
+    if(breathCueState)el('shvasa-cue-status').textContent=t(breathCueState);
     rhythmFeedback.textContent=feedback?t(feedback):'';
   }
   select('spanda-language').value=lang;localize();
   select('spanda-language').onchange=()=>{lang=resolveLanguage(select('spanda-language').value);try{localStorage.setItem('spanda-language',lang);}catch{}localize();};
   function stop(key:CopyKey='stopped'){
     token++;clearInterval(timer);timer=undefined;
+    if(breathFrame!==undefined)cancelAnimationFrame(breathFrame);breathFrame=undefined;
+    breathState=undefined;breathCueState=undefined;
+    el('shvasa-cue-status').textContent='';renderBreath();
     if(rhythmFrame!==undefined)cancelAnimationFrame(rhythmFrame);rhythmFrame=undefined;
     for(const b of el('sparsha-steps').querySelectorAll('button'))b.classList.remove('current');
     if(vibrated){try{motor?.(0);}catch{}vibrated=false;}
@@ -150,7 +156,62 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
       updateGain();run(practiceSeconds(Number(select('nada-duration').value)));
     }catch{if(current===token)stop('audioUnavailable');}
   };
-  for(const id of ['wellness-breath-start','wellness-awareness-start'])button(id).onclick=()=>{stop('ready');run(60);};
+  function renderBreath(){
+    const mode=resolveShvasaMode(select('shvasa-mode').value);
+    const phase=breathState;
+    const key:CopyKey=phase?.kind==='inhale'?'shvasaInhale':phase?.kind==='exhale'?'shvasaExhale':phase?.kind==='hum'?'shvasaHumObserve':phase?.kind==='observe'?'shvasaObserve':'ready';
+    const label=el('shvasa-phase');if(label.textContent!==t(key))label.textContent=t(key);
+    el<HTMLProgressElement>('shvasa-phase-progress').value=phase?.progress??0;
+    const ring=el('shvasa-ring');const scale=phase?.kind==='inhale'?1+phase.progress*.35:phase?.kind==='exhale'?1.35-phase.progress*.35:1;
+    ring.style.setProperty('--shvasa-scale',String(scale));ring.dataset.mode=mode;
+  }
+  function describeBreath(){
+    const mode=resolveShvasaMode(select('shvasa-mode').value);
+    const key:CopyKey=mode==='equal'?'shvasaEqualText':mode==='longer'?'shvasaLongerText':mode==='humming'?'shvasaHumText':'shvasaNaturalText';
+    el('shvasa-instructions').textContent=t(key);
+    for(const id of ['shvasa-audio','shvasa-haptic']){const box=input(id);box.disabled=!shvasaPaced(mode);if(box.disabled)box.checked=false;}
+    renderBreath();
+  }
+  select('shvasa-mode').onchange=()=>{stop('ready');describeBreath();};
+  select('shvasa-duration').onchange=()=>stop('ready');
+  for(const id of ['shvasa-audio','shvasa-haptic'])input(id).onchange=()=>stop('ready');
+  button('wellness-breath-start').onclick=async()=>{
+    if(shell.hidden||document.hidden)return;stop('ready');const current=token;
+    const mode=resolveShvasaMode(select('shvasa-mode').value),seconds=shvasaDuration(Number(select('shvasa-duration').value));
+    const sound=shvasaPaced(mode)&&input('shvasa-audio').checked,haptic=shvasaPaced(mode)&&input('shvasa-haptic').checked;
+    if(sound){
+      try{const ctx=context=new AudioContext();await ctx.resume();
+        if(current!==token||shell.hidden||document.hidden){if(current===token)stop();return;}
+      }catch{if(current===token)stop('audioUnavailable');return;}
+    }
+    if(current!==token||shell.hidden||document.hidden)return;
+    const started=performance.now();let previous=-1;
+    function frame(now:number){
+      if(current!==token)return;
+      if(shell.hidden||document.hidden){stop();return;}
+      const elapsed=now-started;if(elapsed>=seconds*1000){stop('completed');return;}
+      const phase=breathPhase(mode,elapsed);breathState=phase;renderBreath();
+      if(phase.index!==previous){
+        previous=phase.index;
+        // Don't replay missed transitions after a stalled frame.
+        const cue=phaseCue(phase);
+        if(cue&&phase.progress<.12){
+          if(sound&&context&&context.state==='running'){
+            const ctx=context,osc=ctx.createOscillator(),g=ctx.createGain(),at=ctx.currentTime;
+            osc.frequency.value=cue.frequency;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.06,at+.025);
+            g.gain.exponentialRampToValueAtTime(.0001,at+.18);osc.connect(g).connect(ctx.destination);osc.start(at);osc.stop(at+.20);
+          }
+          if(haptic){const result=requestPhoneVibration(motor,[cue.pulse],true);
+            vibrated=vibrated||result==='accepted';breathCueState=result==='accepted'?'shvasaCueRequested':'shvasaCueUnavailable';
+            el('shvasa-cue-status').textContent=t(breathCueState);
+          }
+        }
+      }
+      breathFrame=requestAnimationFrame(frame);
+    }
+    run(seconds);frame(started);
+  };
+  button('wellness-awareness-start').onclick=()=>{stop('ready');run(60);};
   button('wellness-silence-start').onclick=()=>{stop('ready');run(practiceSeconds(Number(select('wellness-duration').value)));};
   button('wellness-stop').onclick=()=>stop();
   button('wellness-reflection-clear').onclick=()=>{el<HTMLTextAreaElement>('wellness-reflection').value='';};
