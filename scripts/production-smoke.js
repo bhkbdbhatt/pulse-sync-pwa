@@ -57,8 +57,18 @@ try{
   await page.click('#phone-delete');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('pulse-pattern-library-v1')).length),0);
   await page.getByRole('tab',{name:'Sound'}).click();
+  await page.selectOption('#audio-preset','coast');
+  assert.equal(await page.locator('#ocean-volume').inputValue(),'70');
+  assert.equal(await page.locator('#rain-volume').inputValue(),'0');
+  await page.selectOption('#audio-timer','1');
   await page.click('#audio-play');
   await page.getByText('Soundscape playing locally.').waitFor();
+  await page.getByText(/Auto stop in/).waitFor();
+  await page.click('#audio-mute');
+  assert.equal(await page.locator('#audio-mute').getAttribute('aria-pressed'),'true');
+  await page.click('#audio-mute');
+  await page.click('#audio-reset');
+  assert.equal(await page.locator('#rain-volume').inputValue(),'20');
   await page.click('#audio-stop');
   await page.getByText('Audio off.').waitFor();
   await page.getByRole('tab',{name:'Sensory'}).click();

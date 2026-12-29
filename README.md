@@ -124,3 +124,7 @@ Netlify publishes only the compiled browser shell via `scripts/publish.js`. It c
 ## Haptics Studio V3
 
 Session → Phone haptics now includes two additional finite cues, a static timing timeline, tap tempo (rhythm mode), visual-only practice and an optional local library of up to 20 named patterns. Export/import exchanges only pattern names and timing settings in JSON; duplicate names are skipped on import. Loading a preset never starts the motor. Browser network status is a connectivity hint, not a signaling health check. Offline shell fallback handles same-origin GET requests only. Real hardware strength and motor movement remain unverified by the web API.
+
+## Expanded Sound Studio
+
+Sound → Soundscape Mixer now generates 12 original audio layers locally, with six selectable mixes, independent levels, master volume, mute, reset and an optional 1–30 minute auto-stop timer. These are synthesized approximations, not nature recordings or therapeutic audio. Start playback explicitly at low device volume. Existing global stop, tab change and page visibility cancellation remain active, so audio will not continue with the screen locked. No sound files or streaming service are required.

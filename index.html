@@ -255,12 +255,41 @@
 
                 <div class="card">
                     <h2 class="card-title">Soundscape Mixer</h2>
-                    <p class="card-subtitle">Locally generated rain-like noise and soft tones. Start at low device volume.</p>
-                    <label for="rain-volume">Rain noise <output id="rain-value">20%</output></label>
-                    <input id="rain-volume" type="range" min="0" max="100" value="20">
-                    <label for="tone-volume">Soft tone <output id="tone-value">10%</output></label>
-                    <input id="tone-volume" type="range" min="0" max="100" value="10">
-                    <div class="btn-grid"><button class="btn btn-primary" id="audio-play">Start soundscape</button><button class="btn btn-secondary" id="audio-stop">Stop audio</button></div>
+                    <p class="card-subtitle">Twelve original synthesized sound layers, not field recordings. Mix locally; start at low device volume. Playback stops when the page is hidden or you leave Sound.</p>
+                    <label for="audio-preset">Soundscape preset</label>
+                    <select id="audio-preset" class="btn btn-secondary"><option value="custom">Custom mix</option><option value="rainy">Rainy evening</option><option value="coast">Ocean retreat</option><option value="woods">Forest morning</option><option value="hearth">Cozy fireplace</option><option value="focus">Quiet focus</option><option value="ambient">Ambient calm</option></select>
+                    <label for="audio-master">Master volume <output id="audio-master-value">35%</output></label>
+                    <input id="audio-master" type="range" min="0" max="100" value="35">
+                    <div class="limits">
+                        <label for="rain-volume">Gentle rain <output id="rain-value">20%</output></label>
+                        <input id="rain-volume" type="range" min="0" max="100" value="20">
+                        <label for="tone-volume">Soft tone <output id="tone-value">10%</output></label>
+                        <input id="tone-volume" type="range" min="0" max="100" value="10">
+                        <label for="ocean-volume">Ocean waves <output id="ocean-value">0%</output></label>
+                        <input id="ocean-volume" type="range" min="0" max="100" value="0">
+                        <label for="wind-volume">Forest wind <output id="wind-value">0%</output></label>
+                        <input id="wind-volume" type="range" min="0" max="100" value="0">
+                        <label for="fire-volume">Crackling fire <output id="fire-value">0%</output></label>
+                        <input id="fire-volume" type="range" min="0" max="100" value="0">
+                        <label for="stream-volume">Flowing stream <output id="stream-value">0%</output></label>
+                        <input id="stream-volume" type="range" min="0" max="100" value="0">
+                        <label for="white-volume">White noise <output id="white-value">0%</output></label>
+                        <input id="white-volume" type="range" min="0" max="100" value="0">
+                        <label for="pink-volume">Pink noise <output id="pink-value">0%</output></label>
+                        <input id="pink-volume" type="range" min="0" max="100" value="0">
+                        <label for="brown-volume">Brown noise <output id="brown-value">0%</output></label>
+                        <input id="brown-volume" type="range" min="0" max="100" value="0">
+                        <label for="bells-volume">Soft chimes <output id="bells-value">0%</output></label>
+                        <input id="bells-volume" type="range" min="0" max="100" value="0">
+                        <label for="drone-volume">Ambient drone <output id="drone-value">0%</output></label>
+                        <input id="drone-volume" type="range" min="0" max="100" value="0">
+                        <label for="birds-volume">Birdlike chirps <output id="birds-value">0%</output></label>
+                        <input id="birds-volume" type="range" min="0" max="100" value="0">
+                    </div>
+                    <label for="audio-timer">Auto stop</label>
+                    <select id="audio-timer" class="btn btn-secondary"><option value="0">Manual stop</option><option value="1">1 minute</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select>
+                    <p id="audio-remaining" class="card-subtitle">No timer running.</p>
+                    <div class="btn-grid"><button class="btn btn-primary" id="audio-play">Start soundscape</button><button class="btn btn-secondary" id="audio-stop">Stop audio</button><button class="btn btn-secondary" id="audio-mute" aria-pressed="false">Mute</button><button class="btn btn-secondary" id="audio-reset">Reset mix</button></div>
                     <p class="card-subtitle" id="audio-status" role="status">Audio off.</p>
                 </div>
                 <div class="card">

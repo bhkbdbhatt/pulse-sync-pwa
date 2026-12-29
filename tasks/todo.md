@@ -24,3 +24,6 @@ physical controller rumble, and packet-delay testing on a real network.
 - Prior production checks verified successful (run 52236623847).
 - Added bounded local pattern library, validated JSON import/export, tap tempo, timeline, visual-only practice, extra finite cues and offline fallback.
 - New CI and physical-device verification pending at commit time.
+
+## Sound Studio expansion
+- Prior V3 CI verified successful (52495762353). Added 12 procedural layers, six mixes, normalized master gain, mute and auto-stop. Added unit and browser coverage. Physical audio quality and new CI results pending at commit time.
