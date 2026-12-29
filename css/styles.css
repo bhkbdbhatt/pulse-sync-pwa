@@ -474,3 +474,5 @@ dialog::backdrop { background: #07050abd; backdrop-filter: blur(6px); }
 @media(prefers-reduced-motion:reduce){.shvasa-ring{transform:none}}
 
 .jnana-lessons{display:grid;gap:18px}.jnana-lessons .spanda-reading{padding:16px;border:1px solid #675b50;border-radius:12px;display:grid;gap:10px}.jnana-lessons h4{color:#f2d3a1}.jnana-lessons small{color:#e2b879}.jnana-lessons button{justify-self:stretch}.jnana-lessons [aria-pressed=true]{border-color:#e2b879;color:#ffdfa6}#jnana-search{width:100%;background:#211e28;color:#f6f0e4;border:1px solid #a58a65;border-radius:9px;padding:10px;font:inherit}#jnana-progress-bar{width:100%;accent-color:#e2b879}
+
+.sakshi-block{display:grid;gap:12px;border-top:1px solid #675b50;padding-top:18px;margin-top:12px}.sakshi-block h3{color:#f2d3a1}.sakshi-entries,#sakshi-journey-steps{display:grid;gap:10px}.sakshi-entry,.sakshi-journey-step{display:grid;gap:9px;padding:12px;border:1px solid #675b50;border-radius:10px}.sakshi-entry p{white-space:pre-wrap;overflow-wrap:anywhere}.sakshi-entry small{color:#e2b879}.sakshi-journey-step [aria-pressed=true]{border-color:#e2b879;color:#ffdfa6}#sakshi-journey-bar{width:100%;accent-color:#e2b879}

@@ -48,3 +48,7 @@ physical controller rumble, and packet-delay testing on a real network.
 ## Spanda V8 Jnana
 - V7 run 52507804752 passed; PR #6 merged.
 - Added 14 source-referenced lessons, three languages, multilingual search, tradition filters, three journeys, local bookmark/study state and optional reflection timers. Unit/browser tests added. Latest CI and independent production deployment verification pending.
+
+## Spanda V9 Sakshi
+- V8 run 52515313953 passed; PR #7 merged.
+- Added six guided activities, daily calendar selection, optional local journal with export/deletion, three cross-studio journeys and multilingual privacy/safety copy. Unit and browser tests added. Latest CI and independent production deployment verification pending.

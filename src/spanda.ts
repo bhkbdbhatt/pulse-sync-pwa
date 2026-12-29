@@ -5,6 +5,7 @@ import { generateNada, isNadaId, nadaCatalog, nadaMix } from './nada.js';
 import { boundedTempo, rhythmSteps, rhythmSchedule, rhythmSample, type Step } from './sparsha.js';
 import { resolveShvasaMode, shvasaPaced, shvasaDuration, breathPhase, phaseCue, type BreathPhase } from './shvasa.js';
 import { initJnana } from './jnana.js';
+import { initSakshi, awarenessPhase } from './sakshi.js';
 
 export const studioIds=['touch','sound','breath','wisdom','awareness','silence'] as const;
 export function practiceSeconds(value:number):number{return [30,60,180,300].includes(value)?value:60;}
@@ -26,6 +27,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
   const motor=typeof navigator.vibrate==='function'?navigator.vibrate.bind(navigator):undefined;
   const t=(key:CopyKey)=>translate(key,lang);
   const renderJnana=initJnana(()=>{if(shell.hidden||document.hidden)return;stop('ready');run(30);});
+  const sakshi=initSakshi({visit(studio){shell.querySelector<HTMLButtonElement>('[data-studio='+studio+']')?.click();},changed(){stop('ready');}});
   function showState(key:CopyKey){state=key;el('wellness-status').textContent=t(key);}
   function describeSound(){const id=select('wellness-sound').value;el('nada-description').textContent=isNadaId(id)?nadaCatalog[id].description[lang]:t('nadaLegacy');input('nada-accompaniment').disabled=id==='tanpura';}
   function localize(){
@@ -34,14 +36,14 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
     for(const node of shell.querySelectorAll<HTMLOptGroupElement>('[data-i18n-label]'))node.label=t(node.dataset.i18nLabel as CopyKey);
     for(const node of shell.querySelectorAll<HTMLOptionElement>('[data-nada-name]')){const id=node.dataset.nadaName??'';if(isNadaId(id))node.textContent=nadaCatalog[id].name[lang];}
     for(const node of shell.querySelectorAll<HTMLElement>('[data-i18n-aria]'))node.setAttribute('aria-label',t(node.dataset.i18nAria as CopyKey));
-    describeSound();renderRhythm();describeExercise();describeBreath();renderJnana(lang);showState(state);
+    describeSound();renderRhythm();describeExercise();describeBreath();renderJnana(lang);sakshi.render(lang);showState(state);
     if(breathCueState)el('shvasa-cue-status').textContent=t(breathCueState);
     rhythmFeedback.textContent=feedback?t(feedback):'';
   }
   select('spanda-language').value=lang;localize();
   select('spanda-language').onchange=()=>{lang=resolveLanguage(select('spanda-language').value);try{localStorage.setItem('spanda-language',lang);}catch{}localize();};
   function stop(key:CopyKey='stopped'){
-    token++;clearInterval(timer);timer=undefined;
+    token++;clearInterval(timer);timer=undefined;sakshi.setPhase();
     if(breathFrame!==undefined)cancelAnimationFrame(breathFrame);breathFrame=undefined;
     breathState=undefined;breathCueState=undefined;
     el('shvasa-cue-status').textContent='';renderBreath();
@@ -51,9 +53,10 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
     const old=context;context=undefined;gain=undefined;accompanimentGain=undefined;if(old)void old.close().catch(()=>{});
     el<HTMLProgressElement>('wellness-progress').value=0;el('wellness-clock').textContent='—';showState(key);
   }
-  function run(seconds:number,key:CopyKey='running'){
+  function run(seconds:number,key:CopyKey='running',onTick?:(elapsed:number)=>void){
     const start=performance.now(),ms=seconds*1000;showState(key);
     function tick(){const elapsed=performance.now()-start;if(elapsed>=ms){stop('completed');return;}
+      onTick?.(elapsed/1000);
       el<HTMLProgressElement>('wellness-progress').value=Math.min(1,elapsed/ms);
       el('wellness-clock').textContent=Math.ceil((ms-elapsed)/1000)+' s';
     }
@@ -213,7 +216,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
     }
     run(seconds);frame(started);
   };
-  button('wellness-awareness-start').onclick=()=>{stop('ready');run(60);};
+  button('wellness-awareness-start').onclick=()=>{if(shell.hidden||document.hidden)return;stop('ready');const duration=practiceSeconds(Number(select('sakshi-duration').value));run(duration,'running',elapsed=>sakshi.setPhase(awarenessPhase(elapsed,duration)));};
   button('wellness-silence-start').onclick=()=>{stop('ready');run(practiceSeconds(Number(select('wellness-duration').value)));};
   button('wellness-stop').onclick=()=>stop();
   button('wellness-reflection-clear').onclick=()=>{el<HTMLTextAreaElement>('wellness-reflection').value='';};

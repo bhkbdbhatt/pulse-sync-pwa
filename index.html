@@ -190,10 +190,38 @@
         <section class="spanda-card" data-panel="awareness" hidden>
             <h2 data-i18n="awarenessTitle">Sakshi · Observing experience</h2>
             <p data-i18n="awarenessText">Notice a sensation, thought or sound without needing to change it. Return to your surroundings whenever you choose.</p>
-            <button class="spanda-primary" id="wellness-awareness-start" data-i18n="minute">Start a one-minute practice</button>
+            <section class="sakshi-block">
+                <h3 data-i18n="sakshiDaily">Today's awareness activity</h3>
+                <p id="sakshi-daily-title"></p><p id="sakshi-daily-text"></p>
+                <button class="spanda-stop" id="sakshi-use-daily" data-i18n="sakshiUseDaily">Choose today's exercise</button>
+            </section>
+            <label for="sakshi-exercise" data-i18n="sakshiChoose">Guided exercise</label>
+            <select id="sakshi-exercise"><option value="sensory" data-i18n="sakshiSensory">Sensory</option><option value="body" data-i18n="sakshiBody">Body</option><option value="witness" data-i18n="sakshiWitness">Witness</option><option value="listening" data-i18n="sakshiListening">Listening</option><option value="thought" data-i18n="sakshiThought">Thought</option><option value="balance" data-i18n="sakshiBalance">Balance</option></select>
+            <p id="sakshi-instructions"></p>
+            <label for="sakshi-duration" data-i18n="duration">Duration</label><select id="sakshi-duration"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="180">3 min</option><option value="300">5 min</option></select>
+            <p id="sakshi-phase" role="status"></p><p data-i18n="sakshiSafety">Optional practices, not therapy. Stop if uncomfortable.</p>
+            <button class="spanda-primary" id="wellness-awareness-start" data-i18n="start">Start</button>
             <label for="wellness-reflection" data-i18n="reflection">Optional reflection (not saved)</label>
             <textarea id="wellness-reflection" rows="3" maxlength="500"></textarea>
             <button id="wellness-reflection-clear" data-i18n="clear">Clear reflection</button>
+            <section class="sakshi-block">
+                <h3 data-i18n="sakshiJournal">Local reflection journal</h3>
+                <p data-i18n="sakshiJournalPrivacy">Saving is optional; entries are stored unencrypted in this browser.</p>
+                <button class="spanda-primary" id="sakshi-save" data-i18n="sakshiSave">Save reflection on this device</button>
+                <p id="sakshi-journal-status" role="status"></p>
+                <div id="sakshi-entries" class="sakshi-entries"></div>
+                <button class="spanda-stop" id="sakshi-export" data-i18n="sakshiExport">Export journal JSON</button>
+                <button class="spanda-stop" id="sakshi-clear" data-i18n="sakshiClear">Delete all journal entries</button>
+            </section>
+            <section class="sakshi-block">
+                <h3 data-i18n="sakshiJourneys">Experiential journeys</h3>
+                <p data-i18n="sakshiJourneyNote">Visit each studio and mark progress manually.</p>
+                <select id="sakshi-journey" data-i18n-aria="sakshiJourneys" aria-label="Experiential journeys"><option value="ground" data-i18n="sakshiGround">Everyday grounding</option><option value="listen" data-i18n="sakshiListenJourney">Listening and stillness</option><option value="reflect" data-i18n="sakshiReflectJourney">Wisdom and reflection</option></select>
+                <p id="sakshi-journey-progress" role="status"></p><progress id="sakshi-journey-bar" max="3" value="0" data-i18n-aria="sakshiProgress" aria-label="Journey progress"></progress>
+                <div id="sakshi-journey-steps"></div>
+                <button class="spanda-stop" id="sakshi-reset-journey" data-i18n="sakshiResetJourney">Clear journey progress</button>
+                <p id="sakshi-journey-status" role="status"></p>
+            </section>
         </section>
         <section class="spanda-card" data-panel="silence" hidden>
             <h2 data-i18n="silenceTitle">Mauna · Quiet pause</h2>
