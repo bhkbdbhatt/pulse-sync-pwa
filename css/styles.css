@@ -452,3 +452,16 @@ dialog::backdrop { background: #07050abd; backdrop-filter: blur(6px); }
 .spanda-shell :focus-visible{outline:3px solid #ffd99c;outline-offset:3px}
 @media(max-width:540px){.spanda-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.spanda-return{font-size:.72rem;max-width:110px;padding:6px}}
 @media(prefers-reduced-motion:reduce){.spanda-shell *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.sparsha-section{display:grid;gap:12px;border-top:1px solid #675b50;padding-top:18px;margin-top:12px}
+.sparsha-section h3{font-size:1.1rem;color:#f2d3a1}
+.sparsha-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}
+.sparsha-steps button{min-height:48px;border:1px solid #82725f;border-radius:8px;padding:6px;background:#302c35;color:#f6f0e4;font-size:.8rem}
+.sparsha-steps button:disabled{opacity:1;cursor:default}
+.sparsha-steps [data-step="0"]{border-style:dashed;background:#211e28}
+.sparsha-steps [data-step="2"]{border-width:2px;border-color:#e2b879;color:#ffdfa6}
+.sparsha-steps .current{outline:3px solid #ffdfa6;outline-offset:1px}
+.sparsha-gesture{display:flex;flex-wrap:wrap;gap:8px}
+.sparsha-gesture button{border:1px solid #a58a65;min-height:44px;padding:8px 14px;border-radius:8px}
+#sparsha-tap{touch-action:pan-y;user-select:none}
+#sparsha-bpm{max-width:120px;background:#211e28;border:1px solid #a58a65;padding:8px;border-radius:8px}
