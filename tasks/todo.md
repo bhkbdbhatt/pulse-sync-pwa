@@ -56,3 +56,7 @@ physical controller rumble, and packet-delay testing on a real network.
 ## Spanda V10 Mauna
 - V9 run 52515965118 passed; PR #8 merged.
 - Added quiet/fade modes, bounded duration, optional low-gain audio fade, shorter tactile cues, minimalist view, three-language safety/education and journey return. Unit and browser regressions added. Latest CI and independent production deployment verification pending.
+
+## Spanda V11
+- V10 run 52517666988 passed; PR #9 merged.
+- Added local personalization dashboard, deterministic recommendations, adaptive journey suggestion, source-only offline assistant and optional authenticated server-side AI selector with fallback. Unit and Chromium tests added. Live AI secrets/rate limits and production deployment verification outstanding.

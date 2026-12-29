@@ -487,3 +487,5 @@ dialog::backdrop { background: #07050abd; backdrop-filter: blur(6px); }
 .mauna-minimal .spanda-status{background:transparent;border-color:transparent}
 .mauna-education summary{min-height:44px;cursor:pointer;color:#f2d3a1}
 .mauna-education a{color:#e2b879}
+
+.personal-dashboard summary{cursor:pointer;min-height:44px;color:#f2d3a1;font-weight:650}.personal-grid,.personal-tile,#assistant-online[open],#assistant-results{display:grid;gap:12px}.personal-grid{margin-top:12px}.personal-tile{border:1px solid #675b50;border-radius:12px;padding:14px}.personal-tile h3{color:#f2d3a1}.personal-tile input[type=password]{background:#211e28;border:1px solid #a58a65;color:#f6f0e4;padding:8px;border-radius:8px;width:100%}.mauna-minimal>#personal-dashboard{display:none!important}
