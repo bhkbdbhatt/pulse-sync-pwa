@@ -44,3 +44,7 @@ physical controller rumble, and packet-delay testing on a real network.
 ## Spanda V7 Shvasa
 - V6 run 52507106020 passed; PR #5 merged. Production deployment not independently confirmed at start.
 - Added four awareness modes, multilingual educational and safety copy, bounded duration, optional phase audio/tactile cues and visual phase indicator. Unit and browser regressions added. Latest CI and physical timing review pending at commit time.
+
+## Spanda V8 Jnana
+- V7 run 52507804752 passed; PR #6 merged.
+- Added 14 source-referenced lessons, three languages, multilingual search, tradition filters, three journeys, local bookmark/study state and optional reflection timers. Unit/browser tests added. Latest CI and independent production deployment verification pending.

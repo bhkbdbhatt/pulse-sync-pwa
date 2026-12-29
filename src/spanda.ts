@@ -4,6 +4,7 @@ import { translate, resolveLanguage, type CopyKey, type Language } from './spand
 import { generateNada, isNadaId, nadaCatalog, nadaMix } from './nada.js';
 import { boundedTempo, rhythmSteps, rhythmSchedule, rhythmSample, type Step } from './sparsha.js';
 import { resolveShvasaMode, shvasaPaced, shvasaDuration, breathPhase, phaseCue, type BreathPhase } from './shvasa.js';
+import { initJnana } from './jnana.js';
 
 export const studioIds=['touch','sound','breath','wisdom','awareness','silence'] as const;
 export function practiceSeconds(value:number):number{return [30,60,180,300].includes(value)?value:60;}
@@ -24,6 +25,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
   let feedback:CopyKey|undefined;
   const motor=typeof navigator.vibrate==='function'?navigator.vibrate.bind(navigator):undefined;
   const t=(key:CopyKey)=>translate(key,lang);
+  const renderJnana=initJnana(()=>{if(shell.hidden||document.hidden)return;stop('ready');run(30);});
   function showState(key:CopyKey){state=key;el('wellness-status').textContent=t(key);}
   function describeSound(){const id=select('wellness-sound').value;el('nada-description').textContent=isNadaId(id)?nadaCatalog[id].description[lang]:t('nadaLegacy');input('nada-accompaniment').disabled=id==='tanpura';}
   function localize(){
@@ -32,7 +34,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
     for(const node of shell.querySelectorAll<HTMLOptGroupElement>('[data-i18n-label]'))node.label=t(node.dataset.i18nLabel as CopyKey);
     for(const node of shell.querySelectorAll<HTMLOptionElement>('[data-nada-name]')){const id=node.dataset.nadaName??'';if(isNadaId(id))node.textContent=nadaCatalog[id].name[lang];}
     for(const node of shell.querySelectorAll<HTMLElement>('[data-i18n-aria]'))node.setAttribute('aria-label',t(node.dataset.i18nAria as CopyKey));
-    describeSound();renderRhythm();describeExercise();describeBreath();showState(state);
+    describeSound();renderRhythm();describeExercise();describeBreath();renderJnana(lang);showState(state);
     if(breathCueState)el('shvasa-cue-status').textContent=t(breathCueState);
     rhythmFeedback.textContent=feedback?t(feedback):'';
   }

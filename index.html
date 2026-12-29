@@ -178,9 +178,13 @@
         <section class="spanda-card" data-panel="wisdom" hidden>
             <h2 data-i18n="wisdomTitle">Jnana · Philosophy and reflection</h2>
             <p data-i18n="wisdomText">Explore a few source-referenced ideas. These short explanations are original summaries, not literal translations or authoritative commentary.</p>
-            <article class="spanda-reading"><h3>समत्व · Samatva</h3><p data-i18n="samatva">The Bhagavad Gita 2.48 describes steadiness amid success and failure. Reflect on how you respond to both.</p><a href="https://heritage.iitk.ac.in/SBG/2.48" target="_blank" rel="noopener noreferrer">Bhagavad Gita 2.48</a></article>
-            <article class="spanda-reading"><h3>धारणा · Dharana</h3><p data-i18n="dharana">Yoga Sutra 3.1 describes concentration on a chosen point. Try returning attention gently to one sound.</p><small>Yoga Sutra 3.1</small></article>
-            <article class="spanda-reading"><h3>प्रत्याहार · Pratyahara</h3><p data-i18n="pratyahara">Yoga Sutra 2.54 describes drawing the senses away from their objects. A quiet pause is a modern exercise inspired by this idea, not the full classical practice.</p><small>Yoga Sutra 2.54</small></article>
+            <label for="jnana-search" data-i18n="jnanaSearch">Search titles, concepts or references</label><input id="jnana-search" type="search" maxlength="120">
+            <label for="jnana-tradition" data-i18n="jnanaTradition">Tradition</label><select id="jnana-tradition"><option value="all" data-i18n="jnanaAll">All</option><option value="gita" data-i18n="jnanaGita">Gita</option><option value="upanishads" data-i18n="jnanaUpanishads">Upanishads</option><option value="yoga" data-i18n="jnanaYoga">Yoga</option><option value="shaiva" data-i18n="jnanaShaiva">Shaiva</option><option value="jain" data-i18n="jnanaJain">Jain</option><option value="buddhist" data-i18n="jnanaBuddhist">Buddhist</option></select>
+            <label for="jnana-journey" data-i18n="jnanaJourney">Learning journey</label><select id="jnana-journey"><option value="all" data-i18n="jnanaAllLessons">AllLessons</option><option value="attention" data-i18n="jnanaAttention">Attention</option><option value="self" data-i18n="jnanaSelf">Self</option><option value="ethics" data-i18n="jnanaEthics">Ethics</option></select>
+            <label class="spanda-check"><input id="jnana-bookmarked" type="checkbox"><span data-i18n="jnanaSaved">Bookmarks only</span></label>
+            <p id="jnana-progress" role="status"></p><progress id="jnana-progress-bar" max="14" value="0" data-i18n-aria="jnanaProgress" aria-label="Studied"></progress>
+            <p id="jnana-count" role="status"></p><div id="jnana-lessons" class="jnana-lessons"></div>
+            <p data-i18n="jnanaLocal">Only lesson IDs are stored locally.</p><button id="jnana-reset" type="button" class="spanda-stop" data-i18n="jnanaReset">Clear bookmarks and progress</button><p id="jnana-storage" role="status"></p>
             <p data-i18n="spandaNote">Spanda is a philosophical term in Kashmir Shaivism. A phone's mechanical vibration is not equivalent to consciousness or spiritual realization.</p>
         </section>
         <section class="spanda-card" data-panel="awareness" hidden>
