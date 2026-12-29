@@ -106,7 +106,7 @@ try{
   await page.click('#breath-toggle');
   await page.getByText(/Inhale ·/).waitFor();
   await page.keyboard.press('Escape');
-  await page.getByText('Ready',{exact:true}).waitFor();
+  await page.locator('#breath-label').filter({hasText:/^Ready$/}).waitFor();
   await page.getByRole('tab',{name:'Games'}).click();
   await page.click('#history-start');
   await page.click('#history-save');
