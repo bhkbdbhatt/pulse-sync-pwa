@@ -32,3 +32,7 @@ physical controller rumble, and packet-delay testing on a real network.
 - Prior Sound Studio CI 52497703176 and Netlify preview verified successful.
 - Implemented default local wellness workspace, six functioning studios, three-language wellness copy and explicit private workspace entry/exit; retained all previous features in the advanced English workspace.
 - Added unit/browser regressions, cache and manifest updates. New CI, Netlify preview, physical phone verification, native-language review and cross-network signaling remain pending at commit time.
+
+## Spanda V5 Nada
+- V4 run 52501352041 passed; PR #3 merged. Production deployment checked separately.
+- Added seven original Indian-inspired sound loops, 19 total choices, multilingual descriptions, listening duration and optional tanpura accompaniment with bounded combined gain. Added unit and browser regressions. Latest V5 CI and human listening review pending at commit time.

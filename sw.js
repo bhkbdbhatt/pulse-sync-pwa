@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spanda-v4-foundation';
+const CACHE_NAME = 'spanda-v5-nada';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -12,6 +12,7 @@ const ASSETS_TO_CACHE = [
     './dist/sound-studio.js',
     './dist/spanda.js',
     './dist/spanda-i18n.js',
+    './dist/nada.js',
     './dist/lib/mapper/index.js',
     './dist/lib/safety/index.js',
     './dist/lib/sync/index.js',
