@@ -1,4 +1,5 @@
 // Local utilities: no biometric or history data leaves this browser.
+import { initSoundStudio } from './sound-studio.js';
 const clamp = (n: number, max: number) => Number.isFinite(n) ? Math.min(max, Math.max(0,n)) : 0;
 export function heartRate(view: DataView): number | undefined {
   if (view.byteLength < 2) return;
@@ -33,44 +34,7 @@ export function initProductionTools() {
   const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const button = (id: string) => el<HTMLButtonElement>(id);
   const input = (id: string) => el<HTMLInputElement>(id);
-  let audio: AudioContext | undefined, audioToken=0;
-  let rainGain: GainNode | undefined, toneGain: GainNode | undefined;
-  function stopAudio() {
-    audioToken++;
-    if (audio) void audio.close().catch(()=>{});
-    audio=undefined; rainGain=toneGain=undefined;
-    el('audio-status').textContent='Audio off.';
-    button('audio-play').disabled=false;
-  }
-  function levels() {
-    for (const [id,gain] of [['rain',rainGain],['tone',toneGain]] as const) {
-      const v=clamp(input(id+'-volume').valueAsNumber,100);
-      el(id+'-value').textContent=v+'%';
-      if (gain && audio) gain.gain.setTargetAtTime(v/100*0.12,audio.currentTime,0.03);
-    }
-  }
-  input('rain-volume').oninput=levels; input('tone-volume').oninput=levels;
-  button('audio-play').onclick=async()=>{
-    stopAudio();
-    const token=audioToken;
-    button('audio-play').disabled=true;
-    try {
-      const ctx=audio=new AudioContext();
-      await ctx.resume();
-      if (token!==audioToken || document.hidden) { if(token===audioToken) stopAudio(); return; }
-      const buf=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate);
-      const samples=buf.getChannelData(0);
-      for(let i=0;i<samples.length;i++) samples[i]=(Math.random()*2-1)*Math.min(1,i/400,(samples.length-1-i)/400);
-      const rain=ctx.createBufferSource(); rain.buffer=buf; rain.loop=true;
-      const filter=ctx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.value=1100;
-      rainGain=ctx.createGain(); rain.connect(filter).connect(rainGain).connect(ctx.destination);
-      const tone=ctx.createOscillator(); tone.type='sine'; tone.frequency.value=220;
-      toneGain=ctx.createGain(); tone.connect(toneGain).connect(ctx.destination);
-      rainGain.gain.value=toneGain.gain.value=0; levels(); rain.start(); tone.start();
-      el('audio-status').textContent='Soundscape playing locally.';
-    } catch { if(token===audioToken){stopAudio();el('audio-status').textContent='Audio unavailable in this browser.';} }
-  };
-  button('audio-stop').onclick=stopAudio;
+  const stopAudio=initSoundStudio();
   const bt=(navigator as Navigator & {bluetooth?: Bluetooth}).bluetooth;
   let sensor:Sensor|undefined, characteristic:Characteristic|undefined, sensorToken=0;
   let freshness:number|undefined;
@@ -160,8 +124,14 @@ export function initProductionTools() {
   button('history-save').onclick=()=>{if(timer===undefined)return;clearInterval(timer);timer=undefined;store([{ended:Date.now(),seconds:elapsed()},...history].slice(0,50));button('history-start').disabled=false;button('history-save').disabled=true;el('history-clock').textContent='Timer off';};
   button('history-clear').onclick=()=>{try{localStorage.removeItem(key);history=[];render();el('history-status').textContent='History cleared.';}catch{el('history-status').textContent='Could not clear storage.';}};
   function stop(){stopAudio();stopBreath();}
+  function leavePrivate(){
+    stop();disconnect();clearInterval(timer);timer=undefined;
+    button('history-start').disabled=false;button('history-save').disabled=true;
+    el('history-clock').textContent='Timer off';
+  }
+  document.addEventListener('spanda-private-exit',leavePrivate);
   document.addEventListener('pulse-tab-change',()=>{stop();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();disconnect();}});
-  window.addEventListener('pagehide',()=>{stop();disconnect();clearInterval(timer);timer=undefined;});
+  window.addEventListener('pagehide',leavePrivate);
   return stop;
 }

@@ -1,21 +1,21 @@
 {
-    "short_name": "Pulse Sync",
-    "name": "Pulse Sync — Intimate Connection Studio",
-    "description": "Share intensity and patterns over WebRTC with optional Intiface output.",
-    "icons": [
-        {
-            "src": "pulse.svg",
-            "type": "image/svg+xml",
-            "sizes": "any"
-        }
-    ],
-    "start_url": "./index.html",
-    "background_color": "#08070e",
-    "theme_color": "#08070e",
-    "display": "standalone",
-    "orientation": "portrait",
-    "categories": [
-        "lifestyle",
-        "utilities"
-    ]
+  "short_name": "Spanda",
+  "name": "Spanda — Sensory Awareness",
+  "description": "Local touch, sound, breath, reflection and silence inspired by Indian philosophy.",
+  "icons": [
+    {
+      "src": "pulse.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#08070e",
+  "theme_color": "#08070e",
+  "display": "standalone",
+  "orientation": "portrait",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ]
 }

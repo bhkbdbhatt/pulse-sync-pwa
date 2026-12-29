@@ -2,6 +2,7 @@ import { invite, joinRoom, type Metrics } from './lib/sync/index.js';
 import { initStudio, paintRange } from './studio.js';
 import { initPhoneHaptics } from './phone-haptics.js';
 import { initProductionTools } from './production-tools.js';
+import { initSpanda } from './spanda.js';
 import { channels, unit, type Curve } from './lib/mapper/index.js';
 import { heartbeatMs, type Permissions } from './lib/safety/index.js';
 import { profiles } from './lib/testing/index.js';
@@ -29,6 +30,7 @@ const worker = new Worker(new URL('./lib/transport/worker.js', import.meta.url),
 const post = (data: Request) => worker.postMessage(data);
 const offsets = new Map<string, number>();
 let room: ReturnType<typeof joinRoom> | undefined, loop: number | undefined;
+let privateMode = false;
 let mic: Awaited<ReturnType<typeof microphone>> | undefined;
 let following = false, armed = false, connected = false, connecting = false, recording = false;
 let generation = 0, dropped = 0, activePeer = false;
@@ -55,7 +57,7 @@ function output(value: number, age = 0) {
   slider.setAttribute('aria-valuetext', pct);
   paintRange(slider);
   setWave(slider.valueAsNumber / 100);
-  if (!outputs.value) return;
+  if (!privateMode || !outputs.value) return;
   if (!armed && value > 0) {
     post({ type: 'arm', id: outputs.value, limits: settings() });
     armed = true;
@@ -65,7 +67,7 @@ function output(value: number, age = 0) {
 
 function transmit(value: number) {
   output(value);
-  room?.send(value);
+  if (privateMode) room?.send(value);
 }
 
 function cancelSource() {
@@ -102,6 +104,7 @@ setInterval(() => {
   if (armed && !following) post({ type: 'beat' });
 }, heartbeatMs);
 button('partner').onclick = () => {
+  if (!privateMode || !activePeer) return;
   room?.send(0);
   setLeader(true);
 };
@@ -111,6 +114,7 @@ slider.oninput = () => {
   transmit(slider.valueAsNumber / 100);
 };
 window.playPattern = levels => {
+  if (!privateMode) return;
   window.quickPause();
   const start = performance.now();
   loop = setInterval(() => {
@@ -121,6 +125,7 @@ window.playPattern = levels => {
 };
 
 button('mic-toggle-btn').onclick = async () => {
+  if (!privateMode) return;
   const wasRunning = !!mic;
   window.quickPause();
   if (wasRunning) return;
@@ -182,6 +187,7 @@ function showSelection() {
 }
 deviceStatus({ connected: false, label: 'Intiface disconnected', devices: [] });
 button('connect').onclick = () => {
+  if (!privateMode) return;
   window.quickPause();
   if (connected || connecting) return post({ type: 'close' });
   connecting = true;
@@ -246,6 +252,7 @@ function metrics(m?: Metrics) {
 }
 
 function openRoom() {
+  if (!privateMode) return;
   room?.close();
   room = undefined;
   const endpoint = document.querySelector<HTMLMetaElement>('meta[name=pulse-signaling]')?.content ?? 'same-origin';
@@ -267,6 +274,7 @@ function openRoom() {
     drop() { dropped++; },
     stats: metrics,
     status(label, ready) {
+      if (!privateMode) return;
       const badge = el('peer-count-badge');
       if (badge.textContent !== label) badge.textContent = label;
       badge.classList.toggle('ready', ready);
@@ -285,10 +293,12 @@ function openRoom() {
   }, endpoint === 'same-origin' ? undefined : endpoint);
 }
 window.createNewRoom = () => {
+  if (!privateMode) return;
   window.quickPause();
   location.hash = invite().hash;
 };
 window.copyRoomInvite = async () => {
+  if (!privateMode || !room) return;
   try {
     await navigator.clipboard.writeText(location.href);
     window.triggerToast('Invite copied');
@@ -302,9 +312,35 @@ window.addEventListener('pagehide', () => {
   post({ type: 'close' });
   room?.close();
 });
-window.addEventListener('pageshow', event => { if (event.persisted) openRoom(); });
-openRoom();
+window.addEventListener('pageshow', event => { if (event.persisted && privateMode) openRoom(); });
+initSpanda({
+  enter() {
+    if (privateMode) return;
+    privateMode = true;
+    window.quickPause();
+    openRoom();
+  },
+  exit() {
+    if (!privateMode) return;
+    window.quickPause();
+    privateMode = false;
+    document.dispatchEvent(new Event('spanda-private-exit'));
+    room?.close(); room = undefined;
+    activePeer = false;
+    if (recording) {post({type:'discard-trace'});recording=false;button('trace').textContent='Record commands';}
+    post({ type: 'close' });
+    button('partner').disabled = true;
+    outputs.value = '';
+    post({type:'select',id:''});
+    showSelection();
+    history.replaceState(null,'',location.pathname+location.search);
+  }
+});
 
 document.addEventListener('keydown', event => { if (event.key === 'Escape') window.quickPause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) window.quickPause(); });
 document.addEventListener('pulse-tab-change', () => stopPhone());
+
+// Network status is a browser hint, not evidence that signaling is reachable.
+function networkStatus(){el('network-status').textContent=navigator.onLine?'Network available':'Offline · local tools';}
+window.addEventListener('online',networkStatus);window.addEventListener('offline',networkStatus);networkStatus();

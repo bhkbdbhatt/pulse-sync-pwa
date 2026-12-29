@@ -4,7 +4,7 @@ import { profiles, Trace } from '../testing/index.js';
 import type { Command } from '../mapper/index.js';
 
 export type Request =
-  | { type: 'connect' | 'close' | 'scan' | 'stop' | 'beat' | 'record' | 'download' }
+  | { type: 'connect' | 'close' | 'scan' | 'stop' | 'beat' | 'record' | 'download' | 'discard-trace' }
   | { type: 'arm'; id: string; limits: Permissions }
   | { type: 'select'; id: string }
   | { type: 'disconnect' }
@@ -110,6 +110,7 @@ onmessage = ({ data }: MessageEvent<Request>) => {
     case 'disconnect': trace?.add(now, { kind: 'disconnect' }); break;
     case 'jitter': trace?.add(now, { kind: 'jitter', ms: data.ms }); break;
     case 'record': trace = new Trace(now); break;
+    case 'discard-trace': trace = undefined; break;
     case 'download':
       reply({ type: 'trace', json: JSON.stringify(trace ?? []) });
       trace = undefined;

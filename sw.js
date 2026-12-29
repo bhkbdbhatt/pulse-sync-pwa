@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pulse-sync-v7';
+const CACHE_NAME = 'spanda-v4-foundation';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -9,6 +9,9 @@ const ASSETS_TO_CACHE = [
     './dist/studio.js',
     './dist/phone-haptics.js',
     './dist/production-tools.js',
+    './dist/sound-studio.js',
+    './dist/spanda.js',
+    './dist/spanda-i18n.js',
     './dist/lib/mapper/index.js',
     './dist/lib/safety/index.js',
     './dist/lib/sync/index.js',
@@ -43,7 +46,16 @@ self.addEventListener('activate', (event) => {
 
 // Fetch Event - Network-First Strategy with Offline Cache Fallback
 self.addEventListener('fetch', (event) => {
-    event.respondWith(
-        fetch(event.request).catch(() => caches.match(event.request))
-    );
+    const request = event.request;
+    if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+    event.respondWith(fetch(request).catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        if (request.mode === 'navigate') {
+            const shell = await cache.match('./index.html');
+            if (shell) return shell;
+        }
+        return new Response('Offline resource unavailable', {status:503,headers:{'Content-Type':'text/plain'}});
+    }));
 });

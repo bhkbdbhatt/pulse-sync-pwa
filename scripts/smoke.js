@@ -40,12 +40,16 @@ try {
     });
   }
   await leader.goto(`${url}/?demo=1`);
+  await leader.locator('.spanda-private summary').click();
+  await leader.check('#private-consent');await leader.click('#private-enter');
   const { hash } = new URL(leader.url());
   assert.match(hash, /^#[\w-]+\.[a-f0-9]{64}$/);
   const frames = [];
   receiver.on('websocket', socket => socket.on('framesent', ({ payload }) => frames.push(String(payload))));
   await receiver.clock.install();
   await receiver.goto(leader.url());
+  await receiver.locator('.spanda-private summary').click();
+  await receiver.check('#private-consent');await receiver.click('#private-enter');
   await receiver.waitForSelector('#partner:enabled');
   assert.ok(frames.length && frames.every(frame => !frame.includes(hash.split('.')[1])));
   assert.ok(await receiver.locator('#demo').isVisible());
