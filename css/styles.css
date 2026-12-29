@@ -472,3 +472,5 @@ dialog::backdrop { background: #07050abd; backdrop-filter: blur(6px); }
 .shvasa-safety{border:1px solid #a58a65;padding:12px;border-radius:10px;display:grid;gap:6px}
 .shvasa-education summary{min-height:44px;cursor:pointer;color:#f2d3a1}
 @media(prefers-reduced-motion:reduce){.shvasa-ring{transform:none}}
+
+.jnana-lessons{display:grid;gap:18px}.jnana-lessons .spanda-reading{padding:16px;border:1px solid #675b50;border-radius:12px;display:grid;gap:10px}.jnana-lessons h4{color:#f2d3a1}.jnana-lessons small{color:#e2b879}.jnana-lessons button{justify-self:stretch}.jnana-lessons [aria-pressed=true]{border-color:#e2b879;color:#ffdfa6}#jnana-search{width:100%;background:#211e28;color:#f6f0e4;border:1px solid #a58a65;border-radius:9px;padding:10px;font:inherit}#jnana-progress-bar{width:100%;accent-color:#e2b879}
