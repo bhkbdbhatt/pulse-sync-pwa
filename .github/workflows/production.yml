@@ -12,7 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm install --no-package-lock
+      # Generate an ephemeral npm lockfile in CI for the exact installed dependency graph.
+      - run: npm install --package-lock
       - run: npm run typecheck
       - run: npm run build
       - run: npm test

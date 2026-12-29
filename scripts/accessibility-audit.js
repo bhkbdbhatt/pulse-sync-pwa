@@ -11,5 +11,8 @@ try{
   const result=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
   reports.push({studio,violations:result.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>n.target)})),incomplete:result.incomplete.map(v=>v.id)});
  }
- console.log('Accessibility findings:',reports.reduce((n,r)=>n+r.violations.length,0),'(report, not certification)');
+ const violations=reports.reduce((n,r)=>n+r.violations.length,0);
+ console.log('Accessibility report:',JSON.stringify(reports));
+ console.log('Accessibility findings:',violations,'(report, not certification)');
+ if(violations>0)process.exitCode=1;
 }finally{await writeFile('accessibility-report.json',JSON.stringify(reports,null,2));await browser?.close();server.close();}

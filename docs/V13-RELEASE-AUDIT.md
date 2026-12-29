@@ -13,3 +13,8 @@
 2. Test keys only, enable explicit test checkout and webhook flags; set independent webhook secret. Verify actual test purchase, webhook replay, refund, out-of-order events, recovery, isolated checkout compatibility and cancellation. Never set live keys. 
 3. Run full accessibility and security review, threat model the legacy private device/remote workspace, add strict CSP after moving inline scripts, review dependency audit, provider logs, data retention and rate limits.
 4. Confirm actual production Netlify URL, commit marker, smoke and physical Android. Public deployment has not been independently verified. No real charges.
+
+## Verification evidence — run 52521505520
+- Database, typecheck, build, unit tests, Chromium regression and release validation passed. Static payload 358288 bytes. Six mobile wellness panels: zero automated axe violations (not full conformance).
+- npm audit did not run: ENOLOCK. CI now creates an ephemeral npm lockfile during dependency installation and retains the high-severity audit gate. Accessibility violations now fail CI, with detailed findings in logs and artifact.
+- PR #12 remains draft until corrected CI succeeds. No live payment activation.
