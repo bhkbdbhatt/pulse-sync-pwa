@@ -60,3 +60,7 @@ physical controller rumble, and packet-delay testing on a real network.
 ## Spanda V11
 - V10 run 52517666988 passed; PR #9 merged.
 - Added local personalization dashboard, deterministic recommendations, adaptive journey suggestion, source-only offline assistant and optional authenticated server-side AI selector with fallback. Unit and Chromium tests added. Live AI secrets/rate limits and production deployment verification outstanding.
+
+## Spanda V12 Commercial
+- V11 run 52518978347 passed; PR #10 merged.
+- Test-only account and manual membership foundation, Razorpay verification, transactional SQL, premium journeys, organisation inquiries and consent-based aggregate dashboard. Tests use mocked provider; no credentials or live payments enabled. Database migration, actual sandbox transactions, deployment, refund/webhook workflows and live approval outstanding.
