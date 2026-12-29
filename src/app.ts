@@ -308,3 +308,7 @@ openRoom();
 document.addEventListener('keydown', event => { if (event.key === 'Escape') window.quickPause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) window.quickPause(); });
 document.addEventListener('pulse-tab-change', () => stopPhone());
+
+// Network status is a browser hint, not evidence that signaling is reachable.
+function networkStatus(){el('network-status').textContent=navigator.onLine?'Network available':'Offline · local tools';}
+window.addEventListener('online',networkStatus);window.addEventListener('offline',networkStatus);networkStatus();

@@ -83,6 +83,7 @@
         <main class="viewport">
             <div class="page-title">
                 <h1 id="page-title">Your session</h1>
+                <span id="network-status" class="badge-pill" role="status">Checking network</span>
                 <span id="demo" class="badge-pill" hidden>Developer simulation</span>
             </div>
             <div class="view-tab active" id="tab-session">
@@ -116,21 +117,38 @@
                             <option value="double">Double notification</option>
                             <option value="rhythm">Rhythm / metronome</option>
                             <option value="custom">Custom pulse train</option>
+                            <option value="triple">Triple notification</option>
+                            <option value="interval">Interval cue</option>
                         </select>
                         <label for="phone-bpm">Rhythm speed (BPM)</label>
                         <input id="phone-bpm" type="number" min="40" max="180" value="100">
+                        <button class="btn btn-secondary" type="button" id="phone-tap">Tap tempo</button>
+                        <p id="phone-tempo-status" class="card-subtitle" role="status">Select rhythm and tap at least three times.</p>
                         <label for="phone-pulse">Custom pulse length (ms)</label>
                         <input id="phone-pulse" type="number" min="30" max="300" value="120">
                         <label for="phone-gap">Custom pause (ms)</label>
                         <input id="phone-gap" type="number" min="50" max="600" value="200">
                         <label for="phone-count">Custom pulse count</label>
                         <input id="phone-count" type="number" min="1" max="6" value="4">
+                        <div id="phone-timeline" class="phone-timeline" aria-hidden="true"></div>
+                        <p id="phone-pattern-summary" class="card-subtitle"></p>
+                        <label><input type="checkbox" id="phone-visual-only"> Visual-only practice (no motor request)</label>
                         <div class="btn-grid">
                             <button class="btn btn-primary" type="button" id="phone-play">Play on phone</button>
                             <button class="btn btn-secondary" type="button" id="phone-stop">Stop phone</button>
                         </div>
                         <progress id="phone-progress" max="1" value="0" aria-label="Pattern progress" style="width:100%"></progress>
                         <p id="phone-status" class="card-subtitle" role="status" aria-live="polite">Checking browser support…</p>
+                        <details class="control-group"><summary>My saved patterns</summary>
+                            <label for="phone-name">Pattern name</label>
+                            <input id="phone-name" type="text" maxlength="40" placeholder="e.g. Focus cue">
+                            <div class="btn-grid"><button class="btn btn-secondary" id="phone-save" type="button">Save current pattern</button><button class="btn btn-secondary" id="phone-export" type="button">Export patterns</button></div>
+                            <label for="phone-library">Saved patterns</label><select id="phone-library" class="btn btn-secondary"></select>
+                            <div class="btn-grid"><button class="btn btn-secondary" id="phone-load" type="button">Load pattern</button><button class="btn btn-secondary" id="phone-delete" type="button">Delete pattern</button></div>
+                            <label for="phone-import">Import patterns JSON (up to 32 KB)</label><input id="phone-import" type="file" accept=".json,application/json">
+                            <button class="btn btn-secondary" id="phone-clear" type="button">Clear saved patterns</button>
+                            <p id="phone-library-status" class="card-subtitle" role="status">Saved on this browser only. Loading never starts vibration.</p>
+                        </details>
                         <p class="card-subtitle">Keep this page visible. Turn on system vibration and try Android Chrome if nothing is felt. Browsers cannot verify motor movement or set its actual strength.</p>
                     </div>
                 </section>

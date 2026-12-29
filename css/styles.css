@@ -413,3 +413,10 @@ dialog::backdrop { background: #07050abd; backdrop-filter: blur(6px); }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Haptic timeline: static, readable and reduced-motion friendly. */
+.phone-timeline{display:flex;height:24px;gap:2px;align-items:stretch;border:1px solid currentColor;border-radius:6px;padding:3px;overflow:hidden}
+.phone-timeline span{flex-basis:0;min-width:2px;border-radius:2px}
+.phone-on{background:var(--accent-rose,#f45289)}
+.phone-gap{background:transparent}
+#phone-name,#phone-import{max-width:100%;width:100%;box-sizing:border-box}

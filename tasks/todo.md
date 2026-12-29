@@ -19,3 +19,8 @@ physical controller rumble, and packet-delay testing on a real network.
 - Removed normal-visit simulation; loopback-only developer mode retained.
 - Implemented local mixer, Bluetooth heart rate, authenticated presence, breathing phases, ambient color, local history and Escape stop. Added static publish allowlist and explicit signaling configuration.
 - Pending runtime checks: typecheck, build, automated tests, browser smoke, physical phone/BLE/Intiface and cross-network signaling/TURN. No hardware or remote deployment claims until verified.
+
+## Haptics Studio V3
+- Prior production checks verified successful (run 52236623847).
+- Added bounded local pattern library, validated JSON import/export, tap tempo, timeline, visual-only practice, extra finite cues and offline fallback.
+- New CI and physical-device verification pending at commit time.
