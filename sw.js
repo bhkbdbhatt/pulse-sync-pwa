@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spanda-v13-hardening';
+const CACHE_NAME = 'spanda-v14-stepper';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -22,6 +22,7 @@ const ASSETS_TO_CACHE = [
     './dist/mauna.js',
     './dist/personalization.js',
     './dist/commercial.js',
+    './dist/stepper.js',
     './dist/lib/mapper/index.js',
     './dist/lib/safety/index.js',
     './dist/lib/sync/index.js',

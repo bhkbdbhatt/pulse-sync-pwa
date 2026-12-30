@@ -494,3 +494,41 @@ dialog::backdrop { background: #07050abd; backdrop-filter: blur(6px); }
 
 .skip-link{position:absolute;left:12px;top:12px;padding:12px;background:#e2b879;color:#211a12;z-index:10;transform:translateY(-200%)}.skip-link:focus{transform:none}.mauna-minimal>.skip-link{display:none!important}.spanda-shell footer a,.spanda-shell main a{color:#ffdfa6}#commerce-checkout-dialog{max-width:min(95vw,620px);width:100%;padding:14px;background:#211e28;color:#f6f0e4;border:1px solid #a58a65;border-radius:12px}#commerce-checkout-frame iframe{width:100%;height:min(65vh,540px);border:0;background:white}#commerce-checkout-dialog::backdrop{background:#000b}.spanda-shell button,.spanda-shell select,.spanda-shell summary{min-height:44px}.spanda-shell :focus-visible{outline:3px solid #ffd99c;outline-offset:3px}.spanda-shell{overflow-wrap:anywhere}.spanda-shell>*{min-width:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* V14: a single guided path, with unrestricted direct navigation. */
+.spanda-shell{gap:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.spanda-hero{padding:clamp(20px,4vw,36px);gap:10px}
+.spanda-hero h1{font-size:clamp(1.8rem,4vw,2.8rem)}
+.stepper-overview,.stepper-current,.stepper-actions{display:grid;gap:10px;min-width:0}
+.stepper-overview h2{font-size:1.25rem;color:#f2d3a1}
+.stepper-overview p,.stepper-current p,.stepper-actions p{color:#d0c9c2}
+.stepper-progress-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#stepper-count{font-size:.9rem;font-weight:650;color:#ffdfa6}
+#stepper-progress{width:100%;height:8px;accent-color:#e2b879}
+#stepper-finished{padding:10px;border:1px solid #a58a65;border-radius:10px;color:#ffdfa6}
+.spanda-stepper{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.spanda-stepper button{position:relative;display:grid;justify-items:center;text-align:center;gap:5px;padding:12px 4px;min-width:0;min-height:86px}
+.spanda-stepper b{font-size:.83rem;overflow-wrap:anywhere}
+.spanda-stepper .step-label{font-size:.75rem;line-height:1.3;overflow-wrap:anywhere}
+.spanda-stepper .step-number{display:grid;place-items:center;width:28px;height:28px;border:1px solid #a58a65;border-radius:50%;color:#f6f0e4;font-weight:700}
+.spanda-stepper [aria-current=step] .step-number{background:#e2b879;color:#211a12;border-color:#e2b879}
+.spanda-stepper [data-complete=true] .step-check{display:block}
+.spanda-stepper .step-check{display:none;position:absolute;right:5px;top:4px;color:#9de1c5;font-weight:700}
+.stepper-current{padding:16px;border:1px solid #9f8571;border-radius:14px;background:#2b252c;scroll-margin-top:12px}
+.stepper-current h2{font-size:1.3rem;color:#ffdfa6}
+#stepper-position{font-size:.85rem;color:#ffdfa6;letter-spacing:.04em}
+#stepper-current-status{color:#9de1c5}
+.stepper-top-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stepper-actions{padding:14px;border:1px solid #675b50;border-radius:14px;background:#211e28}
+.stepper-actions .spanda-primary,.stepper-actions .spanda-stop{width:100%}
+.stepper-reset{color:#ffdfa6;text-decoration:underline;text-underline-offset:3px;justify-self:start;padding:6px 0}
+.spanda-shell>.spanda-status{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;padding:10px 14px;box-shadow:0 -4px 20px #100f1480}
+.spanda-status #wellness-status{grid-column:1;grid-row:1}
+.spanda-status #wellness-clock{grid-column:1;grid-row:2;font-size:.85rem}
+.spanda-status #wellness-stop{grid-column:2;grid-row:1 / 3}
+.spanda-status #wellness-progress{grid-column:1 / -1;grid-row:3;height:6px}
+.spanda-shell [data-panel]{scroll-margin-bottom:100px}
+.spanda-shell :focus-visible{scroll-margin-bottom:100px}
+.mauna-minimal>#stepper-overview,.mauna-minimal>#stepper-current,.mauna-minimal>#stepper-actions{display:none!important}
+@media(max-width:660px){.spanda-stepper{grid-template-columns:repeat(3,minmax(0,1fr))}.spanda-stepper button{min-height:78px}.stepper-current{padding:12px}.stepper-progress-row button{font-size:.85rem}.spanda-shell{padding:16px}.spanda-status #wellness-stop{font-size:.85rem}}
+@media(max-width:360px){.spanda-stepper b{font-size:.75rem}.spanda-stepper .step-label{font-size:.7rem}}
