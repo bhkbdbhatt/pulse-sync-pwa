@@ -9,6 +9,7 @@ import { initSakshi, awarenessPhase } from './sakshi.js';
 import { maunaPlan, maunaPhase, maunaGain, maunaCues, type MaunaPlan } from './mauna.js';
 import { initPersonalization } from './personalization.js';
 import { initCommercial } from './commercial.js';
+import { initStepper } from './stepper.js';
 
 export const studioIds=['touch','sound','breath','wisdom','awareness','silence'] as const;
 export function practiceSeconds(value:number):number{return [30,60,180,300].includes(value)?value:60;}
@@ -34,6 +35,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
   const sakshi=initSakshi({visit(studio){shell.querySelector<HTMLButtonElement>('[data-studio='+studio+']')?.click();},changed(){stop('ready');}});
   const personal=initPersonalization({visit(studio,seconds,sound){shell.querySelector<HTMLButtonElement>('[data-studio='+studio+']')?.click();const durationId=studio==='sound'?'nada-duration':studio==='breath'?'shvasa-duration':studio==='awareness'?'sakshi-duration':studio==='silence'?'wellness-duration':undefined;if(durationId&&seconds){select(durationId).value=String(seconds);select(durationId).dispatchEvent(new Event('change'));}if(sound&&studio==='sound'){select('wellness-sound').value=sound;select('wellness-sound').dispatchEvent(new Event('change'));}shell.querySelector<HTMLElement>('[data-panel='+studio+']')?.scrollIntoView({block:'start'});},journey(id){shell.querySelector<HTMLButtonElement>('[data-studio=awareness]')?.click();select('sakshi-journey').value=id;select('sakshi-journey').dispatchEvent(new Event('change'));select('sakshi-journey').focus();}});
   const commercial=initCommercial(studio=>{shell.querySelector<HTMLButtonElement>('[data-studio='+studio+']')?.click();});
+  const stepper=initStepper(shell,studio=>shell.querySelector<HTMLButtonElement>('[data-studio='+studio+']')?.click(),()=>stop('ready'));
   function showState(key:CopyKey){state=key;el('wellness-status').textContent=t(key);}
   function describeSound(){const id=select('wellness-sound').value;el('nada-description').textContent=isNadaId(id)?nadaCatalog[id].description[lang]:t('nadaLegacy');input('nada-accompaniment').disabled=id==='tanpura';}
   function localize(){
@@ -42,7 +44,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
     for(const node of shell.querySelectorAll<HTMLOptGroupElement>('[data-i18n-label]'))node.label=t(node.dataset.i18nLabel as CopyKey);
     for(const node of shell.querySelectorAll<HTMLOptionElement>('[data-nada-name]')){const id=node.dataset.nadaName??'';if(isNadaId(id))node.textContent=nadaCatalog[id].name[lang];}
     for(const node of shell.querySelectorAll<HTMLElement>('[data-i18n-aria]'))node.setAttribute('aria-label',t(node.dataset.i18nAria as CopyKey));
-    describeSound();renderRhythm();describeExercise();describeBreath();renderJnana(lang);sakshi.render(lang);describeMauna();personal.render(lang);commercial.render(lang);showState(state);
+    describeSound();renderRhythm();describeExercise();describeBreath();renderJnana(lang);sakshi.render(lang);describeMauna();personal.render(lang);commercial.render(lang);stepper.render(lang);showState(state);
     if(breathCueState)el('shvasa-cue-status').textContent=t(breathCueState);
     rhythmFeedback.textContent=feedback?t(feedback):'';
   }
@@ -75,6 +77,7 @@ export function initSpanda(hooks:{enter():void;exit():void}) {
     stop('ready');personal.refresh();if(btn.dataset.studio!=='wisdom')personal.clear();
     for(const p of shell.querySelectorAll<HTMLElement>('[data-panel]'))p.hidden=p.dataset.panel!==btn.dataset.studio;
     for(const b of shell.querySelectorAll<HTMLButtonElement>('[data-studio]'))b.setAttribute('aria-pressed',String(b===btn));
+    stepper.select(btn.dataset.studio??'touch');
   };
   button('wellness-touch-start').onclick=()=>{
     if(shell.hidden||document.hidden)return;stop('ready');

@@ -30,6 +30,38 @@ try{
   assert.ok(await page.locator('#private-workspace').isHidden());
   assert.ok(await page.locator('#wellness-workspace').isVisible());
   assert.equal(await page.locator('[data-studio]').count(),6);
+  assert.equal(await page.locator('[aria-current=step]').getAttribute('data-studio'),'touch');
+  assert.equal(await page.locator('#stepper-progress').getAttribute('value'),'0');
+  await page.click('#stepper-next');
+  assert.ok(await page.locator('[data-panel=sound]').isVisible());
+  assert.equal(await page.locator('#stepper-progress').getAttribute('value'),'0');
+  await page.click('#stepper-back');
+  await page.click('#stepper-complete');
+  assert.ok(await page.locator('[data-panel=sound]').isVisible());
+  assert.equal(await page.locator('[data-studio=touch]').getAttribute('data-complete'),'true');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('spanda-stepper-v1')),'["touch"]');
+  assert.equal(await page.locator('#wellness-status').textContent(),'Ready');
+  assert.equal(await page.evaluate(()=>window.vibrationRequests.length),0);
+  await page.reload();
+  await page.click('#stepper-resume');
+  assert.ok(await page.locator('[data-panel=sound]').isVisible());
+  await page.click('[data-studio=touch]');
+  await page.click('#stepper-undo');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('spanda-stepper-v1')),null);
+  await page.selectOption('#spanda-language','hi');
+  assert.match(await page.locator('#stepper-position').textContent(),/चरण/);
+  await page.selectOption('#spanda-language','gu');
+  assert.match(await page.locator('#stepper-position').textContent(),/તબક્કો/);
+  await page.selectOption('#spanda-language','en');
+  for(const step of ['touch','sound','breath','wisdom','awareness','silence']){
+    await page.click('[data-studio='+step+']');await page.click('#stepper-complete');
+  }
+  assert.ok(await page.locator('#stepper-finished').isVisible());
+  assert.equal(await page.locator('#stepper-progress').getAttribute('value'),'6');
+  page.once('dialog',d=>d.accept());await page.click('#stepper-reset');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('spanda-stepper-v1')),null);
+  await page.click('[data-studio=touch]');
+  assert.ok(await page.locator('#wellness-stop').isVisible());
   await page.selectOption('#spanda-language','hi');
   await page.getByRole('heading',{name:'संवेदना से जागरूकता तक।'}).waitFor();
   await page.selectOption('#spanda-language','gu');

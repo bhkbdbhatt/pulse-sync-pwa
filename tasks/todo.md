@@ -70,3 +70,7 @@ physical controller rumble, and packet-delay testing on a real network.
 - Hardening source, test-only webhook/refund, persistent AI quota, account removal, isolated checkout, database CI, accessibility and release checks, draft legal pages. Provider and physical-device verification remain pending.
 
 - Run 52521505520: functional checks, database, asset validation and axe scan passed; dependency audit blocked by ENOLOCK. Generate CI-only npm lockfile and enforce accessibility regression gate; recheck all jobs.
+
+## Spanda V14 stepper
+- V13 post-merge run 52522688371 passed both verification and database jobs. Production deployment remains independently unverified.
+- Added responsive six-step path, explicit local completion/reset/resume, navigation, multilingual value prompts, and persistent stop control. Existing functionality preserved; new unit and browser regression checks added. Latest CI pending at commit.

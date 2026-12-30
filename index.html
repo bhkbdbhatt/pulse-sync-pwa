@@ -59,48 +59,26 @@
             <h1 data-i18n="headline">From sensation to awareness.</h1>
             <p data-i18n="intro">Explore touch, sound, natural breath, reflection and silence. An optional practice, not a medical treatment or a promise of spiritual attainment.</p>
         </section>
-        <details class="spanda-card" id="commerce-panel">
- <summary data-i18n="commerceTitle">Membership & organisations</summary>
- <p data-i18n="commerceFree">Free · all existing six studios remain free.</p><p data-i18n="commercePlus">Plus · proposed ₹199 for 30 days, manual renewal; test checkout only.</p>
- <p id="commerce-status" role="status" data-i18n="commerceStatus">Commercial services are disabled until configured.</p><button id="commerce-check" class="spanda-stop" data-i18n="commerceCheck">Check availability</button>
- <div id="commerce-auth" hidden class="commerce-stack">
- <label for="commerce-email" data-i18n="commerceEmail">Email</label><input id="commerce-email" type="email" maxlength="254" autocomplete="email">
- <label for="commerce-password" data-i18n="commercePassword">Password</label><input id="commerce-password" type="password" minlength="12" maxlength="128" autocomplete="current-password">
- <button id="commerce-login" class="spanda-primary" data-i18n="commerceSignIn">Sign in</button><button id="commerce-register" class="spanda-stop" data-i18n="commerceRegister">Create account</button></div>
- <div id="commerce-account" hidden class="commerce-stack">
- <h3 data-i18n="commerceMembership">Membership status</h3><p id="commerce-membership"></p><button id="commerce-refresh" class="spanda-stop" data-i18n="commerceRefresh">Refresh membership</button><button id="commerce-buy" class="spanda-primary" data-i18n="commerceBuy">Test checkout / renew</button><button id="commerce-recover" class="spanda-stop" data-i18n="commerceRecover">Recover captured test payments</button>
- <h3 data-i18n="commercePremium">Plus journeys</h3><p id="commerce-locked" data-i18n="commerceLocked">Sign in with a verified test Plus entitlement.</p><div id="commerce-journeys"></div>
- <h3 data-i18n="commerceAnalytics">Optional commercial analytics</h3><p data-i18n="commerceAnalyticsNote">Analytics are optional.</p><p id="commerce-analytics-state"></p><button id="commerce-optin" class="spanda-stop" data-i18n="commerceOptIn">Enable optional analytics</button><button id="commerce-optout" class="spanda-stop" data-i18n="commerceOptOut">Withdraw consent and delete my analytics</button><button id="commerce-record" class="spanda-stop" data-i18n="commerceRecord">Record this membership-page visit</button>
- <div id="commerce-manager" hidden><h3 data-i18n="commerceManager">Organisation manager dashboard</h3><p id="commerce-aggregate"></p></div>
- <div class="commerce-stack"><label for="commerce-org" data-i18n="commerceOrgName">Organisation name</label><input id="commerce-org" maxlength="100"><label for="commerce-type" data-i18n="commerceOrgType">Offering</label><select id="commerce-type"><option value="studio" data-i18n="commerceStudioType">Wellness studio</option><option value="corporate" data-i18n="commerceCorporateType">Corporate wellness</option></select><label class="spanda-check"><input type="checkbox" id="commerce-inquiry-consent"><span data-i18n="commerceInquiryConsent">I agree to store the inquiry.</span></label><button id="commerce-inquiry" class="spanda-stop" data-i18n="commerceInquiry">Save pilot inquiry</button></div>
- <details><summary data-i18n="hardDelete">Delete test account</summary><p data-i18n="hardDeleteNote">Deletes test account records; local journal remains.</p><label for="commerce-delete-password" data-i18n="hardDeletePassword">Confirm your password</label><input id="commerce-delete-password" type="password" autocomplete="current-password" maxlength="128"><label class="spanda-check"><input id="commerce-delete-consent" type="checkbox"><span data-i18n="hardDeleteConfirm">I understand this permanently deletes my test account.</span></label><button id="commerce-delete" class="spanda-stop" data-i18n="hardDelete">Delete test account</button></details>
- <button id="commerce-logout" class="spanda-stop" data-i18n="commerceSignOut">Sign out</button>
- <dialog id="commerce-checkout-dialog" aria-labelledby="commerce-checkout-title"><h3 id="commerce-checkout-title" data-i18n="hardCheckoutTitle">Isolated Razorpay test checkout</h3><div id="commerce-checkout-frame"></div><button id="commerce-checkout-close" class="spanda-stop" data-i18n="hardCloseCheckout">Close test checkout</button></dialog></div>
- <h3 data-i18n="commerceOrg">Wellness studio & corporate offerings</h3><p data-i18n="commerceStudio">Wellness studio pilot.</p><p data-i18n="commerceCorporate">Corporate pilot.</p><p data-i18n="commercePrivacy">No live payments.</p>
- </details>
- <details class="spanda-card personal-dashboard" id="personal-dashboard">
-            <summary data-i18n="personalTitle">My Spanda · daily dashboard</summary>
-            <div class="personal-grid">
-                <p data-i18n="personalIntro">Choose your interests and available time.</p>
-                <label for="personal-goal" data-i18n="personalGoal">Interest</label><select id="personal-goal"><option value="balanced" data-i18n="personalBalanced">Explore all studios</option><option value="calm" data-i18n="personalCalm">Quiet and breath</option><option value="listen" data-i18n="personalListen">Sound and rhythm</option><option value="learn" data-i18n="personalLearn">Wisdom and reflection</option></select>
-                <label for="personal-time" data-i18n="personalTime">Available time</label><select id="personal-time"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="180">3 min</option><option value="300">5 min</option></select>
-                <label for="personal-sound" data-i18n="personalSound">Preferred sound family</label><select id="personal-sound"><option value="nature" data-i18n="personalNature">Nature</option><option value="indian" data-i18n="personalIndian">Indian-inspired</option><option value="quiet" data-i18n="personalQuiet">Prefer quiet</option></select>
-                <button class="spanda-primary" id="personal-save" data-i18n="personalSave">Save preferences locally</button><button class="spanda-stop" id="personal-reset" data-i18n="personalReset">Reset personalization</button><p id="personal-status" role="status"></p>
-                <p data-i18n="personalPrivacy">Preferences stay local.</p>
-                <section class="personal-tile"><h3 data-i18n="personalToday">Today's suggested practice</h3><p id="personal-recommendation"></p><button class="spanda-stop" id="personal-open" data-i18n="personalOpen">Open suggested studio</button></section>
-                <section class="personal-tile"><h3 data-i18n="personalSoundPick">Suggested sound</h3><p id="personal-sound-pick"></p><button class="spanda-stop" id="personal-apply-sound" data-i18n="personalApplySound">Prepare soundscape</button></section>
-                <section class="personal-tile"><h3 data-i18n="personalNext">Next suggested journey step</h3><p id="personal-next"></p><button class="spanda-stop" id="personal-open-journey" data-i18n="personalOpenJourney">Open journey</button></section>
-                <section class="personal-tile"><h3 data-i18n="personalLearning">Learning overview</h3><p id="personal-learning"></p><p id="personal-journey-count"></p><button class="spanda-stop" id="personal-refresh" data-i18n="personalRefresh">Refresh dashboard</button></section>
-            </div>
-        </details>
-        <nav tabindex="-1" class="spanda-nav" id="wellness-nav" aria-label="Wellness studios">
-            <button type="button" data-studio="touch" aria-pressed="true"><b>01 · Sparsha</b><span data-i18n="touch">Touch</span></button>
-            <button type="button" data-studio="sound" aria-pressed="false"><b>02 · Nada</b><span data-i18n="sound">Sound</span></button>
-            <button type="button" data-studio="breath" aria-pressed="false"><b>03 · Shvasa</b><span data-i18n="breath">Breath</span></button>
-            <button type="button" data-studio="wisdom" aria-pressed="false"><b>04 · Jnana</b><span data-i18n="wisdom">Wisdom</span></button>
-            <button type="button" data-studio="awareness" aria-pressed="false"><b>05 · Sakshi</b><span data-i18n="awareness">Awareness</span></button>
-            <button type="button" data-studio="silence" aria-pressed="false"><b>06 · Mauna</b><span data-i18n="silence">Silence</span></button>
+        <section id="stepper-overview" class="stepper-overview" aria-labelledby="stepper-heading">
+            <h2 id="stepper-heading" data-i18n="stepJourney">Your awareness journey</h2>
+            <p data-i18n="stepIntro">Explore six steps at your own pace.</p>
+            <div class="stepper-progress-row"><span id="stepper-count" role="status">0 / 6</span><button type="button" id="stepper-resume" class="spanda-stop" data-i18n="stepResume">Resume next unfinished step</button></div>
+            <progress id="stepper-progress" max="6" value="0" aria-label="Steps marked complete" data-i18n-aria="stepCompleted"></progress>
+            <p id="stepper-storage" role="status"></p><p id="stepper-finished" hidden role="status" data-i18n="stepComplete">All six steps marked complete.</p>
+        </section>
+        <nav tabindex="-1" class="spanda-nav spanda-stepper" id="wellness-nav" aria-label="Your awareness journey" data-i18n-aria="stepJourney">
+            <button type="button" data-studio="touch" aria-pressed="true" aria-current="step"><span class="step-number" aria-hidden="true">1</span><b>Sparsha</b><span class="step-label" data-i18n="touch">Touch</span><span class="step-check" aria-hidden="true">✓</span></button>
+            <button type="button" data-studio="sound" aria-pressed="false"><span class="step-number" aria-hidden="true">2</span><b>Nada</b><span class="step-label" data-i18n="sound">Sound</span><span class="step-check" aria-hidden="true">✓</span></button>
+            <button type="button" data-studio="breath" aria-pressed="false"><span class="step-number" aria-hidden="true">3</span><b>Shvasa</b><span class="step-label" data-i18n="breath">Breath</span><span class="step-check" aria-hidden="true">✓</span></button>
+            <button type="button" data-studio="wisdom" aria-pressed="false"><span class="step-number" aria-hidden="true">4</span><b>Jnana</b><span class="step-label" data-i18n="wisdom">Wisdom</span><span class="step-check" aria-hidden="true">✓</span></button>
+            <button type="button" data-studio="awareness" aria-pressed="false"><span class="step-number" aria-hidden="true">5</span><b>Sakshi</b><span class="step-label" data-i18n="awareness">Awareness</span><span class="step-check" aria-hidden="true">✓</span></button>
+            <button type="button" data-studio="silence" aria-pressed="false"><span class="step-number" aria-hidden="true">6</span><b>Mauna</b><span class="step-label" data-i18n="silence">Silence</span><span class="step-check" aria-hidden="true">✓</span></button>
         </nav>
+        <section class="stepper-current" id="stepper-current" aria-labelledby="stepper-current-title">
+            <p id="stepper-position">Step 1 / 6</p><h2 id="stepper-current-title" tabindex="-1">Sparsha</h2>
+            <p id="stepper-benefit"></p><p id="stepper-current-status" hidden data-i18n="stepMarked">Marked complete</p>
+            <div class="stepper-top-actions"><button type="button" class="spanda-stop" id="stepper-back" data-i18n="stepPrevious">Back</button><button type="button" class="spanda-stop" id="stepper-next" data-i18n="stepNext">Next / skip</button></div>
+        </section>
         <section class="spanda-card" data-panel="touch">
             <h2 data-i18n="touchTitle">Sparsha · Touch awareness</h2>
             <p data-i18n="touchText">Try one short tactile cue. Notice the sensation and the pause. Phone vibration depends on your browser and device.</p>
@@ -297,12 +275,52 @@
                 <button id="mauna-return" class="spanda-stop" data-i18n="maunaReturn">Return to experiential journeys</button>
             </div>
         </section>
+        <section class="stepper-actions" id="stepper-actions" aria-label="Journey navigation" data-i18n-aria="stepActions">
+            <button type="button" class="spanda-primary" id="stepper-complete">Mark complete &amp; continue</button>
+            <button type="button" class="spanda-stop" id="stepper-undo" hidden data-i18n="stepUndo">Undo completion</button>
+            <p data-i18n="stepLocal">Progress is marked by you and saved only in this browser.</p>
+            <button type="button" class="stepper-reset" id="stepper-reset" data-i18n="stepReset">Reset journey progress</button>
+        </section>
         <section class="spanda-status" aria-label="Practice status">
             <p id="wellness-status" role="status" data-i18n="ready">Ready</p>
             <progress id="wellness-progress" max="1" value="0" aria-label="Practice progress"></progress>
             <span id="wellness-clock" aria-hidden="true">—</span>
             <button class="spanda-stop" id="wellness-stop" data-i18n="stop">Stop practice</button>
         </section>
+        <details class="spanda-card" id="commerce-panel">
+ <summary data-i18n="commerceTitle">Membership & organisations</summary>
+ <p data-i18n="commerceFree">Free · all existing six studios remain free.</p><p data-i18n="commercePlus">Plus · proposed ₹199 for 30 days, manual renewal; test checkout only.</p>
+ <p id="commerce-status" role="status" data-i18n="commerceStatus">Commercial services are disabled until configured.</p><button id="commerce-check" class="spanda-stop" data-i18n="commerceCheck">Check availability</button>
+ <div id="commerce-auth" hidden class="commerce-stack">
+ <label for="commerce-email" data-i18n="commerceEmail">Email</label><input id="commerce-email" type="email" maxlength="254" autocomplete="email">
+ <label for="commerce-password" data-i18n="commercePassword">Password</label><input id="commerce-password" type="password" minlength="12" maxlength="128" autocomplete="current-password">
+ <button id="commerce-login" class="spanda-primary" data-i18n="commerceSignIn">Sign in</button><button id="commerce-register" class="spanda-stop" data-i18n="commerceRegister">Create account</button></div>
+ <div id="commerce-account" hidden class="commerce-stack">
+ <h3 data-i18n="commerceMembership">Membership status</h3><p id="commerce-membership"></p><button id="commerce-refresh" class="spanda-stop" data-i18n="commerceRefresh">Refresh membership</button><button id="commerce-buy" class="spanda-primary" data-i18n="commerceBuy">Test checkout / renew</button><button id="commerce-recover" class="spanda-stop" data-i18n="commerceRecover">Recover captured test payments</button>
+ <h3 data-i18n="commercePremium">Plus journeys</h3><p id="commerce-locked" data-i18n="commerceLocked">Sign in with a verified test Plus entitlement.</p><div id="commerce-journeys"></div>
+ <h3 data-i18n="commerceAnalytics">Optional commercial analytics</h3><p data-i18n="commerceAnalyticsNote">Analytics are optional.</p><p id="commerce-analytics-state"></p><button id="commerce-optin" class="spanda-stop" data-i18n="commerceOptIn">Enable optional analytics</button><button id="commerce-optout" class="spanda-stop" data-i18n="commerceOptOut">Withdraw consent and delete my analytics</button><button id="commerce-record" class="spanda-stop" data-i18n="commerceRecord">Record this membership-page visit</button>
+ <div id="commerce-manager" hidden><h3 data-i18n="commerceManager">Organisation manager dashboard</h3><p id="commerce-aggregate"></p></div>
+ <div class="commerce-stack"><label for="commerce-org" data-i18n="commerceOrgName">Organisation name</label><input id="commerce-org" maxlength="100"><label for="commerce-type" data-i18n="commerceOrgType">Offering</label><select id="commerce-type"><option value="studio" data-i18n="commerceStudioType">Wellness studio</option><option value="corporate" data-i18n="commerceCorporateType">Corporate wellness</option></select><label class="spanda-check"><input type="checkbox" id="commerce-inquiry-consent"><span data-i18n="commerceInquiryConsent">I agree to store the inquiry.</span></label><button id="commerce-inquiry" class="spanda-stop" data-i18n="commerceInquiry">Save pilot inquiry</button></div>
+ <details><summary data-i18n="hardDelete">Delete test account</summary><p data-i18n="hardDeleteNote">Deletes test account records; local journal remains.</p><label for="commerce-delete-password" data-i18n="hardDeletePassword">Confirm your password</label><input id="commerce-delete-password" type="password" autocomplete="current-password" maxlength="128"><label class="spanda-check"><input id="commerce-delete-consent" type="checkbox"><span data-i18n="hardDeleteConfirm">I understand this permanently deletes my test account.</span></label><button id="commerce-delete" class="spanda-stop" data-i18n="hardDelete">Delete test account</button></details>
+ <button id="commerce-logout" class="spanda-stop" data-i18n="commerceSignOut">Sign out</button>
+ <dialog id="commerce-checkout-dialog" aria-labelledby="commerce-checkout-title"><h3 id="commerce-checkout-title" data-i18n="hardCheckoutTitle">Isolated Razorpay test checkout</h3><div id="commerce-checkout-frame"></div><button id="commerce-checkout-close" class="spanda-stop" data-i18n="hardCloseCheckout">Close test checkout</button></dialog></div>
+ <h3 data-i18n="commerceOrg">Wellness studio & corporate offerings</h3><p data-i18n="commerceStudio">Wellness studio pilot.</p><p data-i18n="commerceCorporate">Corporate pilot.</p><p data-i18n="commercePrivacy">No live payments.</p>
+ </details>
+ <details class="spanda-card personal-dashboard" id="personal-dashboard">
+            <summary data-i18n="personalTitle">My Spanda · daily dashboard</summary>
+            <div class="personal-grid">
+                <p data-i18n="personalIntro">Choose your interests and available time.</p>
+                <label for="personal-goal" data-i18n="personalGoal">Interest</label><select id="personal-goal"><option value="balanced" data-i18n="personalBalanced">Explore all studios</option><option value="calm" data-i18n="personalCalm">Quiet and breath</option><option value="listen" data-i18n="personalListen">Sound and rhythm</option><option value="learn" data-i18n="personalLearn">Wisdom and reflection</option></select>
+                <label for="personal-time" data-i18n="personalTime">Available time</label><select id="personal-time"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="180">3 min</option><option value="300">5 min</option></select>
+                <label for="personal-sound" data-i18n="personalSound">Preferred sound family</label><select id="personal-sound"><option value="nature" data-i18n="personalNature">Nature</option><option value="indian" data-i18n="personalIndian">Indian-inspired</option><option value="quiet" data-i18n="personalQuiet">Prefer quiet</option></select>
+                <button class="spanda-primary" id="personal-save" data-i18n="personalSave">Save preferences locally</button><button class="spanda-stop" id="personal-reset" data-i18n="personalReset">Reset personalization</button><p id="personal-status" role="status"></p>
+                <p data-i18n="personalPrivacy">Preferences stay local.</p>
+                <section class="personal-tile"><h3 data-i18n="personalToday">Today's suggested practice</h3><p id="personal-recommendation"></p><button class="spanda-stop" id="personal-open" data-i18n="personalOpen">Open suggested studio</button></section>
+                <section class="personal-tile"><h3 data-i18n="personalSoundPick">Suggested sound</h3><p id="personal-sound-pick"></p><button class="spanda-stop" id="personal-apply-sound" data-i18n="personalApplySound">Prepare soundscape</button></section>
+                <section class="personal-tile"><h3 data-i18n="personalNext">Next suggested journey step</h3><p id="personal-next"></p><button class="spanda-stop" id="personal-open-journey" data-i18n="personalOpenJourney">Open journey</button></section>
+                <section class="personal-tile"><h3 data-i18n="personalLearning">Learning overview</h3><p id="personal-learning"></p><p id="personal-journey-count"></p><button class="spanda-stop" id="personal-refresh" data-i18n="personalRefresh">Refresh dashboard</button></section>
+            </div>
+        </details>
         <details class="spanda-private">
             <summary data-i18n="privateTitle">Private connection · separate workspace</summary>
             <p data-i18n="privateText">Optional adult-only tools for consensual private connection and external devices. No connection opens until you explicitly enter. The existing advanced workspace uses English controls in V4.</p>
